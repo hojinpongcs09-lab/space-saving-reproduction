@@ -9,3 +9,7 @@ Remaining before final reporting:
 - Synthetic scenarios do not establish real Internet workload performance; if feasible include a public trace and a same-window competitor, or disclose absence. Exact Sliding Window remains an oracle, not a matched-memory baseline. Periodic-reset/tumbling-window baseline has now been implemented and can be evaluated via `make periodic-comparison`. Snapshot-differencing is still not implemented. Prior sensitivity CSVs remain historical seven-method results and must be regenerated to include periodic reset.
 - Read full related papers and cite their precise task/assumptions. Existing prior-work summary uses publisher abstracts/introduction, not exhaustive method replication. No novelty claim for block expiration or frequency intervals alone.
 - Preserve block-aligned query and query-sampled delay limitations, persistent memory exclusions, incomplete original Figure 6 settings, omitted Probabilistic-InPlace, and third-party license notices.
+
+## Linux VM rerun (2026-12-01)
+
+A serial, CPU-affined ARM64 Linux VM rerun of the default M=1600 periodic/windowed comparison is available in [results/linux/2026-12-01](../results/linux/2026-12-01/RESULTS_ZH.md), with three rounds, three seeds per condition, raw environment logs, nested variability summaries and error bars. This is Colima on macOS, not bare-metal Linux. See [protocol](../benchmarks/linux/README.md). Native team-machine reruns, Figure 6 and the six-budget periodic sweep remain outside this rerun. Historical results are unchanged.

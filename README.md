@@ -73,3 +73,7 @@ make windowed-walkthrough    # 可手算的小型視窗驗證
 - Homem, Carvalho. [Finding Top-k Elements in a Time-Sliding Window](https://doi.org/10.1007/s12530-010-9020-z). Evolving Systems, 2011.
 - [Floating Top-k](https://doi.org/10.1016/j.ins.2018.09.066)（2019）、[Memento](https://arxiv.org/abs/1810.02899)（2018）、[Expiration Filter](https://doi.org/10.1016/j.comnet.2024.111010)（2025）、[Mergeable Summaries](https://doi.org/10.1145/2500128)（2013）。
 - [byronknoll 的 C++ Space-Saving 實作](https://github.com/byronknoll/space-saving)、[Frequent Items 演算法比較套件](https://hadjieleftheriou.com/frequent-items/)。
+
+## Linux VM 效能重跑
+
+[2026-12-01 量測結果與誤差棒](SpaceSaving_CountSketch_Integrated/results/linux/2026-12-01/RESULTS_ZH.md)包含同一 Linux ARM64 虛擬機的三輪序列量測與環境紀錄；[重跑流程與限制](SpaceSaving_CountSketch_Integrated/benchmarks/linux/README.md)。此為 VM 結果，不代表實體 Linux 主機效能。

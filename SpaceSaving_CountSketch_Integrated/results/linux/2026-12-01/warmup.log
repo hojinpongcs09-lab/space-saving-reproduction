@@ -1,0 +1,2 @@
+scenario=static alpha=1 repeat=0 seed=2026 queries=39 | cumulative P/R=0.988462/0.988462 | bound-aware B=4 P/R=1/1 cert=1 violations=0
+Saved /results/warmup.csv
