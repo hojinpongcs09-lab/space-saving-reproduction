@@ -1,0 +1,12 @@
+PASS sensitivity rows actual=1728 expected=1728 (M values=[400, 800, 1600, 3200, 6400, 10000], 4 scenarios x 3 alphas x 3 seeds x 8 methods)
+PASS challenging rows actual=2160 expected=2160 (M values=[400, 800, 1600, 3200, 6400, 10000], 5 scenarios x 3 alphas x 3 seeds x 8 methods)
+PASS 8 method configs per run runs=954
+PASS zero bound violations (all experiments) total=0
+PASS block methods: every query covers the full W 
+PASS block methods: per-block counters x B = M 
+PASS periodic: aligned queries are full-window, others partial 
+PASS same query positions for all methods 
+PASS certification fields present only for Bound-Aware 
+
+accuracy analysis written to /results/reanalysis/accuracy
+exit_code=0

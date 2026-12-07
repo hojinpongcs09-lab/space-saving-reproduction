@@ -1,0 +1,929 @@
+experiment,scenario,workload_params,window,total_counters,category,method_label,n_seed_alpha,n_queries,tie_recall_mean,tie_recall_sd
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=2,9,215,0.9891039448746888,0.01586874316447141
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=4,9,215,0.9709635525673779,0.03925845939196825
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=8,9,215,0.9436542976847385,0.06358468037019187
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Cumulative,9,215,0.6173623021297868,0.03234222001574264
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Naive B=2,9,215,0.9944589926299181,0.008550832495528363
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Naive B=4,9,215,0.9884305442012882,0.016242431011526556
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Naive B=8,9,215,0.9566906725103395,0.05966669481860235
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Periodic-Reset,9,215,0.8355226998863513,0.02250246531285923
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=2,9,136,0.9976797385620915,0.003425064229326192
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=4,9,136,0.9873150243003184,0.013420812235108284
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=8,9,136,0.9671080526227586,0.0370291027069154
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Cumulative,9,136,0.6192714094184681,0.019682794744968136
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Naive B=2,9,136,0.9980065359477125,0.0034979534852767513
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Naive B=4,9,136,0.9928976034858388,0.010690670879153642
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Naive B=8,9,136,0.964247213842802,0.04991547698481476
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Periodic-Reset,9,136,0.9959259259259259,0.007282070404954651
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,episode_partly_before_reset,Bound-Aware B=2,9,215,0.9958654527733475,0.006262360024869025
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,episode_partly_before_reset,Bound-Aware B=4,9,215,0.9879076610020348,0.017862649959504137
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,episode_partly_before_reset,Bound-Aware B=8,9,215,0.9712792091330343,0.03821177231478582
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,episode_partly_before_reset,Cumulative,9,215,0.612309250948484,0.029479495032858145
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,episode_partly_before_reset,Naive B=2,9,215,0.9979022682970052,0.0032895911513295454
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,episode_partly_before_reset,Naive B=4,9,215,0.9981337497784867,0.0031978262516506656
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,episode_partly_before_reset,Naive B=8,9,215,0.9922149122807018,0.011293300964093665
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,episode_partly_before_reset,Periodic-Reset,9,215,0.8355226998863513,0.02250246531285923
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,episodes_after_reset_only,Bound-Aware B=2,9,136,0.9993518518518518,0.0013028932666176091
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,episodes_after_reset_only,Bound-Aware B=4,9,136,0.9980065359477125,0.0034979534852767513
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,episodes_after_reset_only,Bound-Aware B=8,9,136,0.9876363750628455,0.013003316303817992
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,episodes_after_reset_only,Cumulative,9,136,0.6173392198759846,0.01615450975700278
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,episodes_after_reset_only,Naive B=2,9,136,0.9993518518518518,0.0013028932666176091
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,episodes_after_reset_only,Naive B=4,9,136,0.9993518518518518,0.0013028932666176091
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,episodes_after_reset_only,Naive B=8,9,136,0.995822440087146,0.006278614704362378
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,episodes_after_reset_only,Periodic-Reset,9,136,0.9970370370370369,0.00493202247349017
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=2,9,215,0.9979022682970052,0.0032895911513295454
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=4,9,215,0.9948575668970405,0.0077223595804933225
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=8,9,215,0.9872619113090982,0.019473369582485477
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Cumulative,9,215,0.6103342665507306,0.02837712242956442
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Naive B=2,9,215,0.998910154173312,0.0021700262877492656
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Naive B=4,9,215,0.9991626794258374,0.001821955288484279
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Naive B=8,9,215,0.9986786726918305,0.0021502649002411774
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Periodic-Reset,9,215,0.8355226998863513,0.02250246531285923
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=2,9,136,0.9997222222222223,0.0008333333333333205
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=4,9,136,0.9993518518518518,0.0013028932666176091
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=8,9,136,0.9980065359477125,0.0034979534852767513
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Cumulative,9,136,0.6165004399195575,0.014089266687147179
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Naive B=2,9,136,0.9997222222222223,0.0008333333333333205
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Naive B=4,9,136,0.9997222222222223,0.0008333333333333205
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Naive B=8,9,136,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Periodic-Reset,9,136,0.9977777777777779,0.004187448175467058
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,episode_partly_before_reset,Bound-Aware B=2,9,215,0.9992235956051745,0.0011728992247562497
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,episode_partly_before_reset,Bound-Aware B=4,9,215,0.9979022682970052,0.0032895911513295454
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,episode_partly_before_reset,Bound-Aware B=8,9,215,0.9940601187311713,0.0090336697659959
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,episode_partly_before_reset,Cumulative,9,215,0.608842373940417,0.02746263722963327
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,episode_partly_before_reset,Naive B=2,9,215,0.9994550770866559,0.001085013143874645
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,episode_partly_before_reset,Naive B=4,9,215,0.9997474747474748,0.0007575757575757719
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,episode_partly_before_reset,Naive B=8,9,215,0.9992235956051745,0.0011728992247562497
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,episode_partly_before_reset,Periodic-Reset,9,215,0.8355226998863513,0.02250246531285923
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,episodes_after_reset_only,Bound-Aware B=2,9,136,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,episodes_after_reset_only,Bound-Aware B=4,9,136,0.9997222222222223,0.0008333333333333205
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,episodes_after_reset_only,Bound-Aware B=8,9,136,0.9993518518518518,0.0013028932666176091
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,episodes_after_reset_only,Cumulative,9,136,0.6162226621417797,0.014036190906927851
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,episodes_after_reset_only,Naive B=2,9,136,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,episodes_after_reset_only,Naive B=4,9,136,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,episodes_after_reset_only,Naive B=8,9,136,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,episodes_after_reset_only,Periodic-Reset,9,136,0.9977777777777779,0.004187448175467058
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,episode_partly_before_reset,Bound-Aware B=2,9,215,0.9995159932659933,0.0009615875133666972
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,episode_partly_before_reset,Bound-Aware B=4,9,215,0.9992235956051745,0.0011728992247562497
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,episode_partly_before_reset,Bound-Aware B=8,9,215,0.9976707868155236,0.003518697674268752
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,episode_partly_before_reset,Cumulative,9,215,0.6085499762795983,0.02733007220808307
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,episode_partly_before_reset,Naive B=2,9,215,0.9997474747474748,0.0007575757575757719
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,episode_partly_before_reset,Naive B=4,9,215,0.9997474747474748,0.0007575757575757719
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,episode_partly_before_reset,Naive B=8,9,215,0.9997474747474748,0.0007575757575757719
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,episode_partly_before_reset,Periodic-Reset,9,215,0.8355226998863513,0.02250246531285923
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,episodes_after_reset_only,Bound-Aware B=2,9,136,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,episodes_after_reset_only,Bound-Aware B=4,9,136,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,episodes_after_reset_only,Bound-Aware B=8,9,136,0.9997222222222223,0.0008333333333333205
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,episodes_after_reset_only,Cumulative,9,136,0.6162226621417797,0.014036190906927851
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,episodes_after_reset_only,Naive B=2,9,136,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,episodes_after_reset_only,Naive B=4,9,136,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,episodes_after_reset_only,Naive B=8,9,136,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,episodes_after_reset_only,Periodic-Reset,9,136,0.9977777777777779,0.004187448175467058
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,episode_partly_before_reset,Bound-Aware B=2,9,215,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,episode_partly_before_reset,Bound-Aware B=4,9,215,0.9995159932659933,0.0009615875133666972
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,episode_partly_before_reset,Bound-Aware B=8,9,215,0.9984261474393052,0.002651311118184001
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,episode_partly_before_reset,Cumulative,9,215,0.6085499762795983,0.02733007220808307
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,episode_partly_before_reset,Naive B=2,9,215,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,episode_partly_before_reset,Naive B=4,9,215,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,episode_partly_before_reset,Naive B=8,9,215,0.9997474747474748,0.0007575757575757719
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,episode_partly_before_reset,Periodic-Reset,9,215,0.8355226998863513,0.02250246531285923
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,episodes_after_reset_only,Bound-Aware B=2,9,136,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,episodes_after_reset_only,Bound-Aware B=4,9,136,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,episodes_after_reset_only,Bound-Aware B=8,9,136,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,episodes_after_reset_only,Cumulative,9,136,0.6158958647561588,0.013402516009816625
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,episodes_after_reset_only,Naive B=2,9,136,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,episodes_after_reset_only,Naive B=4,9,136,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,episodes_after_reset_only,Naive B=8,9,136,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,episodes_after_reset_only,Periodic-Reset,9,136,0.9977777777777779,0.004187448175467058
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Bound-Aware B=2,9,288,0.9944444444444444,0.007079311051598018
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Bound-Aware B=4,9,288,0.9835069444444444,0.019827612642228955
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Bound-Aware B=8,9,288,0.9065972222222223,0.12179428862356173
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Cumulative,9,288,0.4946180555555555,0.02965778849480819
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Naive B=2,9,288,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Naive B=4,9,288,0.9998263888888889,0.0005208333333333262
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Naive B=8,9,288,0.9706597222222223,0.043341971294513594
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Periodic-Reset,9,288,0.8685763888888889,0.02511502401797798
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Bound-Aware B=2,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Bound-Aware B=4,9,63,0.9920634920634921,0.01208201376796689
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Bound-Aware B=8,9,63,0.9063492063492062,0.1387556049816806
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Cumulative,9,63,0.5793650793650794,0.018365772167311296
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Naive B=2,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Naive B=4,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Naive B=8,9,63,0.9730158730158731,0.04115330004153242
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Periodic-Reset,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,episode_partly_before_reset,Bound-Aware B=2,9,288,0.997048611111111,0.0038626033786956955
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,episode_partly_before_reset,Bound-Aware B=4,9,288,0.9946180555555555,0.006860385350166398
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,episode_partly_before_reset,Bound-Aware B=8,9,288,0.9826388888888888,0.02155803345445988
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,episode_partly_before_reset,Cumulative,9,288,0.4852430555555556,0.026621156640964705
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,episode_partly_before_reset,Naive B=2,9,288,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,episode_partly_before_reset,Naive B=4,9,288,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,episode_partly_before_reset,Naive B=8,9,288,0.9993055555555556,0.0011351299332137763
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,episode_partly_before_reset,Periodic-Reset,9,288,0.8821180555555556,0.015151237716446725
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,episodes_after_reset_only,Bound-Aware B=2,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,episodes_after_reset_only,Bound-Aware B=4,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,episodes_after_reset_only,Bound-Aware B=8,9,63,0.9888888888888889,0.017536809360304988
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,episodes_after_reset_only,Cumulative,9,63,0.5714285714285714,0.012371791482634764
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,episodes_after_reset_only,Naive B=2,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,episodes_after_reset_only,Naive B=4,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,episodes_after_reset_only,Naive B=8,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,episodes_after_reset_only,Periodic-Reset,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Bound-Aware B=2,9,288,0.9989583333333333,0.001746928107421737
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Bound-Aware B=4,9,288,0.997048611111111,0.0038626033786956955
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Bound-Aware B=8,9,288,0.9947916666666666,0.006582929510294038
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Cumulative,9,288,0.48142361111111115,0.025857421145555323
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Naive B=2,9,288,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Naive B=4,9,288,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Naive B=8,9,288,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Periodic-Reset,9,288,0.8892361111111112,0.01272848896859367
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Bound-Aware B=2,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Bound-Aware B=4,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Bound-Aware B=8,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Cumulative,9,63,0.5690476190476191,0.01071428571428564
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Naive B=2,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Naive B=4,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Naive B=8,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Periodic-Reset,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,episode_partly_before_reset,Bound-Aware B=2,9,288,0.9996527777777777,0.0006889977372563843
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,episode_partly_before_reset,Bound-Aware B=4,9,288,0.9989583333333333,0.001746928107421737
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,episode_partly_before_reset,Bound-Aware B=8,9,288,0.9972222222222222,0.003888850136215642
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,episode_partly_before_reset,Cumulative,9,288,0.4791666666666667,0.025351532405606166
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,episode_partly_before_reset,Naive B=2,9,288,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,episode_partly_before_reset,Naive B=4,9,288,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,episode_partly_before_reset,Naive B=8,9,288,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,episode_partly_before_reset,Periodic-Reset,9,288,0.8918402777777779,0.012736478396497363
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,episodes_after_reset_only,Bound-Aware B=2,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,episodes_after_reset_only,Bound-Aware B=4,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,episodes_after_reset_only,Bound-Aware B=8,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,episodes_after_reset_only,Cumulative,9,63,0.5682539682539682,0.009523809523809445
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,episodes_after_reset_only,Naive B=2,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,episodes_after_reset_only,Naive B=4,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,episodes_after_reset_only,Naive B=8,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,episodes_after_reset_only,Periodic-Reset,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,episode_partly_before_reset,Bound-Aware B=2,9,288,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,episode_partly_before_reset,Bound-Aware B=4,9,288,0.9996527777777777,0.0006889977372563843
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,episode_partly_before_reset,Bound-Aware B=8,9,288,0.9989583333333333,0.001746928107421737
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,episode_partly_before_reset,Cumulative,9,288,0.47881944444444446,0.025352869899732827
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,episode_partly_before_reset,Naive B=2,9,288,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,episode_partly_before_reset,Naive B=4,9,288,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,episode_partly_before_reset,Naive B=8,9,288,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,episode_partly_before_reset,Periodic-Reset,9,288,0.8925347222222223,0.01339058347102336
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,episodes_after_reset_only,Bound-Aware B=2,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,episodes_after_reset_only,Bound-Aware B=4,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,episodes_after_reset_only,Bound-Aware B=8,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,episodes_after_reset_only,Cumulative,9,63,0.5682539682539682,0.009523809523809445
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,episodes_after_reset_only,Naive B=2,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,episodes_after_reset_only,Naive B=4,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,episodes_after_reset_only,Naive B=8,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,episodes_after_reset_only,Periodic-Reset,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,episode_partly_before_reset,Bound-Aware B=2,9,288,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,episode_partly_before_reset,Bound-Aware B=4,9,288,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,episode_partly_before_reset,Bound-Aware B=8,9,288,0.9996527777777777,0.0006889977372563843
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,episode_partly_before_reset,Cumulative,9,288,0.4786458333333333,0.025375596513924552
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,episode_partly_before_reset,Naive B=2,9,288,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,episode_partly_before_reset,Naive B=4,9,288,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,episode_partly_before_reset,Naive B=8,9,288,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,episode_partly_before_reset,Periodic-Reset,9,288,0.8925347222222223,0.01339058347102336
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,episodes_after_reset_only,Bound-Aware B=2,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,episodes_after_reset_only,Bound-Aware B=4,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,episodes_after_reset_only,Bound-Aware B=8,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,episodes_after_reset_only,Cumulative,9,63,0.5682539682539682,0.009523809523809445
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,episodes_after_reset_only,Naive B=2,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,episodes_after_reset_only,Naive B=4,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,episodes_after_reset_only,Naive B=8,9,63,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,episodes_after_reset_only,Periodic-Reset,9,63,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=2,9,171,0.9997076023391812,0.0008771929824561631
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=4,9,171,0.924578053931124,0.1119561318991792
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=8,9,171,0.8464639608279959,0.12753568635441193
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Cumulative,9,171,0.9885121948389491,0.004065414171291112
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Naive B=2,9,171,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Naive B=4,9,171,0.9602257959714101,0.05989789504644161
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Naive B=8,9,171,0.9043653114267148,0.10279263808199342
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Periodic-Reset,9,171,0.9470050705467372,0.057708670474244474
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=2,9,180,0.9989613526570048,0.0020674409590851366
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=4,9,180,0.9269634230503796,0.1090064888113134
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=8,9,180,0.8440895919347482,0.12361374768870811
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Cumulative,9,180,0.9911500167487962,0.0031746353419020634
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Naive B=2,9,180,0.9997354497354496,0.0007936507936507934
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Naive B=4,9,180,0.9594162640901772,0.06092200457597588
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Naive B=8,9,180,0.9069515879069654,0.0996381289773844
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Periodic-Reset,9,180,0.9978272371750633,0.0026316997245155924
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=2,9,171,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=4,9,171,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=8,9,171,0.9991228070175437,0.002631578947368472
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Cumulative,9,171,0.9885121948389491,0.004065414171291112
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Naive B=2,9,171,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Naive B=4,9,171,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Naive B=8,9,171,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Periodic-Reset,9,171,0.9470050705467372,0.057708670474244474
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=2,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=4,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=8,9,180,0.9981907062341845,0.0027556061689700947
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Cumulative,9,180,0.9911500167487962,0.0031746353419020634
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Naive B=2,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Naive B=4,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Naive B=8,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Periodic-Reset,9,180,0.9978272371750633,0.0026316997245155924
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=2,9,173,0.997287199480182,0.005448290772397084
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=4,9,173,0.8658804418453542,0.18483364704199237
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=8,9,173,0.7225120672050497,0.23034031418494433
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Cumulative,9,173,0.890792954608744,0.14550573884997792
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Naive B=2,9,173,0.9985510071474982,0.0022781751970667482
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Naive B=4,9,173,0.9491404437018471,0.07034565765180982
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Naive B=8,9,173,0.8903859184999536,0.11420144352481493
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Periodic-Reset,9,173,0.8183110554163187,0.02290867106573369
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=2,9,178,0.9975222779170146,0.004402389483714347
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=4,9,178,0.8730151768309663,0.17676498001584612
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=8,9,178,0.7328919521024785,0.22180494762984776
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Cumulative,9,178,0.8935953309198923,0.14271031700469963
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Naive B=2,9,178,0.9992063492063493,0.0023809523809523855
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Naive B=4,9,178,0.9510827995915716,0.07100929871303902
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Naive B=8,9,178,0.8934352083913486,0.11290172587797699
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Periodic-Reset,9,178,0.9850561589158081,0.009153123910952429
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=2,9,173,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=4,9,173,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=8,9,173,0.9929061078622481,0.011381397671060212
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Cumulative,9,173,0.8905005569479254,0.14595686038102926
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Naive B=2,9,173,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Naive B=4,9,173,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Naive B=8,9,173,0.9988125406107863,0.001979547520199049
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Periodic-Reset,9,173,0.8316750208855472,0.025202916926673213
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=2,9,178,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=4,9,178,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=8,9,178,0.992791701475912,0.01120405486212157
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Cumulative,9,178,0.8938598811844426,0.14289458598992158
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Naive B=2,9,178,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Naive B=4,9,178,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Naive B=8,9,178,0.9997354497354496,0.0007936507936507934
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Periodic-Reset,9,178,0.9858630372226863,0.008574936880962452
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=2,9,181,0.934524468317711,0.07570018761278026
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=4,9,181,0.8629938027187545,0.15211866925888048
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=8,9,181,0.7749000408398264,0.19801698393361375
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Cumulative,9,181,0.7693446509269635,0.15343664370104446
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Naive B=2,9,181,0.94082072188143,0.06441139266453443
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Naive B=4,9,181,0.923265460943255,0.08565479075486858
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Naive B=8,9,181,0.8809620254576956,0.1256836466645125
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Periodic-Reset,9,181,0.7960823862941689,0.025371368877627667
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=2,9,170,0.9361847643097643,0.07450064473821037
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=4,9,170,0.8631321796395325,0.1537308601471351
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=8,9,170,0.7828586047213498,0.19084714850319834
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Cumulative,9,170,0.7747446748059493,0.14981523719440226
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Naive B=2,9,170,0.9430562570145903,0.06221876262203716
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Naive B=4,9,170,0.9242178731762064,0.07966176214016404
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Naive B=8,9,170,0.8850415511322374,0.12286293933770336
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Periodic-Reset,9,170,0.9377348885682218,0.06696498625732084
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=2,9,181,0.9904344193817877,0.014786569171817435
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=4,9,181,0.9727449840856759,0.036947569097649784
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=8,9,181,0.933469792697145,0.08299931248092805
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Cumulative,9,181,0.7688155503978629,0.15290937732192872
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Naive B=2,9,181,0.9907825118351433,0.014168592667846387
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Naive B=4,9,181,0.9887521802517091,0.016059483473612482
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Naive B=8,9,181,0.9835474591565586,0.01890943710465244
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Periodic-Reset,9,181,0.801675475296869,0.025732360681567226
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=2,9,170,0.9908950617283949,0.013849790646801096
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=4,9,170,0.9709939674523008,0.03770647717513575
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=8,9,170,0.9311882716049382,0.08217062450296418
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Cumulative,9,170,0.7761771366795878,0.15186493012013463
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Naive B=2,9,170,0.9908641975308642,0.013796529329376665
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Naive B=4,9,170,0.9897341470258136,0.012026087824652913
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Naive B=8,9,170,0.9839779741863075,0.01800894721465995
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Periodic-Reset,9,170,0.9829144620811286,0.01788957714842746
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=2,9,171,0.9994152046783626,0.0017543859649122963
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=4,9,171,0.8859649122807016,0.16327987799957713
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=8,9,171,0.771345029239766,0.17226515812254523
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Cumulative,9,171,0.9359649122807018,0.08047857201775278
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Naive B=2,9,171,0.9997076023391812,0.0008771929824561423
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Naive B=4,9,171,0.9549707602339181,0.06616268411625646
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Naive B=8,9,171,0.895906432748538,0.10954380907424345
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Periodic-Reset,9,171,0.9204678362573099,0.05875228789347488
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=2,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=4,9,180,0.883888888888889,0.16499579119211227
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=8,9,180,0.7727777777777778,0.17142529552094815
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Cumulative,9,180,0.9369444444444444,0.0799294393685942
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Naive B=2,9,180,0.9991666666666666,0.0017677669529663953
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Naive B=4,9,180,0.9511111111111111,0.07116344645329584
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Naive B=8,9,180,0.8966666666666667,0.10841903661258018
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Periodic-Reset,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=2,9,171,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=4,9,171,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=8,9,171,0.9988304093567252,0.002667878302762356
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Cumulative,9,171,0.935672514619883,0.08096234623673129
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Naive B=2,9,171,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Naive B=4,9,171,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Naive B=8,9,171,0.9997076023391812,0.0008771929824561423
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Periodic-Reset,9,171,0.9292397660818713,0.06551844758885605
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=2,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=4,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=8,9,180,0.9988888888888889,0.0018162078931419701
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Cumulative,9,180,0.9369444444444444,0.0799294393685942
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Naive B=2,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Naive B=4,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Naive B=8,9,180,0.9997222222222223,0.0008333333333333343
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Periodic-Reset,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=2,9,171,0.9523391812865497,0.05895330744935537
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=4,9,171,0.8988304093567252,0.11085564275361454
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=8,9,171,0.8611111111111112,0.1186750038570634
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Cumulative,9,171,0.6833333333333333,0.12154505109622273
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Naive B=2,9,171,0.9538011695906433,0.049357210163632315
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Naive B=4,9,171,0.937719298245614,0.06821832314113538
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Naive B=8,9,171,0.9023391812865498,0.10986207391408093
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Periodic-Reset,9,171,0.8263157894736842,0.057444420928797556
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=2,9,180,0.9519444444444444,0.059131444915355935
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=4,9,180,0.895,0.11415450056830875
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=8,9,180,0.8575,0.12110816446466367
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Cumulative,9,180,0.6958333333333333,0.11797112994288055
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Naive B=2,9,180,0.9569444444444445,0.05005899297606552
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Naive B=4,9,180,0.9377777777777777,0.06692398258057004
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Naive B=8,9,180,0.8980555555555555,0.10942875663086814
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Periodic-Reset,9,180,0.9475,0.0629111476608081
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=2,9,171,0.9909356725146199,0.013425638478082483
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=4,9,171,0.9798245614035087,0.028373498227431283
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=8,9,171,0.9500000000000001,0.06425850235302513
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Cumulative,9,171,0.6804093567251462,0.1199976274516665
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Naive B=2,9,171,0.9903508771929823,0.014592811192644049
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Naive B=4,9,171,0.9880116959064327,0.01711088526590456
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Naive B=8,9,171,0.9847953216374269,0.018644220444589747
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Periodic-Reset,9,171,0.8263157894736842,0.057444420928797556
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=2,9,180,0.9877777777777776,0.01747518081292561
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=4,9,180,0.9772222222222222,0.03190426216737261
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=8,9,180,0.9466666666666667,0.06820236432851869
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Cumulative,9,180,0.6972222222222223,0.11915355405712603
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Naive B=2,9,180,0.988611111111111,0.016493896177407992
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Naive B=4,9,180,0.9869444444444445,0.019071320818909755
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Naive B=8,9,180,0.9811111111111112,0.02537564996430851
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Periodic-Reset,9,180,0.9888888888888889,0.01759399360893129
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=2,9,171,0.9950292397660818,0.007494740127471544
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=4,9,171,0.9900584795321637,0.013468554853319404
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=8,9,171,0.9760233918128655,0.01966849765331464
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Cumulative,9,171,0.5371345029239767,0.007722288097218875
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Naive B=2,9,171,0.9964912280701754,0.0052631578947368455
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Naive B=4,9,171,0.9961988304093568,0.005900712301348123
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Naive B=8,9,171,0.9681286549707602,0.03640350877192981
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Periodic-Reset,9,171,0.7558479532163742,0.010341952739080382
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=2,9,180,0.9963888888888888,0.006009252125773328
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=4,9,180,0.9922222222222222,0.010189182717197886
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=8,9,180,0.9761111111111112,0.021654644100310524
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Cumulative,9,180,0.5494444444444445,0.007783975705112301
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Naive B=2,9,180,0.9977777777777779,0.0038414768572053544
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Naive B=4,9,180,0.9969444444444444,0.004965156369922099
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Naive B=8,9,180,0.9694444444444444,0.036158889332746164
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Periodic-Reset,9,180,0.9983333333333333,0.0033071891388307476
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=2,9,171,0.9997076023391812,0.0008771929824561538
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=4,9,171,0.997953216374269,0.0034255481034678424
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=8,9,171,0.9947368421052631,0.008003634908287153
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Cumulative,9,171,0.5304093567251462,0.013033033296582152
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Naive B=2,9,171,0.9997076023391812,0.0008771929824561538
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Naive B=4,9,171,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Naive B=8,9,171,0.9985380116959064,0.0023208344833900384
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Periodic-Reset,9,171,0.7558479532163742,0.010341952739080382
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=2,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=4,9,180,0.9991666666666666,0.0017677669529663977
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=8,9,180,0.9963888888888888,0.006009252125773318
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Cumulative,9,180,0.5447222222222222,0.012275766552213536
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Naive B=2,9,180,0.9997222222222223,0.0008333333333333508
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Naive B=4,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Naive B=8,9,180,0.9994444444444444,0.0011023963796102736
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Periodic-Reset,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=2,9,229,0.9699945462928555,0.031967582624335134
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=4,9,229,0.8601834888586095,0.15926401343283353
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=8,9,229,0.7658488101628198,0.19000709708463676
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Cumulative,9,229,0.8744105901702519,0.1483632656564806
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Naive B=2,9,229,0.9783127399975226,0.024332072937329884
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Naive B=4,9,229,0.9460512235572622,0.062028510699226054
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Naive B=8,9,229,0.898341281638383,0.09736170876155484
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Periodic-Reset,9,229,0.8639562395915052,0.01909035778844926
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=2,9,122,0.9695797720797721,0.03184434979934027
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=4,9,122,0.8542717236467237,0.16529772083186364
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=8,9,122,0.7580804843304842,0.19578713970879813
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Cumulative,9,122,0.8783323158323157,0.14152281714706594
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Naive B=2,9,122,0.9779825498575497,0.020155453949256004
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Naive B=4,9,122,0.9439779202279203,0.06239317885785982
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Naive B=8,9,122,0.8978225478225477,0.10355997121136755
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Periodic-Reset,9,122,0.9813425925925926,0.017831407822667095
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=2,9,229,0.9997942386831276,0.0006172839506173208
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=4,9,229,0.996357456955283,0.0048617627876567085
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=8,9,229,0.9595798581003895,0.046795831637371964
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Cumulative,9,229,0.8744105901702519,0.1483632656564806
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Naive B=2,9,229,0.9995627572016461,0.000869554604134652
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Naive B=4,9,229,0.9993312757201647,0.0010053097392589206
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Naive B=8,9,229,0.9980373535929091,0.003015965720859322
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Periodic-Reset,9,229,0.8702558734877575,0.018474216433476416
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=2,9,122,0.9996296296296295,0.0011111111111111352
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=4,9,122,0.9941239316239316,0.006083498822422787
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=8,9,122,0.9566096866096865,0.049103907690290466
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Cumulative,9,122,0.879628612128612,0.1425502378421531
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Naive B=2,9,122,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Naive B=4,9,122,0.9983333333333333,0.0033333333333333335
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Naive B=8,9,122,0.9974999999999999,0.004409585518441015
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Periodic-Reset,9,122,0.9968750000000001,0.009374999999999967
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=2,9,215,0.9891039448746888,0.01586874316447141
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=4,9,215,0.9709635525673779,0.03925845939196825
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=8,9,215,0.9436542976847385,0.06358468037019187
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Cumulative,9,215,0.6173623021297868,0.03234222001574264
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Naive B=2,9,215,0.9944589926299181,0.008550832495528363
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Naive B=4,9,215,0.9884305442012882,0.016242431011526556
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Naive B=8,9,215,0.9566906725103395,0.05966669481860235
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Periodic-Reset,9,215,0.8355226998863513,0.02250246531285923
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=2,9,136,0.9976797385620915,0.003425064229326192
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=4,9,136,0.9873150243003184,0.013420812235108284
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=8,9,136,0.9671080526227586,0.0370291027069154
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Cumulative,9,136,0.6192714094184681,0.019682794744968136
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Naive B=2,9,136,0.9980065359477125,0.0034979534852767513
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Naive B=4,9,136,0.9928976034858388,0.010690670879153642
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Naive B=8,9,136,0.964247213842802,0.04991547698481476
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Periodic-Reset,9,136,0.9959259259259259,0.007282070404954651
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=2,9,215,0.9979022682970052,0.0032895911513295454
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=4,9,215,0.9948575668970405,0.0077223595804933225
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=8,9,215,0.9872619113090982,0.019473369582485477
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Cumulative,9,215,0.6103342665507306,0.02837712242956442
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Naive B=2,9,215,0.998910154173312,0.0021700262877492656
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Naive B=4,9,215,0.9991626794258374,0.001821955288484279
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Naive B=8,9,215,0.9986786726918305,0.0021502649002411774
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Periodic-Reset,9,215,0.8355226998863513,0.02250246531285923
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=2,9,136,0.9997222222222223,0.0008333333333333205
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=4,9,136,0.9993518518518518,0.0013028932666176091
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=8,9,136,0.9980065359477125,0.0034979534852767513
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Cumulative,9,136,0.6165004399195575,0.014089266687147179
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Naive B=2,9,136,0.9997222222222223,0.0008333333333333205
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Naive B=4,9,136,0.9997222222222223,0.0008333333333333205
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Naive B=8,9,136,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Periodic-Reset,9,136,0.9977777777777779,0.004187448175467058
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=2,9,224,0.9981640072219782,0.003187985809806282
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=4,9,224,0.9865961422724708,0.017057853460073463
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=8,9,224,0.9665078494595402,0.03950182467010658
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Cumulative,9,224,0.6045249096939919,0.02876697910435831
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Naive B=2,9,224,0.9989354088387904,0.002484838861857819
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Naive B=4,9,224,0.9934819206558336,0.010179870006948713
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Naive B=8,9,224,0.9673862682316788,0.04787186367320326
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Periodic-Reset,9,224,0.8396561277334224,0.035246003768615024
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=2,9,127,0.9956730769230769,0.008327167344081144
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=4,9,127,0.9911520056740645,0.010345545385034014
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=8,9,127,0.9707000107735401,0.03285519580255465
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Cumulative,9,127,0.6243699723479135,0.02653676997952099
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Naive B=2,9,127,0.9961004273504273,0.00823100387076681
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Naive B=4,9,127,0.9924731858555388,0.011508647497180132
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Naive B=8,9,127,0.968220525389643,0.04688447233760567
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Periodic-Reset,9,127,0.9969907407407407,0.0069963339165311994
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=2,9,224,0.9995169082125605,0.0014492753623188874
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=4,9,224,0.9985755298557231,0.0028711272729465298
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=8,9,224,0.9970199330102711,0.005188629435455312
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Cumulative,9,224,0.5886900405016348,0.016775006479752518
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Naive B=2,9,224,0.9995526927894078,0.000891242078224382
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Naive B=4,9,224,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Naive B=8,9,224,0.9997584541062802,0.0007246376811593921
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Periodic-Reset,9,224,0.8396561277334224,0.035246003768615024
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=2,9,127,0.998148148148148,0.005555555555555566
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=4,9,127,0.997800925925926,0.005522907541870473
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=8,9,127,0.9961004273504273,0.00823100387076681
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Cumulative,9,127,0.6080335446144269,0.01647105718552362
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Naive B=2,9,127,0.998148148148148,0.005555555555555566
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Naive B=4,9,127,0.998148148148148,0.005555555555555566
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Naive B=8,9,127,0.9982843137254902,0.004159451654038569
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Periodic-Reset,9,127,0.9986111111111112,0.004166666666666719
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=2,9,264,0.9905555555555554,0.013565683830083155
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=4,9,264,0.9558655722293175,0.058407798350955796
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=8,9,264,0.9154885057471264,0.09090071849111903
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Cumulative,9,264,0.7306975486022421,0.03815139670956822
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Naive B=2,9,264,0.9954732510288066,0.006956231423444896
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Naive B=4,9,264,0.9714197530864196,0.04116467148328136
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Naive B=8,9,264,0.9353618561089826,0.08500549028117817
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,episode_partly_before_reset,Periodic-Reset,9,264,0.9283245530012771,0.013861472169876711
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=2,9,87,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=4,9,87,0.9828703703703704,0.026315687946522913
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=8,9,87,0.9460890652557319,0.07169822093777155
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Cumulative,9,87,0.7818077601410934,0.014106628134392106
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Naive B=2,9,87,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Naive B=4,9,87,0.984104938271605,0.024641635892909765
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Naive B=8,9,87,0.9470987654320988,0.07206809289635342
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,episodes_after_reset_only,Periodic-Reset,9,87,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=2,9,264,0.9979218106995885,0.0033304743111644813
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=4,9,264,0.9960082304526748,0.005689821302403498
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=8,9,264,0.9882098765432098,0.016397779551245634
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Cumulative,9,264,0.7290103058038881,0.036846760046780405
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Naive B=2,9,264,0.9992386831275719,0.0012299295583439018
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Naive B=4,9,264,0.9973662551440329,0.004875664087033668
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Naive B=8,9,264,0.9975720164609052,0.004414875058279251
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,episode_partly_before_reset,Periodic-Reset,9,264,0.9311229069107421,0.015110518276046845
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=2,9,87,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=4,9,87,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=8,9,87,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Cumulative,9,87,0.779647266313933,0.013072783846091545
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Naive B=2,9,87,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Naive B=4,9,87,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Naive B=8,9,87,0.9993827160493827,0.0018518518518518701
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,episodes_after_reset_only,Periodic-Reset,9,87,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=2,9,254,0.9963380489242558,0.0051234867314320625
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=4,9,254,0.9817281767473338,0.025600674513108927
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=8,9,254,0.9563562235976028,0.050504339229494
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Cumulative,9,254,0.6467056357860955,0.039012168596296526
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Naive B=2,9,254,0.9978706159740641,0.0030791739736836703
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Naive B=4,9,254,0.9900162098437961,0.014736902246292472
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Naive B=8,9,254,0.959300193208239,0.056658388483873945
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Periodic-Reset,9,254,0.8984144917095107,0.01375568532921412
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=2,9,97,0.9984615384615384,0.0034185363143521886
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=4,9,97,0.9841096866096866,0.02557986384282085
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=8,9,97,0.9529202279202279,0.061209541904229704
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Cumulative,9,97,0.7329558404558405,0.027739832728746413
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Naive B=2,9,97,0.9984615384615384,0.0034185363143521886
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Naive B=4,9,97,0.9862393162393163,0.01939905004553822
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Naive B=8,9,97,0.9503846153846153,0.06946488193673984
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Periodic-Reset,9,97,0.9984615384615384,0.0034185363143521886
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=2,9,254,0.9994252873563219,0.0012191496227354193
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=4,9,254,0.9982758620689656,0.0027261014311796457
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=8,9,254,0.9957633362805777,0.005969499966374805
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Cumulative,9,254,0.6239952079990394,0.026660974173923022
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Naive B=2,9,254,0.9996168582375478,0.0007602733652484698
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Naive B=4,9,254,0.9996168582375478,0.0007602733652484698
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Naive B=8,9,254,0.9996168582375478,0.000760273365248484
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Periodic-Reset,9,254,0.8989892043531891,0.014096124791131042
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=2,9,97,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=4,9,97,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=8,9,97,0.997905982905983,0.003541340337675218
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Cumulative,9,97,0.7264529914529914,0.02531736835392213
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Naive B=2,9,97,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Naive B=4,9,97,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Naive B=8,9,97,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Periodic-Reset,9,97,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=2,9,264,0.997440704251049,0.005218313846145256
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=4,9,264,0.9901093550446998,0.01306307706623086
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=8,9,264,0.9684981070972449,0.03669744043316241
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Cumulative,9,264,0.6352881545338441,0.07345356119109583
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Naive B=2,9,264,0.9986179529282977,0.0029302373601581043
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Naive B=4,9,264,0.9926655719759166,0.010845632872221803
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Naive B=8,9,264,0.9668225460682357,0.04743306208842735
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,episode_partly_before_reset,Periodic-Reset,9,264,0.9087757708447364,0.008947072535125694
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=2,9,87,0.9984126984126984,0.00476190476190474
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=4,9,87,0.9885281385281384,0.0153301076970628
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=8,9,87,0.9537758537758538,0.06236147816801868
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Cumulative,9,87,0.7072109988776656,0.10409709576893532
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Naive B=2,9,87,0.9984126984126984,0.00476190476190474
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Naive B=4,9,87,0.9796055796055795,0.025118071247846183
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Naive B=8,9,87,0.9451499118165785,0.0761218803477475
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,episodes_after_reset_only,Periodic-Reset,9,87,0.9977954144620811,0.004888814447771502
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=2,9,264,0.9998148148148148,0.0005555555555555373
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=4,9,264,0.9992195767195766,0.001286473418845115
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=8,9,264,0.9958930852034301,0.00647753207384254
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Cumulative,9,264,0.5851686507936509,0.03737057911947171
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Naive B=2,9,264,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Naive B=4,9,264,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Naive B=8,9,264,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,episode_partly_before_reset,Periodic-Reset,9,264,0.9089741835431491,0.008791123612768379
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=2,9,87,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=4,9,87,0.9992063492063493,0.00238095238095237
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=8,9,87,0.9984126984126984,0.00476190476190474
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Cumulative,9,87,0.6741037357704025,0.07913885768422878
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Naive B=2,9,87,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Naive B=4,9,87,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Naive B=8,9,87,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,episodes_after_reset_only,Periodic-Reset,9,87,0.9993827160493827,0.0018518518518518855
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Bound-Aware B=2,9,171,0.9157894736842105,0.10186114333137844
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Bound-Aware B=4,9,171,0.8923976608187133,0.12069773810127477
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Bound-Aware B=8,9,171,0.7619883040935673,0.23961502159060943
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Cumulative,9,171,0.6578947368421052,0.13054196637920543
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Naive B=2,9,171,0.9160818713450293,0.08887614366922005
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Naive B=4,9,171,0.9625730994152047,0.05646834013835463
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Naive B=8,9,171,0.9014619883040935,0.1166394573204163
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Periodic-Reset,9,171,0.5681286549707603,0.04560770873807764
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Bound-Aware B=2,9,180,0.9186111111111112,0.10221080476696733
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Bound-Aware B=4,9,180,0.8911111111111111,0.12196382091059262
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Bound-Aware B=8,9,180,0.7605555555555555,0.23838905234464478
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Cumulative,9,180,0.6680555555555555,0.12567180581887805
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Naive B=2,9,180,0.916111111111111,0.08858356851646419
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Naive B=4,9,180,0.9613888888888888,0.057988564485690716
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Naive B=8,9,180,0.8986111111111111,0.1171944905322392
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Periodic-Reset,9,180,0.9105555555555556,0.10692270702604645
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Bound-Aware B=2,9,171,0.9862573099415205,0.020711787637048503
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Bound-Aware B=4,9,171,0.9812865497076023,0.025799019596232892
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Bound-Aware B=8,9,171,0.9540935672514621,0.058150021959262596
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Cumulative,9,171,0.6564327485380116,0.13005772684266184
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Naive B=2,9,171,0.9801169590643275,0.02933682720735204
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Naive B=4,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Naive B=8,9,171,0.9988304093567252,0.001911797782254692
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Periodic-Reset,9,171,0.5710526315789474,0.04387718947508698
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Bound-Aware B=2,9,180,0.9866666666666666,0.02003902442735185
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Bound-Aware B=4,9,180,0.978611111111111,0.030313752837798046
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Bound-Aware B=8,9,180,0.9533333333333334,0.058789880081524214
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Cumulative,9,180,0.6699999999999999,0.1297593927236098
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Naive B=2,9,180,0.9819444444444445,0.02662757551445076
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Naive B=4,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Naive B=8,9,180,0.9977777777777779,0.005068968775248494
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Periodic-Reset,9,180,0.9822222222222222,0.026676430504181895
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Bound-Aware B=2,9,171,0.9850877192982455,0.01770213690404432
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Bound-Aware B=4,9,171,0.9730994152046782,0.0316276427672281
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Bound-Aware B=8,9,171,0.9114035087719299,0.09374480595029931
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Cumulative,9,171,0.42923976608187137,0.04536029289069437
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Naive B=2,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Naive B=4,9,171,0.9994152046783626,0.001160417241694973
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Naive B=8,9,171,0.967251461988304,0.04827550907918445
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Periodic-Reset,9,171,0.7035087719298246,0.0341091615705677
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Bound-Aware B=2,9,180,0.9841666666666666,0.01980372439719362
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Bound-Aware B=4,9,180,0.9716666666666666,0.03237958461747154
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Bound-Aware B=8,9,180,0.9094444444444445,0.09461911951491495
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Cumulative,9,180,0.4494444444444444,0.0405581715290245
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Naive B=2,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Naive B=4,9,180,0.9997222222222223,0.0008333333333333412
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Naive B=8,9,180,0.9683333333333333,0.04723610906922806
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Periodic-Reset,9,180,0.9349999999999999,0.07729812416870156
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Bound-Aware B=2,9,171,0.9988304093567252,0.002667878302762356
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Bound-Aware B=4,9,171,0.9935672514619883,0.00853856242716305
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Bound-Aware B=8,9,171,0.9853801169590644,0.017312065224553204
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Cumulative,9,171,0.4230994152046783,0.042672531048965914
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Naive B=2,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Naive B=4,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Naive B=8,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Periodic-Reset,9,171,0.7035087719298246,0.0341091615705677
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Bound-Aware B=2,9,180,0.9980555555555556,0.0034860834438920035
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Bound-Aware B=4,9,180,0.9919444444444445,0.011023963796102517
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Bound-Aware B=8,9,180,0.9844444444444443,0.01939626968717909
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Cumulative,9,180,0.4438888888888889,0.0398848167992672
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Naive B=2,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Naive B=4,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Naive B=8,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Periodic-Reset,9,180,0.9897222222222221,0.015634719199411496
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Bound-Aware B=2,9,288,0.9944444444444444,0.007079311051598018
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Bound-Aware B=4,9,288,0.9835069444444444,0.019827612642228955
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Bound-Aware B=8,9,288,0.9065972222222223,0.12179428862356173
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Cumulative,9,288,0.4946180555555555,0.02965778849480819
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Naive B=2,9,288,1.0,0.0
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Naive B=4,9,288,0.9998263888888889,0.0005208333333333262
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Naive B=8,9,288,0.9706597222222223,0.043341971294513594
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Periodic-Reset,9,288,0.8685763888888889,0.02511502401797798
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Bound-Aware B=2,9,63,1.0,0.0
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Bound-Aware B=4,9,63,0.9920634920634921,0.01208201376796689
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Bound-Aware B=8,9,63,0.9063492063492062,0.1387556049816806
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Cumulative,9,63,0.5793650793650794,0.018365772167311296
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Naive B=2,9,63,1.0,0.0
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Naive B=4,9,63,1.0,0.0
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Naive B=8,9,63,0.9730158730158731,0.04115330004153242
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Periodic-Reset,9,63,1.0,0.0
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Bound-Aware B=2,9,288,0.9989583333333333,0.001746928107421737
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Bound-Aware B=4,9,288,0.997048611111111,0.0038626033786956955
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Bound-Aware B=8,9,288,0.9947916666666666,0.006582929510294038
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Cumulative,9,288,0.48142361111111115,0.025857421145555323
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Naive B=2,9,288,1.0,0.0
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Naive B=4,9,288,1.0,0.0
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Naive B=8,9,288,1.0,0.0
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Periodic-Reset,9,288,0.8892361111111112,0.01272848896859367
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Bound-Aware B=2,9,63,1.0,0.0
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Bound-Aware B=4,9,63,1.0,0.0
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Bound-Aware B=8,9,63,1.0,0.0
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Cumulative,9,63,0.5690476190476191,0.01071428571428564
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Naive B=2,9,63,1.0,0.0
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Naive B=4,9,63,1.0,0.0
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Naive B=8,9,63,1.0,0.0
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Periodic-Reset,9,63,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Bound-Aware B=2,9,288,0.9944444444444444,0.007079311051598018
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Bound-Aware B=4,9,288,0.9883680555555555,0.013306756553167941
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Bound-Aware B=8,9,288,0.9506944444444445,0.0581814195638546
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Cumulative,9,288,0.5439236111111111,0.023508284314760396
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Naive B=2,9,288,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Naive B=4,9,288,0.9998263888888889,0.0005208333333333262
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Naive B=8,9,288,0.9706597222222223,0.043341971294513594
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Periodic-Reset,9,288,0.9312499999999999,0.015799803450122406
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Bound-Aware B=2,9,63,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Bound-Aware B=4,9,63,0.9992063492063493,0.002380952380952375
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Bound-Aware B=8,9,63,0.9761904761904763,0.03624604130390083
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Cumulative,9,63,0.5666666666666667,0.0071428571428571105
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Naive B=2,9,63,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Naive B=4,9,63,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Naive B=8,9,63,0.9730158730158731,0.04115330004153242
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Periodic-Reset,9,63,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Bound-Aware B=2,9,288,0.9989583333333333,0.001746928107421737
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Bound-Aware B=4,9,288,0.997048611111111,0.0038626033786956955
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Bound-Aware B=8,9,288,0.9947916666666666,0.006582929510294038
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Cumulative,9,288,0.5234375,0.015329231929959821
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Naive B=2,9,288,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Naive B=4,9,288,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Naive B=8,9,288,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Periodic-Reset,9,288,0.9439236111111112,0.0072215753249281105
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Bound-Aware B=2,9,63,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Bound-Aware B=4,9,63,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Bound-Aware B=8,9,63,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Cumulative,9,63,0.5666666666666667,0.0071428571428571105
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Naive B=2,9,63,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Naive B=4,9,63,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Naive B=8,9,63,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Periodic-Reset,9,63,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Bound-Aware B=2,9,171,0.9850877192982455,0.01770213690404432
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Bound-Aware B=4,9,171,0.9730994152046782,0.0316276427672281
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Bound-Aware B=8,9,171,0.9114035087719299,0.09374480595029931
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Cumulative,9,171,0.4561403508771929,0.04576980823927915
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Naive B=2,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Naive B=4,9,171,0.9994152046783626,0.001160417241694973
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Naive B=8,9,171,0.967251461988304,0.04827550907918445
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Periodic-Reset,9,171,0.7035087719298246,0.0341091615705677
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Bound-Aware B=2,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Bound-Aware B=4,9,180,0.9991666666666666,0.0017677669529664233
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Bound-Aware B=8,9,180,0.9777777777777779,0.03362115322894868
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Cumulative,9,180,0.5786111111111111,0.019490025939210856
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Naive B=2,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Naive B=4,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Naive B=8,9,180,0.9727777777777776,0.04106862481803411
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Periodic-Reset,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Bound-Aware B=2,9,171,0.9988304093567252,0.002667878302762356
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Bound-Aware B=4,9,171,0.9935672514619883,0.00853856242716305
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Bound-Aware B=8,9,171,0.9853801169590644,0.017312065224553204
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Cumulative,9,171,0.44269005847953213,0.044050025424736974
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Naive B=2,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Naive B=4,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Naive B=8,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Periodic-Reset,9,171,0.7035087719298246,0.0341091615705677
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Bound-Aware B=2,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Bound-Aware B=4,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Bound-Aware B=8,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Cumulative,9,180,0.5563888888888889,0.008579691784155862
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Naive B=2,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Naive B=4,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Naive B=8,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Periodic-Reset,9,180,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,episode_partly_before_reset,Bound-Aware B=2,9,118,0.9936865680615681,0.0076983176078170325
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,episode_partly_before_reset,Bound-Aware B=4,9,118,0.9691847041847041,0.03492164318097693
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,episode_partly_before_reset,Bound-Aware B=8,9,118,0.9272760164671929,0.07156809145327198
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,episode_partly_before_reset,Cumulative,9,118,0.6208613445378152,0.04327021397306388
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,episode_partly_before_reset,Naive B=2,9,118,0.9969916426166425,0.00508940158396241
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,episode_partly_before_reset,Naive B=4,9,118,0.9880648749398748,0.019338187693765135
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,episode_partly_before_reset,Naive B=8,9,118,0.9492499221910986,0.06836034386274702
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,episode_partly_before_reset,Periodic-Reset,9,118,0.9973620129870129,0.0051832193752943435
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,episodes_after_reset_only,Bound-Aware B=2,9,242,0.9955011403028645,0.006428764856998495
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,episodes_after_reset_only,Bound-Aware B=4,9,242,0.9826187704377359,0.021384181896493822
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,episodes_after_reset_only,Bound-Aware B=8,9,242,0.9577012055632745,0.05050663915253486
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,episodes_after_reset_only,Cumulative,9,242,0.6011756675081262,0.018915064501874815
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,episodes_after_reset_only,Naive B=2,9,242,0.9957233625250866,0.0059180141837942785
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,episodes_after_reset_only,Naive B=4,9,242,0.9919222769567596,0.011353006024178616
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,episodes_after_reset_only,Naive B=8,9,242,0.9633841803152148,0.05141735928387172
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,episodes_after_reset_only,Periodic-Reset,9,242,0.9965538222952017,0.005115055946430507
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,episode_partly_before_reset,Bound-Aware B=2,9,118,0.9991477272727273,0.0017280575370165788
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,episode_partly_before_reset,Bound-Aware B=4,9,118,0.9958922558922558,0.005614088459918735
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,episode_partly_before_reset,Bound-Aware B=8,9,118,0.9908709114959114,0.011323999722132725
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,episode_partly_before_reset,Cumulative,9,118,0.6127778131454602,0.03942931079346372
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,episode_partly_before_reset,Naive B=2,9,118,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,episode_partly_before_reset,Naive B=4,9,118,0.9996527777777777,0.0010416666666667011
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,episode_partly_before_reset,Naive B=8,9,118,0.9992824074074075,0.0014248808700474754
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,episode_partly_before_reset,Periodic-Reset,9,118,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,episodes_after_reset_only,Bound-Aware B=2,9,242,0.9993946360153257,0.001254612312402733
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,episodes_after_reset_only,Bound-Aware B=4,9,242,0.9980335249042146,0.00316523868965337
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,episodes_after_reset_only,Bound-Aware B=8,9,242,0.995454844006568,0.006817524097861057
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,episodes_after_reset_only,Cumulative,9,242,0.6004331935070316,0.018229343527812872
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,episodes_after_reset_only,Naive B=2,9,242,0.9993946360153257,0.001254612312402733
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,episodes_after_reset_only,Naive B=4,9,242,0.9996168582375478,0.0011494252873563253
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,episodes_after_reset_only,Naive B=8,9,242,0.9998084291187739,0.0005747126436781713
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,episodes_after_reset_only,Periodic-Reset,9,242,0.9996168582375478,0.0011494252873563253
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=2,9,215,0.9891039448746888,0.01586874316447141
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=4,9,215,0.9709635525673779,0.03925845939196825
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Bound-Aware B=8,9,215,0.9436542976847385,0.06358468037019187
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Cumulative,9,215,0.6173623021297868,0.03234222001574264
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Naive B=2,9,215,0.9944589926299181,0.008550832495528363
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Naive B=4,9,215,0.9884305442012882,0.016242431011526556
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Naive B=8,9,215,0.9566906725103395,0.05966669481860235
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episode_partly_before_reset,Periodic-Reset,9,215,0.8355226998863513,0.02250246531285923
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=2,9,136,0.9976797385620915,0.003425064229326192
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=4,9,136,0.9873150243003184,0.013420812235108284
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Bound-Aware B=8,9,136,0.9671080526227586,0.0370291027069154
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Cumulative,9,136,0.6192714094184681,0.019682794744968136
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Naive B=2,9,136,0.9980065359477125,0.0034979534852767513
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Naive B=4,9,136,0.9928976034858388,0.010690670879153642
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Naive B=8,9,136,0.964247213842802,0.04991547698481476
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,episodes_after_reset_only,Periodic-Reset,9,136,0.9959259259259259,0.007282070404954651
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=2,9,215,0.9979022682970052,0.0032895911513295454
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=4,9,215,0.9948575668970405,0.0077223595804933225
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Bound-Aware B=8,9,215,0.9872619113090982,0.019473369582485477
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Cumulative,9,215,0.6103342665507306,0.02837712242956442
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Naive B=2,9,215,0.998910154173312,0.0021700262877492656
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Naive B=4,9,215,0.9991626794258374,0.001821955288484279
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Naive B=8,9,215,0.9986786726918305,0.0021502649002411774
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episode_partly_before_reset,Periodic-Reset,9,215,0.8355226998863513,0.02250246531285923
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=2,9,136,0.9997222222222223,0.0008333333333333205
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=4,9,136,0.9993518518518518,0.0013028932666176091
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Bound-Aware B=8,9,136,0.9980065359477125,0.0034979534852767513
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Cumulative,9,136,0.6165004399195575,0.014089266687147179
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Naive B=2,9,136,0.9997222222222223,0.0008333333333333205
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Naive B=4,9,136,0.9997222222222223,0.0008333333333333205
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Naive B=8,9,136,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,episodes_after_reset_only,Periodic-Reset,9,136,0.9977777777777779,0.004187448175467058
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,episode_partly_before_reset,Bound-Aware B=2,9,101,0.9919612794612794,0.00912654351610576
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,episode_partly_before_reset,Bound-Aware B=4,9,101,0.9773316498316498,0.027575127411677173
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,episode_partly_before_reset,Bound-Aware B=8,9,101,0.9516873866873866,0.0544883454519732
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,episode_partly_before_reset,Cumulative,9,101,0.6416770266770268,0.0296607854371155
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,episode_partly_before_reset,Naive B=2,9,101,0.9919107744107745,0.011398417591017894
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,episode_partly_before_reset,Naive B=4,9,101,0.9913047138047139,0.011961049917591175
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,episode_partly_before_reset,Naive B=8,9,101,0.9565067340067339,0.06308796491576278
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,episode_partly_before_reset,Periodic-Reset,9,101,0.8408359233359234,0.015958798700569776
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,episodes_after_reset_only,Bound-Aware B=2,9,70,0.9987654320987654,0.003703703703703689
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,episodes_after_reset_only,Bound-Aware B=4,9,70,0.9890211640211641,0.015309953749095535
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,episodes_after_reset_only,Bound-Aware B=8,9,70,0.9705908289241623,0.03769342304303962
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,episodes_after_reset_only,Cumulative,9,70,0.6608465608465609,0.026560821034632216
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,episodes_after_reset_only,Naive B=2,9,70,0.9987654320987654,0.003703703703703689
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,episodes_after_reset_only,Naive B=4,9,70,0.9930555555555556,0.011785113019775794
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,episodes_after_reset_only,Naive B=8,9,70,0.9669753086419752,0.05182704433020934
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,episodes_after_reset_only,Periodic-Reset,9,70,0.9987654320987654,0.003703703703703689
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,episode_partly_before_reset,Bound-Aware B=2,9,101,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,episode_partly_before_reset,Bound-Aware B=4,9,101,0.9967171717171718,0.005575263482719435
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,episode_partly_before_reset,Bound-Aware B=8,9,101,0.9909006734006733,0.010687085288328404
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,episode_partly_before_reset,Cumulative,9,101,0.6272468272468272,0.02634810789440899
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,episode_partly_before_reset,Naive B=2,9,101,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,episode_partly_before_reset,Naive B=4,9,101,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,episode_partly_before_reset,Naive B=8,9,101,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,episode_partly_before_reset,Periodic-Reset,9,101,0.8430581455581456,0.019234034515153972
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,episodes_after_reset_only,Bound-Aware B=2,9,70,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,episodes_after_reset_only,Bound-Aware B=4,9,70,0.9993827160493827,0.0018518518518518563
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,episodes_after_reset_only,Bound-Aware B=8,9,70,0.9987654320987654,0.003703703703703689
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,episodes_after_reset_only,Cumulative,9,70,0.6445216049382716,0.018928520589004377
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,episodes_after_reset_only,Naive B=2,9,70,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,episodes_after_reset_only,Naive B=4,9,70,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,episodes_after_reset_only,Naive B=8,9,70,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,episodes_after_reset_only,Periodic-Reset,9,70,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,episode_partly_before_reset,Bound-Aware B=2,9,234,0.9925213675213674,0.008991512909682978
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,episode_partly_before_reset,Bound-Aware B=4,9,234,0.979059829059829,0.024616970435028716
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,episode_partly_before_reset,Bound-Aware B=8,9,234,0.9115384615384615,0.10790243922420163
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,episode_partly_before_reset,Cumulative,9,234,0.461111111111111,0.035936048372763145
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,episode_partly_before_reset,Naive B=2,9,234,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,episode_partly_before_reset,Naive B=4,9,234,0.9985042735042735,0.003006676769117584
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,episode_partly_before_reset,Naive B=8,9,234,0.9683760683760683,0.046084795212411385
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,episode_partly_before_reset,Periodic-Reset,9,234,0.9792735042735043,0.029382478554784208
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,episodes_after_reset_only,Bound-Aware B=2,9,126,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,episodes_after_reset_only,Bound-Aware B=4,9,126,0.9888888888888887,0.01688840590370384
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,episodes_after_reset_only,Bound-Aware B=8,9,126,0.9091269841269841,0.131951008310298
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,episodes_after_reset_only,Cumulative,9,126,0.528968253968254,0.02254844872009026
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,episodes_after_reset_only,Naive B=2,9,126,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,episodes_after_reset_only,Naive B=4,9,126,0.9996031746031746,0.0011904761904762123
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,episodes_after_reset_only,Naive B=8,9,126,0.971031746031746,0.04346461015125879
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,episodes_after_reset_only,Periodic-Reset,9,126,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,episode_partly_before_reset,Bound-Aware B=2,9,234,0.9991452991452991,0.0016959944301696347
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,episode_partly_before_reset,Bound-Aware B=4,9,234,0.9976495726495727,0.004276174379527681
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,episode_partly_before_reset,Bound-Aware B=8,9,234,0.9927350427350426,0.009110686156122969
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,episode_partly_before_reset,Cumulative,9,234,0.45683760683760677,0.034643566400778605
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,episode_partly_before_reset,Naive B=2,9,234,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,episode_partly_before_reset,Naive B=4,9,234,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,episode_partly_before_reset,Naive B=8,9,234,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,episode_partly_before_reset,Periodic-Reset,9,234,0.9978632478632478,0.004016014130173603
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,episodes_after_reset_only,Bound-Aware B=2,9,126,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,episodes_after_reset_only,Bound-Aware B=4,9,126,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,episodes_after_reset_only,Bound-Aware B=8,9,126,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,episodes_after_reset_only,Cumulative,9,126,0.5246031746031746,0.01910334111414423
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,episodes_after_reset_only,Naive B=2,9,126,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,episodes_after_reset_only,Naive B=4,9,126,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,episodes_after_reset_only,Naive B=8,9,126,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,episodes_after_reset_only,Periodic-Reset,9,126,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Bound-Aware B=2,9,288,0.9944444444444444,0.007079311051598018
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Bound-Aware B=4,9,288,0.9835069444444444,0.019827612642228955
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Bound-Aware B=8,9,288,0.9065972222222223,0.12179428862356173
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Cumulative,9,288,0.4946180555555555,0.02965778849480819
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Naive B=2,9,288,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Naive B=4,9,288,0.9998263888888889,0.0005208333333333262
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Naive B=8,9,288,0.9706597222222223,0.043341971294513594
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episode_partly_before_reset,Periodic-Reset,9,288,0.8685763888888889,0.02511502401797798
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Bound-Aware B=2,9,63,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Bound-Aware B=4,9,63,0.9920634920634921,0.01208201376796689
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Bound-Aware B=8,9,63,0.9063492063492062,0.1387556049816806
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Cumulative,9,63,0.5793650793650794,0.018365772167311296
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Naive B=2,9,63,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Naive B=4,9,63,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Naive B=8,9,63,0.9730158730158731,0.04115330004153242
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,episodes_after_reset_only,Periodic-Reset,9,63,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Bound-Aware B=2,9,288,0.9989583333333333,0.001746928107421737
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Bound-Aware B=4,9,288,0.997048611111111,0.0038626033786956955
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Bound-Aware B=8,9,288,0.9947916666666666,0.006582929510294038
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Cumulative,9,288,0.48142361111111115,0.025857421145555323
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Naive B=2,9,288,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Naive B=4,9,288,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Naive B=8,9,288,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episode_partly_before_reset,Periodic-Reset,9,288,0.8892361111111112,0.01272848896859367
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Bound-Aware B=2,9,63,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Bound-Aware B=4,9,63,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Bound-Aware B=8,9,63,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Cumulative,9,63,0.5690476190476191,0.01071428571428564
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Naive B=2,9,63,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Naive B=4,9,63,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Naive B=8,9,63,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,episodes_after_reset_only,Periodic-Reset,9,63,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,episode_partly_before_reset,Bound-Aware B=2,9,135,0.9929629629629628,0.009043789220055446
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,episode_partly_before_reset,Bound-Aware B=4,9,135,0.9877777777777776,0.016914819275153776
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,episode_partly_before_reset,Bound-Aware B=8,9,135,0.9055555555555554,0.12171232020173174
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,episode_partly_before_reset,Cumulative,9,135,0.5462962962962963,0.035057272365074506
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,episode_partly_before_reset,Naive B=2,9,135,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,episode_partly_before_reset,Naive B=4,9,135,0.9996296296296295,0.0011111111111111445
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,episode_partly_before_reset,Naive B=8,9,135,0.9696296296296296,0.044235620527543054
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,episode_partly_before_reset,Periodic-Reset,9,135,0.8507407407407407,0.03832528095779364
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,episodes_after_reset_only,Bound-Aware B=2,9,36,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,episodes_after_reset_only,Bound-Aware B=4,9,36,0.9986111111111112,0.004166666666666685
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,episodes_after_reset_only,Bound-Aware B=8,9,36,0.901388888888889,0.14796067420470588
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,episodes_after_reset_only,Cumulative,9,36,0.6486111111111111,0.020198666072567973
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,episodes_after_reset_only,Naive B=2,9,36,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,episodes_after_reset_only,Naive B=4,9,36,0.9986111111111112,0.004166666666666685
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,episodes_after_reset_only,Naive B=8,9,36,0.9694444444444444,0.04681709386300887
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,episodes_after_reset_only,Periodic-Reset,9,36,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,episode_partly_before_reset,Bound-Aware B=2,9,135,0.9996296296296295,0.0011111111111111445
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,episode_partly_before_reset,Bound-Aware B=4,9,135,0.9974074074074074,0.004339027597725936
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,episode_partly_before_reset,Bound-Aware B=8,9,135,0.9925925925925926,0.009541980020732152
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,episode_partly_before_reset,Cumulative,9,135,0.5207407407407407,0.020868488856658866
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,episode_partly_before_reset,Naive B=2,9,135,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,episode_partly_before_reset,Naive B=4,9,135,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,episode_partly_before_reset,Naive B=8,9,135,0.9996296296296295,0.0011111111111111445
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,episode_partly_before_reset,Periodic-Reset,9,135,0.8714814814814814,0.018642179706180605
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,episodes_after_reset_only,Bound-Aware B=2,9,36,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,episodes_after_reset_only,Bound-Aware B=4,9,36,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,episodes_after_reset_only,Bound-Aware B=8,9,36,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,episodes_after_reset_only,Cumulative,9,36,0.6263888888888889,0.007511565157216613
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,episodes_after_reset_only,Naive B=2,9,36,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,episodes_after_reset_only,Naive B=4,9,36,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,episodes_after_reset_only,Naive B=8,9,36,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,episodes_after_reset_only,Periodic-Reset,9,36,1.0,0.0

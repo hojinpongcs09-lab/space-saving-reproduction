@@ -1,0 +1,10 @@
+scenario=highcard alpha=1 repeat=0 seed=1768352239344068325 queries=39 | cumulative P/R=0.962821/0.962821 | bound-aware B=4 P/R=0.874359/0.874359 cert=0 violations=0
+scenario=highcard alpha=1 repeat=1 seed=1768352239344069332 queries=39 | cumulative P/R=0.967949/0.967949 | bound-aware B=4 P/R=0.879487/0.879487 cert=0 violations=0
+scenario=highcard alpha=1 repeat=2 seed=1768352239344070339 queries=39 | cumulative P/R=0.961538/0.961538 | bound-aware B=4 P/R=0.884615/0.884615 cert=0 violations=0
+scenario=highcard alpha=1.5 repeat=0 seed=1768352239343233826 queries=39 | cumulative P/R=0.970513/0.970513 | bound-aware B=4 P/R=0.905128/0.905128 cert=0 violations=0
+scenario=highcard alpha=1.5 repeat=1 seed=1768352239343234833 queries=39 | cumulative P/R=0.979487/0.979487 | bound-aware B=4 P/R=0.926923/0.926923 cert=0 violations=0
+scenario=highcard alpha=1.5 repeat=2 seed=1768352239343235840 queries=39 | cumulative P/R=0.983333/0.983333 | bound-aware B=4 P/R=0.925641/0.925641 cert=0 violations=0
+scenario=highcard alpha=2 repeat=0 seed=1768352239342071167 queries=39 | cumulative P/R=0.952564/0.952564 | bound-aware B=4 P/R=0.828205/0.828205 cert=0 violations=0
+scenario=highcard alpha=2 repeat=1 seed=1768352239342072174 queries=39 | cumulative P/R=0.944872/0.944872 | bound-aware B=4 P/R=0.820513/0.820513 cert=0 violations=0
+scenario=highcard alpha=2 repeat=2 seed=1768352239342073181 queries=39 | cumulative P/R=0.95641/0.95641 | bound-aware B=4 P/R=0.847436/0.847436 cert=0 violations=0
+Saved /results/sweeps/highcard_share/u0.75_M1600.csv

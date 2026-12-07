@@ -1,0 +1,24 @@
+[2026-12-06T22:05:58Z] ok: benchmark build
+[2026-12-06T22:05:58Z] main batch benchmark (pinned to CPU 10)
+[2026-12-06T22:14:20Z] ok: batch benchmark
+[2026-12-06T22:14:20Z] memory probe: one process per method and budget
+[2026-12-06T22:14:20Z] ok: memory Cumulative M=400
+[2026-12-06T22:14:20Z] ok: memory Periodic M=400
+[2026-12-06T22:14:20Z] ok: memory Block2 M=400
+[2026-12-06T22:14:20Z] ok: memory Block4 M=400
+[2026-12-06T22:14:21Z] ok: memory Block8 M=400
+[2026-12-06T22:14:21Z] ok: memory Cumulative M=1600
+[2026-12-06T22:14:21Z] ok: memory Periodic M=1600
+[2026-12-06T22:14:21Z] ok: memory Block2 M=1600
+[2026-12-06T22:14:21Z] ok: memory Block4 M=1600
+[2026-12-06T22:14:21Z] ok: memory Block8 M=1600
+[2026-12-06T22:14:21Z] ok: memory Cumulative M=6400
+[2026-12-06T22:14:21Z] ok: memory Periodic M=6400
+[2026-12-06T22:14:21Z] ok: memory Block2 M=6400
+[2026-12-06T22:14:22Z] ok: memory Block4 M=6400
+[2026-12-06T22:14:22Z] ok: memory Block8 M=6400
+[2026-12-06T22:14:22Z] original instrumented timing (windowed_experiment, interleaved per-packet clock)
+[2026-12-06T22:14:42Z] ok: instrumented round 1
+[2026-12-06T22:15:02Z] ok: instrumented round 2
+[2026-12-06T22:15:23Z] ok: instrumented round 3
+[2026-12-06T22:15:23Z] benchmark pipeline done

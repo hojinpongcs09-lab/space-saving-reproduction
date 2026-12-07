@@ -1,0 +1,6 @@
+utc=2026-12-06T17:16:10Z loadavg=1.36 1.76 1.98 5/1882 178
+pin=10 cur_freq_khz=4771505
+Cpus_allowed_list:	10-11
+utc=2026-12-06T17:16:30Z loadavg=1.26 1.71 1.95 1/1883 187
+pin=10 cur_freq_khz=4900000
+Cpus_allowed_list:	10-11

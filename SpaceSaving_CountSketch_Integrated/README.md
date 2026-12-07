@@ -166,7 +166,7 @@ Ground Truth currently sorts by descending exact frequency and then ascending Fl
 4. The fixed-1,000-counter run is supplementary and project-selected. One fixed budget is not enough to claim an optimal resource setting; a budget sensitivity sweep (e.g. 500/1,000/1,500/2,000) would strengthen the analysis.
 5. The windowed implementation only supports block-boundary queries after a full window. It does not support arbitrary-time expiry or per-packet exact sliding-window queries.
 6. A strict Top-k membership certificate can be unavailable even when the returned set is correct; “not certified” means the intervals overlap, not necessarily that the answer is wrong.
-7. The windowed experiment's abrupt-shift workload uses disjoint old/new ID halves. This is a controlled synthetic workload, not a trace-driven evaluation. A trace-based or less extreme gradual-shift workload would strengthen external validity.
+7. The windowed experiment's abrupt-shift workload uses disjoint old/new ID halves. This is a controlled synthetic workload. A short MAWI real-trace evaluation (one link, ~18 s) was added later; see `results/native-container/2026-12-06/RESULTS_ZH.md` section 9.
 8. The reported memory is a deterministic estimate of persistent owned structures (or allocator live delta for the Figure 6 experiment), not peak RSS. State the metric when reporting memory.
 9. Three random seeds are an initial replication level. For a final report, retain per-seed values and discuss variability; more seeds are advisable if runtime permits.
 10. CountSketch uses a project-selected `7 × 8192` configuration. Although the paper mentions a target `δ=0.01` and a fitted factor, this implementation does not claim the chosen dimensions reproduce the original authors' exact parameterization or a formal δ guarantee.
@@ -235,3 +235,44 @@ The old sensitivity CSVs have not been automatically relabeled or fabricated.
 ```sh
 make test windowed-walkthrough
 ```
+
+## Bare-metal container experiments (2026-12-06, final results)
+
+Final analysis (Traditional Chinese, RQ1–RQ5):
+[results/native-container/2026-12-06/RESULTS_ZH.md](results/native-container/2026-12-06/RESULTS_ZH.md).
+
+What was added on branch `research/bare-metal-container-experiments`:
+
+| Item | Where |
+|---|---|
+| Shared deterministic workload generator (legacy four scenarios bit-identical to `cabdc85`; five pre-registered challenging workloads) | `include/workloads.hpp`, [docs/CHALLENGING_WORKLOADS.md](docs/CHALLENGING_WORKLOADS.md) |
+| Workload regression + randomized oracle property tests | `tests/test_workloads.cpp`, `tests/test_windowed_properties.cpp` (part of `make test`) |
+| Batch-timed benchmark: pre-generated streams, independent per-method replays, shuffled order, per-query timing on the real state | `src/batch_benchmark.cpp`, [docs/BENCHMARK_METHODOLOGY.md](docs/BENCHMARK_METHODOLOGY.md) |
+| Restricted dev container and host launcher for the `--network none`, CPU-pinned experiment pipeline | [container/README.md](container/README.md) |
+| Analysis scripts | `scripts/analyze_accuracy.py`, `scripts/analyze_benchmark.py`, `scripts/supplementary_analysis.py`, `scripts/compare_windowed_csv.py`; amendments: `scripts/shift_interval_analysis.py`, `scripts/block_boundary_analysis.py` (A3/A4), `scripts/query_phase_analysis.py` (A6), `scripts/analyze_trace.py` (A5) |
+| Query-phase option `windowed_experiment --blocks LIST` (A6) | `src/windowed_experiment.cpp`, `tests/test_blocks_option.sh` |
+| Real-trace input: pcap → flow-ID converter and `windowed_experiment --trace-file` (A5) | `src/pcap_to_ids.cpp`, `include/pcap_flow.hpp`, `tests/test_pcap_flow.cpp`, `tests/test_trace_input.sh`, [docs/REAL_TRACE.md](docs/REAL_TRACE.md) |
+| Bound-Aware vs Naive mechanism diagnostic (accuracy only) | `src/merge_error_diagnostic.cpp` (`make build/merge_error_diagnostic`) |
+
+Reproduce on the host (refuses dirty trees and never overwrites a run directory):
+
+```sh
+container/run_experiments.sh --quick   # minutes, pipeline smoke test
+container/run_experiments.sh           # full run (~11 min on i7-12700KF)
+```
+
+Supplementary tables after a run (inside the dev container):
+
+```sh
+make build/merge_error_diagnostic
+./build/merge_error_diagnostic results/native-container/<date>/diagnostics/merge_error_diagnostic.csv
+python3 scripts/supplementary_analysis.py --run-dir results/native-container/<date>/<run-id> \
+  --diagnostic results/native-container/<date>/diagnostics/merge_error_diagnostic.csv \
+  --out results/native-container/<date>/diagnostics
+```
+
+Timing note: `windowed_experiment` still reports its original interleaved,
+per-packet-clock update times (kept for comparability with earlier CSVs and
+PR #7's VM run). On the same machine that method adds ~12–15 ns/packet and
+reverses the Cumulative-vs-windowed ordering; use the batch benchmark for
+runtime conclusions.

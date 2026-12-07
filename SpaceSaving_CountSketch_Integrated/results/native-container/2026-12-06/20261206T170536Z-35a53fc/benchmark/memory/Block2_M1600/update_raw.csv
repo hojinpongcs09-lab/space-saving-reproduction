@@ -1,0 +1,2 @@
+scenario,alpha,repeat,seed,total_counters,method,blocks,round,timer_mode,order_position,packets,update_ns_total,ns_per_packet,mpps,construct_ns,timed_segments,persistent_bytes,maxrss_kb_before,maxrss_kb_after,cpu_start,cpu_end,checksum
+static,1,0,2026,1600,Block2,2,1,batch,1,2000000,40703583,20.3517915,49.13572351,2869,39,205176,11604,11764,10,10,13060268723301421053

@@ -1,0 +1,16 @@
+events=2000000
+alphabet=10000
+window=100000
+topk=20
+query_interval=50000
+query_points=39
+scenarios=static
+repeats=1
+rounds=1
+seed=2026
+order_seed=777
+timer=batch
+warmup=0
+counters=400 
+alphas=1 
+methods=Block4 

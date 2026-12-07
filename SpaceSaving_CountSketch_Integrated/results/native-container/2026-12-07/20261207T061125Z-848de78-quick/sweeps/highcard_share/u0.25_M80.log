@@ -1,0 +1,3 @@
+scenario=highcard alpha=1 repeat=0 seed=1768352239344068325 queries=19 | cumulative P/R=0.994737/0.994737 | bound-aware B=4 P/R=0.647368/0.647368 cert=0 violations=0
+scenario=highcard alpha=2 repeat=0 seed=1768352239343233826 queries=19 | cumulative P/R=0.984211/0.984211 | bound-aware B=4 P/R=0.778947/0.778947 cert=0 violations=0
+Saved /results/sweeps/highcard_share/u0.25_M80.csv

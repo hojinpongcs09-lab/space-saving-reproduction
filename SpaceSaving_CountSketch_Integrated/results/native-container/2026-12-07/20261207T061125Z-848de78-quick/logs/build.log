@@ -1,0 +1,17 @@
+mkdir -p build
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/figure6_comparison.cpp src/space_saving.cpp src/count_sketch.cpp -o build/figure6_comparison
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude tests/test_space_saving.cpp src/space_saving.cpp -o build/test_space_saving
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude tests/test_count_sketch.cpp src/count_sketch.cpp -o build/test_count_sketch
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/windowed_experiment.cpp src/windowed_space_saving.cpp src/space_saving.cpp -o build/windowed_experiment
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude tests/test_windowed_space_saving.cpp src/windowed_space_saving.cpp src/space_saving.cpp -o build/test_windowed_space_saving
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/batch_benchmark.cpp src/windowed_space_saving.cpp src/space_saving.cpp -o build/batch_benchmark
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude tests/test_workloads.cpp -o build/test_workloads
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude tests/test_windowed_properties.cpp src/windowed_space_saving.cpp src/space_saving.cpp -o build/test_windowed_properties
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/merge_error_diagnostic.cpp src/windowed_space_saving.cpp src/space_saving.cpp -o build/merge_error_diagnostic
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/pcap_to_ids.cpp -o build/pcap_to_ids
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude tests/test_pcap_flow.cpp -o build/test_pcap_flow
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude tests/write_workload_stream.cpp -o build/write_workload_stream
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude tests/windowed_walkthrough.cpp src/windowed_space_saving.cpp src/space_saving.cpp -o build/windowed_walkthrough
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude tests/test_topk_metrics.cpp -o build/test_topk_metrics
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude tests/test_periodic_reset_space_saving.cpp src/space_saving.cpp -o build/test_periodic_reset_space_saving
+exit_code=0

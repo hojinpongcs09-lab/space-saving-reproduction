@@ -1,0 +1,2 @@
+set -o pipefail
+/work/src/build/windowed_experiment --events 200000 --alphabet 1000 --window 20000 --topk 10 --query-interval 10000 --repeats 1 --alphas 1,2 --counters 80 --scenarios switching --switch-period-w 1.0 --validate --output /results/sweeps/switch_period/p1.0_M80.csv --query-log /results/sweeps/switch_period/p1.0_M80.queries.csv --episode-log /results/sweeps/switch_period/p1.0_M80.episodes.csv > /results/sweeps/switch_period/p1.0_M80.log 2>&1

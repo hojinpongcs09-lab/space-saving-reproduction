@@ -1,0 +1,1121 @@
+experiment,scenario,workload_params,window,total_counters,category,method_label,n_seed_alpha,n_queries,tie_recall_mean,tie_recall_sd
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Bound-Aware B=2,9,180,0.9974999999999999,0.004841229182759264
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Bound-Aware B=4,9,180,0.9877777777777779,0.01348867838019885
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Bound-Aware B=8,9,180,0.9647222222222221,0.03518798721786241
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Cumulative,9,180,0.6222222222222222,0.020327184862750765
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Naive B=2,9,180,0.9988888888888889,0.002534484387624253
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Naive B=4,9,180,0.9927777777777776,0.01100031565203685
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Naive B=8,9,180,0.9627777777777777,0.05249173215321106
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Periodic-Reset,9,180,0.9991666666666666,0.0024999999999999727
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,162,0.9882878492527615,0.017007430722659728
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,162,0.9691281580858464,0.04172029248429163
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,162,0.9429977449069296,0.06661339014640508
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Cumulative,9,162,0.6070070328326262,0.027856131251964518
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=2,9,162,0.9935185185185185,0.00941990275434061
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=4,9,162,0.9882878492527615,0.016312711351517333
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=8,9,162,0.9582607116920843,0.05708715806709959
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,162,0.7846252341092382,0.013163726346326106
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,8,9,0.9875,0.0353553390593274
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,8,9,0.95625,0.08210402808980465
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,8,9,0.91875,0.11630471062809844
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Cumulative,8,9,0.721875,0.09007685210815422
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=2,8,9,0.9875,0.0353553390593274
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=4,8,9,0.98125,0.037201190457142264
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=8,8,9,0.93125,0.09613049166924836
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Periodic-Reset,8,9,0.94375,0.0942545944314046
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,aligned,Bound-Aware B=2,9,180,0.9988888888888889,0.002534484387624246
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,aligned,Bound-Aware B=4,9,180,0.9972222222222222,0.005220818369225732
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,aligned,Bound-Aware B=8,9,180,0.9883333333333333,0.012808688457449544
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,aligned,Cumulative,9,180,0.6183333333333334,0.019685019685029552
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,aligned,Naive B=2,9,180,0.9997222222222223,0.0008333333333333343
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,aligned,Naive B=4,9,180,0.9997222222222223,0.0008333333333333343
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,aligned,Naive B=8,9,180,0.995,0.00760345316287279
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,aligned,Periodic-Reset,9,180,0.9997222222222223,0.0008333333333333343
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,162,0.9959876543209876,0.006381504051893605
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,162,0.9873781676413255,0.0183934746690173
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,162,0.9691281580858464,0.040737750139843494
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,nonaligned_hotflow_before_reset,Cumulative,9,162,0.6029927760577916,0.024989924039083775
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,nonaligned_hotflow_before_reset,Naive B=2,9,162,0.9975308641975309,0.0037895151721631967
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,nonaligned_hotflow_before_reset,Naive B=4,9,162,0.9978395061728396,0.003615856331438214
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,nonaligned_hotflow_before_reset,Naive B=8,9,162,0.992883079157589,0.010395454857764504
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,nonaligned_hotflow_before_reset,Periodic-Reset,9,162,0.7846252341092382,0.013163726346326106
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,8,9,0.99375,0.017677669529663712
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,8,9,0.9875,0.0353553390593274
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,8,9,0.95625,0.08210402808980465
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,nonaligned_no_hotflow_before_reset,Cumulative,8,9,0.721875,0.09007685210815422
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,nonaligned_no_hotflow_before_reset,Naive B=2,8,9,0.99375,0.017677669529663712
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,nonaligned_no_hotflow_before_reset,Naive B=4,8,9,0.99375,0.017677669529663712
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,nonaligned_no_hotflow_before_reset,Naive B=8,8,9,0.9875,0.023145502494313817
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,800,nonaligned_no_hotflow_before_reset,Periodic-Reset,8,9,0.95,0.08864052604279185
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Bound-Aware B=2,9,180,0.9997222222222223,0.0008333333333333343
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Bound-Aware B=4,9,180,0.9986111111111112,0.003333333333333378
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Bound-Aware B=8,9,180,0.9972222222222222,0.005220818369225732
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Cumulative,9,180,0.6166666666666667,0.019202864369671512
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Naive B=2,9,180,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Naive B=4,9,180,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Naive B=8,9,180,0.9997222222222223,0.0008333333333333412
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Periodic-Reset,9,180,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,162,0.9978395061728396,0.003615856331438214
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,162,0.9950617283950618,0.007705239341246808
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,162,0.9867446393762184,0.02017371697883774
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Cumulative,9,162,0.6014495661812483,0.02402564986317497
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=2,9,162,0.9987654320987654,0.0024497697324672367
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=4,9,162,0.9990740740740741,0.0019641855032959633
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=8,9,162,0.9987654320987654,0.0020180087701577192
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,162,0.7846252341092382,0.013163726346326106
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,8,9,0.99375,0.017677669529663712
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,8,9,0.99375,0.017677669529663712
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,8,9,0.9875,0.0353553390593274
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Cumulative,8,9,0.721875,0.09007685210815422
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=2,8,9,0.99375,0.017677669529663712
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=4,8,9,0.99375,0.017677669529663712
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=8,8,9,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Periodic-Reset,8,9,0.95625,0.08634441002668984
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,aligned,Bound-Aware B=2,9,180,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,aligned,Bound-Aware B=4,9,180,0.9997222222222223,0.0008333333333333343
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,aligned,Bound-Aware B=8,9,180,0.9983333333333333,0.0033071891388307263
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,aligned,Cumulative,9,180,0.616111111111111,0.01920738428602685
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,aligned,Naive B=2,9,180,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,aligned,Naive B=4,9,180,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,aligned,Naive B=8,9,180,0.9994444444444444,0.0011023963796102834
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,aligned,Periodic-Reset,9,180,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,162,0.9990740740740741,0.001388888888888884
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,162,0.9978395061728396,0.003615856331438214
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,162,0.9944444444444444,0.008784104611578804
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,nonaligned_hotflow_before_reset,Cumulative,9,162,0.5999063563047051,0.022777664378786984
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,nonaligned_hotflow_before_reset,Naive B=2,9,162,0.9993827160493827,0.0012248848662336032
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,nonaligned_hotflow_before_reset,Naive B=4,9,162,0.9996913580246913,0.0009259259259259003
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,nonaligned_hotflow_before_reset,Naive B=8,9,162,0.9996913580246913,0.0009259259259259003
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,nonaligned_hotflow_before_reset,Periodic-Reset,9,162,0.7846252341092382,0.013163726346326106
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,8,9,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,8,9,0.99375,0.017677669529663712
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,8,9,0.99375,0.017677669529663712
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,nonaligned_no_hotflow_before_reset,Cumulative,8,9,0.721875,0.09007685210815422
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,nonaligned_no_hotflow_before_reset,Naive B=2,8,9,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,nonaligned_no_hotflow_before_reset,Naive B=4,8,9,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,nonaligned_no_hotflow_before_reset,Naive B=8,8,9,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,3200,nonaligned_no_hotflow_before_reset,Periodic-Reset,8,9,0.95625,0.08634441002668984
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,aligned,Bound-Aware B=2,9,180,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,aligned,Bound-Aware B=4,9,180,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,aligned,Bound-Aware B=8,9,180,0.9991666666666666,0.001767766952966433
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,aligned,Cumulative,9,180,0.616111111111111,0.01920738428602685
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,aligned,Naive B=2,9,180,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,aligned,Naive B=4,9,180,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,aligned,Naive B=8,9,180,0.9997222222222223,0.0008333333333333412
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,aligned,Periodic-Reset,9,180,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,162,0.9993827160493827,0.0012248848662335954
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,162,0.9990740740740741,0.001388888888888884
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,162,0.998148148148148,0.003105649968749793
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,nonaligned_hotflow_before_reset,Cumulative,9,162,0.5995977143293965,0.022411006044305452
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,nonaligned_hotflow_before_reset,Naive B=2,9,162,0.9996913580246913,0.0009259259259259003
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,nonaligned_hotflow_before_reset,Naive B=4,9,162,0.9996913580246913,0.0009259259259259003
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,nonaligned_hotflow_before_reset,Naive B=8,9,162,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,nonaligned_hotflow_before_reset,Periodic-Reset,9,162,0.7846252341092382,0.013163726346326106
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,8,9,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,8,9,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,8,9,0.99375,0.017677669529663712
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,nonaligned_no_hotflow_before_reset,Cumulative,8,9,0.721875,0.09007685210815422
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,nonaligned_no_hotflow_before_reset,Naive B=2,8,9,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,nonaligned_no_hotflow_before_reset,Naive B=4,8,9,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,nonaligned_no_hotflow_before_reset,Naive B=8,8,9,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,6400,nonaligned_no_hotflow_before_reset,Periodic-Reset,8,9,0.95625,0.08634441002668984
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,aligned,Bound-Aware B=2,9,180,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,aligned,Bound-Aware B=4,9,180,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,aligned,Bound-Aware B=8,9,180,0.9997222222222223,0.0008333333333333412
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,aligned,Cumulative,9,180,0.6158333333333333,0.019080421903092185
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,aligned,Naive B=2,9,180,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,aligned,Naive B=4,9,180,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,aligned,Naive B=8,9,180,0.9997222222222223,0.0008333333333333412
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,aligned,Periodic-Reset,9,180,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,162,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,162,0.9993827160493827,0.0012248848662335954
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,162,0.9984567901234568,0.002449769732467217
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,nonaligned_hotflow_before_reset,Cumulative,9,162,0.5995977143293965,0.022411006044305452
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,nonaligned_hotflow_before_reset,Naive B=2,9,162,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,nonaligned_hotflow_before_reset,Naive B=4,9,162,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,nonaligned_hotflow_before_reset,Naive B=8,9,162,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,nonaligned_hotflow_before_reset,Periodic-Reset,9,162,0.7846252341092382,0.013163726346326106
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,8,9,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,8,9,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,8,9,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,nonaligned_no_hotflow_before_reset,Cumulative,8,9,0.721875,0.09007685210815422
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,nonaligned_no_hotflow_before_reset,Naive B=2,8,9,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,nonaligned_no_hotflow_before_reset,Naive B=4,8,9,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,nonaligned_no_hotflow_before_reset,Naive B=8,8,9,1.0,0.0
+challenging,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,10000,nonaligned_no_hotflow_before_reset,Periodic-Reset,8,9,0.95625,0.08634441002668984
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Bound-Aware B=2,9,180,0.9947222222222223,0.006428020258558905
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Bound-Aware B=4,9,180,0.9841666666666666,0.0188745860881769
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Bound-Aware B=8,9,180,0.9063888888888888,0.12240500852134735
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Cumulative,9,180,0.5175,0.02471714991660648
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Naive B=2,9,180,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Naive B=4,9,180,0.9997222222222223,0.0008333333333333412
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Naive B=8,9,180,0.9694444444444444,0.04522129230548131
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Periodic-Reset,9,180,0.9763888888888889,0.02666666666666663
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,0.9961988304093568,0.00604563541758341
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,0.9859649122807017,0.018514799051934636
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.9067251461988304,0.12743549174091087
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Cumulative,9,171,0.5017543859649122,0.030434298700579933
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Naive B=2,9,171,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Naive B=4,9,171,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Naive B=8,9,171,0.9728070175438597,0.04023390750373862
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.8035087719298245,0.02189910128564903
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,aligned,Bound-Aware B=2,9,180,0.9969444444444444,0.003908679799852886
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,aligned,Bound-Aware B=4,9,180,0.995,0.005994789404140837
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,aligned,Bound-Aware B=8,9,180,0.9827777777777776,0.02059446392709573
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,aligned,Cumulative,9,180,0.5102777777777778,0.02336679148801661
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,aligned,Naive B=2,9,180,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,aligned,Naive B=4,9,180,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,aligned,Naive B=8,9,180,0.9991666666666666,0.001767766952966433
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,aligned,Periodic-Reset,9,180,0.9902777777777777,0.014055939827860789
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,0.9982456140350878,0.002942194707236575
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,0.9961988304093568,0.00604563541758341
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.9847953216374269,0.021043492168237143
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,nonaligned_hotflow_before_reset,Cumulative,9,171,0.49064327485380116,0.024122807017543827
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,nonaligned_hotflow_before_reset,Naive B=2,9,171,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,nonaligned_hotflow_before_reset,Naive B=4,9,171,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,nonaligned_hotflow_before_reset,Naive B=8,9,171,0.9997076023391812,0.0008771929824561562
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,800,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.8116959064327485,0.019117977822546827
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Bound-Aware B=2,9,180,0.9988888888888889,0.00220479275922053
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Bound-Aware B=4,9,180,0.9969444444444444,0.003908679799852886
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Bound-Aware B=8,9,180,0.995,0.005994789404140837
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Cumulative,9,180,0.5069444444444444,0.02307520916000062
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Naive B=2,9,180,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Naive B=4,9,180,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Naive B=8,9,180,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Periodic-Reset,9,180,0.9966666666666666,0.005000000000000027
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,0.9994152046783626,0.0011604172416949572
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,0.9982456140350878,0.002942194707236575
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.9964912280701754,0.005425138981075876
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Cumulative,9,171,0.4868421052631579,0.022903809454643702
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Naive B=2,9,171,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Naive B=4,9,171,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Naive B=8,9,171,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.8169590643274853,0.021057199796768105
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,aligned,Bound-Aware B=2,9,180,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,aligned,Bound-Aware B=4,9,180,0.9988888888888889,0.00220479275922053
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,aligned,Bound-Aware B=8,9,180,0.9972222222222222,0.0038414768572053613
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,aligned,Cumulative,9,180,0.5047222222222222,0.022059735819915063
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,aligned,Naive B=2,9,180,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,aligned,Naive B=4,9,180,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,aligned,Naive B=8,9,180,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,aligned,Periodic-Reset,9,180,0.9997222222222223,0.0008333333333333205
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,0.9994152046783626,0.0011604172416949572
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,0.9994152046783626,0.0011604172416949572
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.9982456140350878,0.002942194707236575
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,nonaligned_hotflow_before_reset,Cumulative,9,171,0.4850877192982456,0.022599426364891675
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,nonaligned_hotflow_before_reset,Naive B=2,9,171,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,nonaligned_hotflow_before_reset,Naive B=4,9,171,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,nonaligned_hotflow_before_reset,Naive B=8,9,171,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,3200,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.8181286549707603,0.021678383081153392
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,aligned,Bound-Aware B=2,9,180,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,aligned,Bound-Aware B=4,9,180,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,aligned,Bound-Aware B=8,9,180,0.9988888888888889,0.00220479275922053
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,aligned,Cumulative,9,180,0.5047222222222222,0.022059735819915063
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,aligned,Naive B=2,9,180,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,aligned,Naive B=4,9,180,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,aligned,Naive B=8,9,180,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,aligned,Periodic-Reset,9,180,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,0.9994152046783626,0.0011604172416949572
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.9994152046783626,0.0011604172416949572
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,nonaligned_hotflow_before_reset,Cumulative,9,171,0.4845029239766081,0.022539763434262464
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,nonaligned_hotflow_before_reset,Naive B=2,9,171,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,nonaligned_hotflow_before_reset,Naive B=4,9,171,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,nonaligned_hotflow_before_reset,Naive B=8,9,171,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,6400,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.8190058479532163,0.02255256163540783
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,aligned,Bound-Aware B=2,9,180,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,aligned,Bound-Aware B=4,9,180,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,aligned,Bound-Aware B=8,9,180,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,aligned,Cumulative,9,180,0.5047222222222222,0.022059735819915063
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,aligned,Naive B=2,9,180,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,aligned,Naive B=4,9,180,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,aligned,Naive B=8,9,180,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,aligned,Periodic-Reset,9,180,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.9994152046783626,0.0011604172416949572
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,nonaligned_hotflow_before_reset,Cumulative,9,171,0.4842105263157895,0.02248422038241455
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,nonaligned_hotflow_before_reset,Naive B=2,9,171,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,nonaligned_hotflow_before_reset,Naive B=4,9,171,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,nonaligned_hotflow_before_reset,Naive B=8,9,171,1.0,0.0
+challenging,switching,period_w=0.75;share=0.2;hot_ids=0,100000,10000,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.8190058479532163,0.02255256163540783
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Bound-Aware B=2,9,180,0.9991666666666666,0.0017677669529664233
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Bound-Aware B=4,9,180,0.9258333333333333,0.11099690310995164
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Bound-Aware B=8,9,180,0.8430555555555554,0.12323616667917639
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Cumulative,9,180,0.991111111111111,0.004526158538000068
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Naive B=2,9,180,0.9997222222222223,0.0008333333333333343
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Naive B=4,9,180,0.9591666666666667,0.0613392207319264
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Naive B=8,9,180,0.9083333333333332,0.0983298021964857
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Periodic-Reset,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,160,0.999673202614379,0.0009803921568627433
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,160,0.9254606935366739,0.11024971642006663
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,160,0.847657713182739,0.12621206032465374
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Cumulative,9,160,0.9887227429958337,0.0035176972309206075
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=2,9,160,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=4,9,160,0.9604665940450254,0.05948563080592334
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=8,9,160,0.9039268241409624,0.10239329216087013
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,160,0.94319255723732,0.061834152666802096
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,8,11,0.9979166666666667,0.005892556509887873
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,8,11,0.9177083333333333,0.11550763563024256
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,8,11,0.83125,0.18310321055155127
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Cumulative,8,11,0.9895833333333334,0.019795582319423684
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=2,8,11,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=4,8,11,0.9520833333333334,0.06751689970690113
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=8,8,11,0.8833333333333333,0.12567279257520622
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Periodic-Reset,8,11,0.9572916666666667,0.055176035026720104
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Bound-Aware B=2,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Bound-Aware B=4,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Bound-Aware B=8,9,180,0.9980555555555556,0.0030046260628867083
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Cumulative,9,180,0.991111111111111,0.004526158538000068
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Naive B=2,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Naive B=4,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Naive B=8,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Periodic-Reset,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,160,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,160,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,160,0.9993464052287582,0.001960784313725518
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Cumulative,9,160,0.9887227429958337,0.0035176972309206075
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=2,9,160,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=4,9,160,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=8,9,160,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,160,0.94319255723732,0.061834152666802096
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,8,11,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,8,11,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,8,11,0.9979166666666667,0.005892556509887873
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Cumulative,8,11,0.9895833333333334,0.019795582319423684
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=2,8,11,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=4,8,11,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=8,8,11,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Periodic-Reset,8,11,0.9572916666666667,0.055176035026720104
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Bound-Aware B=2,9,180,0.9972222222222222,0.004583333333333381
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Bound-Aware B=4,9,180,0.8705555555555555,0.1794513242575205
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Bound-Aware B=8,9,180,0.7286111111111111,0.22690551141634058
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Cumulative,9,180,0.8941666666666666,0.14257125411526692
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Naive B=2,9,180,0.9991666666666666,0.002500000000000043
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Naive B=4,9,180,0.9502777777777778,0.07222409185614205
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Naive B=8,9,180,0.8938888888888887,0.11438771180118566
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Periodic-Reset,9,180,0.9991666666666666,0.0017677669529663953
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,158,0.9973379629629631,0.005588012826191334
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,158,0.8645136977793066,0.18755714146913147
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,158,0.7188091245270037,0.23459024165725084
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Cumulative,9,158,0.890644588732179,0.14575841144876048
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=2,9,158,0.9984182098765432,0.0024742544359296578
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=4,9,158,0.9494499627336315,0.06921560165347888
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=8,9,158,0.8897197377976531,0.11396678203657855
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,158,0.8020762861674885,0.01585162659978258
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,8,13,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,8,13,0.903125,0.12708089380952814
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,8,13,0.7916666666666666,0.1266165314315079
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Cumulative,8,13,0.9083333333333333,0.14522833690871026
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=2,8,13,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=4,8,13,0.9520833333333334,0.07737637349089949
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=8,8,13,0.8958333333333334,0.10157490003667398
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Periodic-Reset,8,13,0.8041666666666667,0.03212080372198103
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Bound-Aware B=2,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Bound-Aware B=4,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Bound-Aware B=8,9,180,0.9927777777777779,0.011211353372561524
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Cumulative,9,180,0.8944444444444444,0.14276717156887916
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Naive B=2,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Naive B=4,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Naive B=8,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Periodic-Reset,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,158,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,158,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,158,0.9927854938271605,0.012164896955401178
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Cumulative,9,158,0.8903359467568703,0.1462345751162561
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=2,9,158,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=4,9,158,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=8,9,158,0.9986882716049382,0.0022081925958725712
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,158,0.8166187698276192,0.020361289795579877
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,8,13,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,8,13,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,8,13,0.9916666666666667,0.01781741612749501
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Cumulative,8,13,0.9083333333333333,0.14522833690871026
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=2,8,13,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=4,8,13,1.0,0.0
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=8,8,13,0.9979166666666667,0.005892556509887873
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Periodic-Reset,8,13,0.8041666666666667,0.03212080372198103
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Bound-Aware B=2,9,180,0.9375,0.07256462636849993
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Bound-Aware B=4,9,180,0.8627777777777778,0.1537065205007401
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Bound-Aware B=8,9,180,0.7819444444444446,0.18862072467726812
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Cumulative,9,180,0.7741666666666667,0.14762177176825916
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Naive B=2,9,180,0.9419444444444444,0.06218392298478586
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Naive B=4,9,180,0.9236111111111112,0.08175908885935007
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Naive B=8,9,180,0.8830555555555555,0.12451642573483128
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Periodic-Reset,9,180,0.9447222222222221,0.06452282111349789
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,160,0.9331632458051448,0.07779911692167352
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,160,0.8615958127890532,0.1544502785835516
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,160,0.7712804103122731,0.2041154070212654
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Cumulative,9,160,0.7658800118487942,0.15799464840137226
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=2,9,160,0.9402944998662233,0.06610926984716882
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=4,9,160,0.9228429700340174,0.08482260606242509
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=8,9,160,0.8808886834460881,0.12710762581949586
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,160,0.7761571685204296,0.027970921294003925
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,7,11,0.9107142857142857,0.09558715793402774
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,7,11,0.875,0.12990381056766573
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,7,11,0.8250000000000001,0.15069284433354269
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Cumulative,7,11,0.8250000000000001,0.16007810593582122
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=2,7,11,0.9571428571428572,0.09209854970162593
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=4,7,11,0.9285714285714286,0.0906326967174966
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=8,7,11,0.9142857142857144,0.09112393444409336
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Periodic-Reset,7,11,0.8226190476190476,0.14032982689884685
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Bound-Aware B=2,9,180,0.991111111111111,0.013699401852311393
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Bound-Aware B=4,9,180,0.9722222222222222,0.036259577278898975
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Bound-Aware B=8,9,180,0.9325,0.0799511569647369
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Cumulative,9,180,0.7755555555555556,0.14949800258792018
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Naive B=2,9,180,0.991111111111111,0.013235316811890519
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Naive B=4,9,180,0.9891666666666666,0.01218349293101124
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Naive B=8,9,180,0.9833333333333333,0.01916213714594497
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Periodic-Reset,9,180,0.9922222222222222,0.01195332357315091
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,160,0.9898148148148148,0.015713484026367693
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,160,0.9721820892099529,0.03811479830238416
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,160,0.9324704735695448,0.08548291749890964
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Cumulative,9,160,0.7652627278981767,0.15738429227754897
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=2,9,160,0.9901234567901235,0.01522155761367921
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=4,9,160,0.9888707334785766,0.01659853361170971
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=8,9,160,0.9836161755150403,0.018848059597885273
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,160,0.7770830944463555,0.027962308249322856
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,7,11,0.9928571428571429,0.01889822365046139
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,7,11,0.9571428571428572,0.044986770542121864
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,7,11,0.9142857142857144,0.09449111825230679
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Cumulative,7,11,0.8250000000000001,0.16007810593582122
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=2,7,11,0.9928571428571429,0.01889822365046139
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=4,7,11,0.9928571428571429,0.01889822365046139
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=8,7,11,0.9964285714285713,0.009449111825230687
+sweep:burst_shape,burst,length_w=0.05;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Periodic-Reset,7,11,0.8226190476190476,0.14032982689884685
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Bound-Aware B=2,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Bound-Aware B=4,9,180,0.883888888888889,0.16499579119211227
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Bound-Aware B=8,9,180,0.7727777777777778,0.17142529552094815
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Cumulative,9,180,0.9369444444444444,0.0799294393685942
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Naive B=2,9,180,0.9991666666666666,0.0017677669529663953
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Naive B=4,9,180,0.9511111111111111,0.07116344645329584
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Naive B=8,9,180,0.8966666666666667,0.10841903661258018
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Periodic-Reset,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,0.9994152046783626,0.0017543859649122963
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,0.8859649122807016,0.16327987799957713
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.771345029239766,0.17226515812254523
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Cumulative,9,171,0.9359649122807018,0.08047857201775278
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=2,9,171,0.9997076023391812,0.0008771929824561423
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=4,9,171,0.9549707602339181,0.06616268411625646
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=8,9,171,0.895906432748538,0.10954380907424345
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.9204678362573099,0.05875228789347488
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Bound-Aware B=2,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Bound-Aware B=4,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Bound-Aware B=8,9,180,0.9988888888888889,0.0018162078931419701
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Cumulative,9,180,0.9369444444444444,0.0799294393685942
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Naive B=2,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Naive B=4,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Naive B=8,9,180,0.9997222222222223,0.0008333333333333343
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Periodic-Reset,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.9988304093567252,0.002667878302762356
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Cumulative,9,171,0.935672514619883,0.08096234623673129
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=2,9,171,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=4,9,171,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=8,9,171,0.9997076023391812,0.0008771929824561423
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.9292397660818713,0.06551844758885605
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Bound-Aware B=2,9,180,0.9519444444444444,0.059131444915355935
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Bound-Aware B=4,9,180,0.895,0.11415450056830875
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Bound-Aware B=8,9,180,0.8575,0.12110816446466367
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Cumulative,9,180,0.6958333333333333,0.11797112994288055
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Naive B=2,9,180,0.9569444444444445,0.05005899297606552
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Naive B=4,9,180,0.9377777777777777,0.06692398258057004
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Naive B=8,9,180,0.8980555555555555,0.10942875663086814
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Periodic-Reset,9,180,0.9475,0.0629111476608081
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,0.9523391812865497,0.05895330744935537
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,0.8988304093567252,0.11085564275361454
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.8611111111111112,0.1186750038570634
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Cumulative,9,171,0.6833333333333333,0.12154505109622273
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=2,9,171,0.9538011695906433,0.049357210163632315
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=4,9,171,0.937719298245614,0.06821832314113538
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=8,9,171,0.9023391812865498,0.10986207391408093
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.8263157894736842,0.057444420928797556
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Bound-Aware B=2,9,180,0.9877777777777776,0.01747518081292561
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Bound-Aware B=4,9,180,0.9772222222222222,0.03190426216737261
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Bound-Aware B=8,9,180,0.9466666666666667,0.06820236432851869
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Cumulative,9,180,0.6972222222222223,0.11915355405712603
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Naive B=2,9,180,0.988611111111111,0.016493896177407992
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Naive B=4,9,180,0.9869444444444445,0.019071320818909755
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Naive B=8,9,180,0.9811111111111112,0.02537564996430851
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Periodic-Reset,9,180,0.9888888888888889,0.01759399360893129
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,0.9909356725146199,0.013425638478082483
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,0.9798245614035087,0.028373498227431283
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.9500000000000001,0.06425850235302513
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Cumulative,9,171,0.6804093567251462,0.1199976274516665
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=2,9,171,0.9903508771929823,0.014592811192644049
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=4,9,171,0.9880116959064327,0.01711088526590456
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=8,9,171,0.9847953216374269,0.018644220444589747
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.8263157894736842,0.057444420928797556
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Bound-Aware B=2,9,180,0.9963888888888888,0.006009252125773328
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Bound-Aware B=4,9,180,0.9922222222222222,0.010189182717197886
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Bound-Aware B=8,9,180,0.9761111111111112,0.021654644100310524
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Cumulative,9,180,0.5494444444444445,0.007783975705112301
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Naive B=2,9,180,0.9977777777777779,0.0038414768572053544
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Naive B=4,9,180,0.9969444444444444,0.004965156369922099
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Naive B=8,9,180,0.9694444444444444,0.036158889332746164
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Periodic-Reset,9,180,0.9983333333333333,0.0033071891388307476
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,0.9950292397660818,0.007494740127471544
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,0.9900584795321637,0.013468554853319404
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.9760233918128655,0.01966849765331464
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Cumulative,9,171,0.5371345029239767,0.007722288097218875
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=2,9,171,0.9964912280701754,0.0052631578947368455
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=4,9,171,0.9961988304093568,0.005900712301348123
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=8,9,171,0.9681286549707602,0.03640350877192981
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.7558479532163742,0.010341952739080382
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Bound-Aware B=2,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Bound-Aware B=4,9,180,0.9991666666666666,0.0017677669529663977
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Bound-Aware B=8,9,180,0.9963888888888888,0.006009252125773318
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Cumulative,9,180,0.5447222222222222,0.012275766552213536
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Naive B=2,9,180,0.9997222222222223,0.0008333333333333508
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Naive B=4,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Naive B=8,9,180,0.9994444444444444,0.0011023963796102736
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Periodic-Reset,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,0.9997076023391812,0.0008771929824561538
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,0.997953216374269,0.0034255481034678424
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.9947368421052631,0.008003634908287153
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Cumulative,9,171,0.5304093567251462,0.013033033296582152
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=2,9,171,0.9997076023391812,0.0008771929824561538
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=4,9,171,1.0,0.0
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=8,9,171,0.9985380116959064,0.0023208344833900384
+sweep:burst_shape,burst,length_w=0.1;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.7558479532163742,0.010341952739080382
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Bound-Aware B=2,9,180,0.9683333333333333,0.031991209730174386
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Bound-Aware B=4,9,180,0.8577777777777778,0.16148454088377764
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Bound-Aware B=8,9,180,0.7619444444444444,0.19222292469364247
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Cumulative,9,180,0.8777777777777778,0.1404259393575291
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Naive B=2,9,180,0.9755555555555555,0.023939304037038638
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Naive B=4,9,180,0.9444444444444444,0.06401632821224432
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Naive B=8,9,180,0.8980555555555555,0.10197868786063971
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Periodic-Reset,9,180,0.9844444444444443,0.01735555466638213
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,168,0.9713966288269693,0.03206771124611975
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,168,0.8587040859228682,0.16165431834772329
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,168,0.7640933761418798,0.19206876993574973
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Cumulative,9,168,0.872686618507052,0.1531723990239668
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=2,9,168,0.980202958376333,0.021310629514963948
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=4,9,168,0.9464577838932845,0.060042699333350706
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=8,9,168,0.8986096777892444,0.09710902691246959
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,168,0.8211271643160188,0.017643043389064066
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,2,3,0.9875,0.017677669529663664
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,2,3,0.9375,0.08838834764831845
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,2,3,0.8875,0.1590990257669732
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Cumulative,2,3,0.8625,0.1590990257669732
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=2,2,3,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=4,2,3,0.975,0.03535533905932741
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=8,2,3,0.9625,0.053033008588991036
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Periodic-Reset,2,3,0.8875,0.1590990257669732
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Bound-Aware B=2,9,180,0.9994444444444444,0.0011023963796102623
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Bound-Aware B=4,9,180,0.9944444444444444,0.005697830971323851
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Bound-Aware B=8,9,180,0.9555555555555555,0.04863412153804967
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Cumulative,9,180,0.878611111111111,0.14105135983432102
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Naive B=2,9,180,0.9994444444444444,0.0011023963796102732
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Naive B=4,9,180,0.9983333333333333,0.002165063509461164
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Naive B=8,9,180,0.9974999999999999,0.0027950849718747306
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Periodic-Reset,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,168,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,168,0.996749226006192,0.005054718844351602
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,168,0.9617475060199518,0.04654402896264189
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Cumulative,9,168,0.872686618507052,0.1531723990239668
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=2,9,168,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=4,9,168,0.9997076023391812,0.0008771929824561448
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=8,9,168,0.9982456140350876,0.002942194707236626
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,168,0.8240855406490081,0.01824393466882248
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,2,3,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,2,3,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,2,3,0.9875,0.017677669529663664
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Cumulative,2,3,0.8625,0.1590990257669732
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=2,2,3,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=4,2,3,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=8,2,3,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Periodic-Reset,2,3,0.8875,0.1590990257669732
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Bound-Aware B=2,9,180,0.9974999999999999,0.004841229182759264
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Bound-Aware B=4,9,180,0.9877777777777779,0.01348867838019885
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Bound-Aware B=8,9,180,0.9647222222222221,0.03518798721786241
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Cumulative,9,180,0.6222222222222222,0.020327184862750765
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Naive B=2,9,180,0.9988888888888889,0.002534484387624253
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Naive B=4,9,180,0.9927777777777776,0.01100031565203685
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Naive B=8,9,180,0.9627777777777777,0.05249173215321106
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Periodic-Reset,9,180,0.9991666666666666,0.0024999999999999727
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,162,0.9882878492527615,0.017007430722659728
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,162,0.9691281580858464,0.04172029248429163
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,162,0.9429977449069296,0.06661339014640508
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Cumulative,9,162,0.6070070328326262,0.027856131251964518
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=2,9,162,0.9935185185185185,0.00941990275434061
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=4,9,162,0.9882878492527615,0.016312711351517333
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=8,9,162,0.9582607116920843,0.05708715806709959
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,162,0.7846252341092382,0.013163726346326106
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,8,9,0.9875,0.0353553390593274
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,8,9,0.95625,0.08210402808980465
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,8,9,0.91875,0.11630471062809844
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Cumulative,8,9,0.721875,0.09007685210815422
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=2,8,9,0.9875,0.0353553390593274
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=4,8,9,0.98125,0.037201190457142264
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=8,8,9,0.93125,0.09613049166924836
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Periodic-Reset,8,9,0.94375,0.0942545944314046
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Bound-Aware B=2,9,180,0.9997222222222223,0.0008333333333333343
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Bound-Aware B=4,9,180,0.9986111111111112,0.003333333333333378
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Bound-Aware B=8,9,180,0.9972222222222222,0.005220818369225732
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Cumulative,9,180,0.6166666666666667,0.019202864369671512
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Naive B=2,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Naive B=4,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Naive B=8,9,180,0.9997222222222223,0.0008333333333333412
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Periodic-Reset,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,162,0.9978395061728396,0.003615856331438214
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,162,0.9950617283950618,0.007705239341246808
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,162,0.9867446393762184,0.02017371697883774
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Cumulative,9,162,0.6014495661812483,0.02402564986317497
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=2,9,162,0.9987654320987654,0.0024497697324672367
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=4,9,162,0.9990740740740741,0.0019641855032959633
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=8,9,162,0.9987654320987654,0.0020180087701577192
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,162,0.7846252341092382,0.013163726346326106
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,8,9,0.99375,0.017677669529663712
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,8,9,0.99375,0.017677669529663712
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,8,9,0.9875,0.0353553390593274
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Cumulative,8,9,0.721875,0.09007685210815422
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=2,8,9,0.99375,0.017677669529663712
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=4,8,9,0.99375,0.017677669529663712
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=8,8,9,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Periodic-Reset,8,9,0.95625,0.08634441002668984
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Bound-Aware B=2,9,180,0.9961111111111111,0.006508541396588884
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Bound-Aware B=4,9,180,0.9880555555555556,0.013680379299485016
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Bound-Aware B=8,9,180,0.9663888888888889,0.03414379315645978
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Cumulative,9,180,0.6169444444444445,0.020569158411995716
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Naive B=2,9,180,0.9972222222222222,0.0052208183692256825
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Naive B=4,9,180,0.9924999999999999,0.01131923142267187
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Naive B=8,9,180,0.9683333333333333,0.045723352895429684
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Periodic-Reset,9,180,0.9977777777777779,0.004583333333333325
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,165,0.9988304093567252,0.002667878302762356
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,165,0.9890736679662118,0.014975148401240796
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,165,0.970983593242365,0.03719022300729184
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Cumulative,9,165,0.6001648320146772,0.0267218752795608
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=2,9,165,0.9988304093567252,0.003508771929824535
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=4,9,165,0.9951023391812865,0.007523559999301945
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=8,9,165,0.9684027777777777,0.04704295600122978
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,165,0.7855972652218782,0.029002300385768096
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,3,6,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,3,6,0.9888888888888889,0.01924500897298748
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,3,6,0.9666666666666667,0.057735026918962595
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Cumulative,3,6,0.7666666666666666,0.02886751345948121
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=2,3,6,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=4,3,6,0.9777777777777777,0.03849001794597514
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=8,3,6,0.9555555555555556,0.07698003589195007
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Periodic-Reset,3,6,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Bound-Aware B=2,9,180,0.9983333333333333,0.003535533905932727
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Bound-Aware B=4,9,180,0.9974999999999999,0.004999999999999952
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Bound-Aware B=8,9,180,0.9952777777777777,0.008143675119038404
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Cumulative,9,180,0.5994444444444444,0.013450010326307502
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Naive B=2,9,180,0.9986111111111112,0.0033333333333333804
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Naive B=4,9,180,0.9988888888888889,0.003333333333333326
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Naive B=8,9,180,0.9986111111111112,0.002534484387624287
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Periodic-Reset,9,180,0.9988888888888889,0.0025344843876242335
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,165,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,165,0.9994152046783626,0.001160417241694973
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,165,0.9984831871345029,0.0026997965465449334
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Cumulative,9,165,0.5856651091235715,0.016387773489927503
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=2,9,165,0.9997076023391812,0.0008771929824561631
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=4,9,165,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=8,9,165,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,165,0.7855972652218782,0.029002300385768096
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,3,6,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,3,6,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,3,6,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Cumulative,3,6,0.75,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=2,3,6,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=4,3,6,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=8,3,6,1.0,0.0
+sweep:burst_shape,burst,length_w=0.2;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Periodic-Reset,3,6,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Bound-Aware B=2,9,180,0.9927777777777779,0.011821884132592608
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Bound-Aware B=4,9,180,0.9608333333333332,0.05619441698247267
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Bound-Aware B=8,9,180,0.9219444444444443,0.09271746209737289
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Cumulative,9,180,0.7541666666666667,0.03448278556033433
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Naive B=2,9,180,0.9972222222222222,0.004912427551063152
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Naive B=4,9,180,0.9752777777777778,0.03732133363700243
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Naive B=8,9,180,0.9363888888888889,0.08515712601486214
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,aligned,Periodic-Reset,9,180,0.9958333333333333,0.006959705453537575
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,168,0.9929012345679014,0.009640566135359999
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,168,0.9640350877192981,0.04619119597886666
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,168,0.9239766081871346,0.08010281814846312
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Cumulative,9,168,0.731595191682911,0.029965450646178986
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=2,9,168,0.9958739441195582,0.007912915561244196
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=4,9,168,0.973196881091618,0.03770732560790446
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=8,9,168,0.9401884340480832,0.07887086274494404
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,168,0.8925276153346329,0.01985957136902347
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,3,3,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,3,3,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,3,3,0.9666666666666667,0.057735026918962595
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Cumulative,3,3,0.75,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=2,3,3,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=4,3,3,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=8,3,3,0.9333333333333332,0.0763762615825974
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Periodic-Reset,3,3,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Bound-Aware B=2,9,180,0.9986111111111112,0.002534484387624287
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Bound-Aware B=4,9,180,0.9966666666666666,0.004841229182759257
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Bound-Aware B=8,9,180,0.991111111111111,0.01403740043993577
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Cumulative,9,180,0.7522222222222221,0.03327077462946181
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Naive B=2,9,180,0.9997222222222223,0.0008333333333333412
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Naive B=4,9,180,0.9983333333333333,0.0021650635094610897
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Naive B=8,9,180,0.9986111111111112,0.0025344843876242513
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,aligned,Periodic-Reset,9,180,0.9994444444444444,0.0016666666666667065
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,168,0.998229369720598,0.0034861941455125336
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,168,0.9973359324236518,0.004185078956461427
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,168,0.9911143599740091,0.011804996043848801
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Cumulative,9,168,0.729775828460039,0.028405872176209847
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=2,9,168,0.9991228070175437,0.0018608073189120234
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=4,9,168,0.9976608187134504,0.006093177188355132
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=8,9,168,0.9973359324236518,0.00528230039908423
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,168,0.8931286549707601,0.02029084924237137
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,3,3,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,3,3,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,3,3,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Cumulative,3,3,0.75,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=2,3,3,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=4,3,3,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=8,3,3,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.1;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Periodic-Reset,3,3,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Bound-Aware B=2,9,180,0.9977777777777779,0.004039733214513559
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Bound-Aware B=4,9,180,0.9827777777777776,0.025752561900604088
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Bound-Aware B=8,9,180,0.9572222222222222,0.05400295773792805
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Cumulative,9,180,0.6811111111111112,0.02710255727991574
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Naive B=2,9,180,0.9983333333333333,0.004145780987944228
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Naive B=4,9,180,0.9897222222222221,0.01443976954263629
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Naive B=8,9,180,0.9558333333333334,0.06273705045664796
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Periodic-Reset,9,180,0.9983333333333333,0.004145780987944228
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,165,0.9957420785078165,0.005761133073032107
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,165,0.9815751251767763,0.026698683476786552
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,165,0.9532622405687421,0.05314453535955534
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Cumulative,9,165,0.6630384512479456,0.03798411856175194
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=2,9,165,0.9975451974161985,0.003209857677967083
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=4,9,165,0.9881884722699996,0.017494850161357246
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=8,9,165,0.9575985169896418,0.05763174774504329
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,165,0.8449384627145204,0.017123647095669825
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,5,6,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,5,6,0.99,0.022360679774997935
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,5,6,0.96,0.05477225575051661
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Cumulative,5,6,0.58,0.1483239697419133
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=2,5,6,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=4,5,6,0.99,0.022360679774997935
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=8,5,6,0.97,0.04472135954999575
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Periodic-Reset,5,6,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Bound-Aware B=2,9,180,0.9997222222222223,0.0008333333333333412
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Bound-Aware B=4,9,180,0.9994444444444444,0.0016666666666667065
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Bound-Aware B=8,9,180,0.9969444444444444,0.0044682522061515306
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Cumulative,9,180,0.6641666666666667,0.01648863244784114
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Naive B=2,9,180,0.9997222222222223,0.0008333333333333412
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Naive B=4,9,180,0.9997222222222223,0.0008333333333333412
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Naive B=8,9,180,0.9997222222222223,0.0008333333333333412
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Periodic-Reset,9,180,0.9997222222222223,0.0008333333333333412
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,165,0.9993827160493827,0.0012248848662335954
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,165,0.9979044834307993,0.0037057870922913958
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,165,0.9954496808469977,0.0063099419465912875
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Cumulative,9,165,0.6426260367694837,0.030327777211501195
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=2,9,165,0.9996913580246913,0.0009259259259259107
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=4,9,165,0.9996913580246913,0.0009259259259259107
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=8,9,165,0.9997076023391812,0.0008771929824561423
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,165,0.8452308603753392,0.017492147547435367
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,5,6,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,5,6,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,5,6,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Cumulative,5,6,0.5599999999999999,0.15165750888103102
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=2,5,6,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=4,5,6,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=8,5,6,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Periodic-Reset,5,6,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Bound-Aware B=2,9,180,0.9980555555555556,0.003004626062886677
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Bound-Aware B=4,9,180,0.99,0.012500000000000119
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Bound-Aware B=8,9,180,0.9636111111111111,0.045776479889907615
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Cumulative,9,180,0.6597222222222222,0.08223864325512943
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Naive B=2,9,180,0.998611111111111,0.0022047927592205763
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Naive B=4,9,180,0.9877777777777776,0.016271353491472247
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Naive B=8,9,180,0.9580555555555557,0.059958029301985676
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,aligned,Periodic-Reset,9,180,0.9991666666666666,0.001767766952966417
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,169,0.9976608187134504,0.0051709763695401995
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,169,0.9900422352176739,0.013776562641195342
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,169,0.9665529564652372,0.040184855412034176
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Cumulative,9,169,0.6475795971410007,0.07789068084094254
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=2,9,169,0.9988304093567252,0.0026678783027623497
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=4,9,169,0.9912280701754386,0.014232439245252557
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=8,9,169,0.9648797920727744,0.0497352100071466
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,169,0.8582846003898635,0.008262174382644217
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,2,2,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,2,2,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,2,2,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Cumulative,2,2,0.5,0.3535533905932738
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=2,2,2,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=4,2,2,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=8,2,2,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Periodic-Reset,2,2,0.975,0.03535533905932741
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Bound-Aware B=2,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Bound-Aware B=4,9,180,0.9994444444444444,0.0011023963796102918
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Bound-Aware B=8,9,180,0.9974999999999999,0.003952847075210482
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Cumulative,9,180,0.6158333333333332,0.04818583816849098
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Naive B=2,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Naive B=4,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Naive B=8,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,aligned,Periodic-Reset,9,180,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,169,0.9997076023391812,0.0008771929824561423
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,169,0.9991228070175437,0.0018608073189120234
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,169,0.9958901884340481,0.007216672689585525
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Cumulative,9,169,0.5998375568551008,0.04497066544011049
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=2,9,169,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=4,9,169,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=8,9,169,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,169,0.8582846003898635,0.008262174382644217
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,2,2,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,2,2,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,2,2,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Cumulative,2,2,0.5,0.3535533905932738
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=2,2,2,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=4,2,2,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=8,2,2,1.0,0.0
+sweep:burst_shape,burst,length_w=0.5;jitter_w=0.4;share=0.5;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Periodic-Reset,2,2,0.975,0.03535533905932741
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,aligned,Bound-Aware B=2,9,180,0.9186111111111112,0.10221080476696733
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,aligned,Bound-Aware B=4,9,180,0.8911111111111111,0.12196382091059262
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,aligned,Bound-Aware B=8,9,180,0.7605555555555555,0.23838905234464478
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,aligned,Cumulative,9,180,0.6680555555555555,0.12567180581887805
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,aligned,Naive B=2,9,180,0.916111111111111,0.08858356851646419
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,aligned,Naive B=4,9,180,0.9613888888888888,0.057988564485690716
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,aligned,Naive B=8,9,180,0.8986111111111111,0.1171944905322392
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,aligned,Periodic-Reset,9,180,0.9105555555555556,0.10692270702604645
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,0.9157894736842105,0.10186114333137844
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,0.8923976608187133,0.12069773810127477
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.7619883040935673,0.23961502159060943
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Cumulative,9,171,0.6578947368421052,0.13054196637920543
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Naive B=2,9,171,0.9160818713450293,0.08887614366922005
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Naive B=4,9,171,0.9625730994152047,0.05646834013835463
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Naive B=8,9,171,0.9014619883040935,0.1166394573204163
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.5681286549707603,0.04560770873807764
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,aligned,Bound-Aware B=2,9,180,0.9866666666666666,0.02003902442735185
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,aligned,Bound-Aware B=4,9,180,0.978611111111111,0.030313752837798046
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,aligned,Bound-Aware B=8,9,180,0.9533333333333334,0.058789880081524214
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,aligned,Cumulative,9,180,0.6699999999999999,0.1297593927236098
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,aligned,Naive B=2,9,180,0.9819444444444445,0.02662757551445076
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,aligned,Naive B=4,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,aligned,Naive B=8,9,180,0.9977777777777779,0.005068968775248494
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,aligned,Periodic-Reset,9,180,0.9822222222222222,0.026676430504181895
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,0.9862573099415205,0.020711787637048503
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,0.9812865497076023,0.025799019596232892
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.9540935672514621,0.058150021959262596
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Cumulative,9,171,0.6564327485380116,0.13005772684266184
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Naive B=2,9,171,0.9801169590643275,0.02933682720735204
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Naive B=4,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Naive B=8,9,171,0.9988304093567252,0.001911797782254692
+sweep:switch_period,switching,period_w=0.25;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.5710526315789474,0.04387718947508698
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,aligned,Bound-Aware B=2,9,180,0.9841666666666666,0.01980372439719362
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,aligned,Bound-Aware B=4,9,180,0.9716666666666666,0.03237958461747154
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,aligned,Bound-Aware B=8,9,180,0.9094444444444445,0.09461911951491495
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,aligned,Cumulative,9,180,0.4494444444444444,0.0405581715290245
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,aligned,Naive B=2,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,aligned,Naive B=4,9,180,0.9997222222222223,0.0008333333333333412
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,aligned,Naive B=8,9,180,0.9683333333333333,0.04723610906922806
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,aligned,Periodic-Reset,9,180,0.9349999999999999,0.07729812416870156
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,0.9850877192982455,0.01770213690404432
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,0.9730994152046782,0.0316276427672281
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.9114035087719299,0.09374480595029931
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Cumulative,9,171,0.42923976608187137,0.04536029289069437
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Naive B=2,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Naive B=4,9,171,0.9994152046783626,0.001160417241694973
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Naive B=8,9,171,0.967251461988304,0.04827550907918445
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.7035087719298246,0.0341091615705677
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,aligned,Bound-Aware B=2,9,180,0.9980555555555556,0.0034860834438920035
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,aligned,Bound-Aware B=4,9,180,0.9919444444444445,0.011023963796102517
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,aligned,Bound-Aware B=8,9,180,0.9844444444444443,0.01939626968717909
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,aligned,Cumulative,9,180,0.4438888888888889,0.0398848167992672
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,aligned,Naive B=2,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,aligned,Naive B=4,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,aligned,Naive B=8,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,aligned,Periodic-Reset,9,180,0.9897222222222221,0.015634719199411496
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,0.9988304093567252,0.002667878302762356
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,0.9935672514619883,0.00853856242716305
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.9853801169590644,0.017312065224553204
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Cumulative,9,171,0.4230994152046783,0.042672531048965914
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Naive B=2,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Naive B=4,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Naive B=8,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=0.5;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.7035087719298246,0.0341091615705677
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Bound-Aware B=2,9,180,0.9947222222222223,0.006428020258558905
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Bound-Aware B=4,9,180,0.9841666666666666,0.0188745860881769
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Bound-Aware B=8,9,180,0.9063888888888888,0.12240500852134735
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Cumulative,9,180,0.5175,0.02471714991660648
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Naive B=2,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Naive B=4,9,180,0.9997222222222223,0.0008333333333333412
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Naive B=8,9,180,0.9694444444444444,0.04522129230548131
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Periodic-Reset,9,180,0.9763888888888889,0.02666666666666663
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,0.9961988304093568,0.00604563541758341
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,0.9859649122807017,0.018514799051934636
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.9067251461988304,0.12743549174091087
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Cumulative,9,171,0.5017543859649122,0.030434298700579933
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Naive B=2,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Naive B=4,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Naive B=8,9,171,0.9728070175438597,0.04023390750373862
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.8035087719298245,0.02189910128564903
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Bound-Aware B=2,9,180,0.9988888888888889,0.00220479275922053
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Bound-Aware B=4,9,180,0.9969444444444444,0.003908679799852886
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Bound-Aware B=8,9,180,0.995,0.005994789404140837
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Cumulative,9,180,0.5069444444444444,0.02307520916000062
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Naive B=2,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Naive B=4,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Naive B=8,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Periodic-Reset,9,180,0.9966666666666666,0.005000000000000027
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,0.9994152046783626,0.0011604172416949572
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,0.9982456140350878,0.002942194707236575
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.9964912280701754,0.005425138981075876
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Cumulative,9,171,0.4868421052631579,0.022903809454643702
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Naive B=2,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Naive B=4,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Naive B=8,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.8169590643274853,0.021057199796768105
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,aligned,Bound-Aware B=2,9,180,0.9947222222222223,0.006428020258558905
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,aligned,Bound-Aware B=4,9,180,0.9888888888888887,0.011531960419248418
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,aligned,Bound-Aware B=8,9,180,0.9533333333333334,0.053400023408234486
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,aligned,Cumulative,9,180,0.5513888888888889,0.023120307331675166
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,aligned,Naive B=2,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,aligned,Naive B=4,9,180,0.9997222222222223,0.0008333333333333412
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,aligned,Naive B=8,9,180,0.9694444444444444,0.04522129230548131
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,aligned,Periodic-Reset,9,180,0.9763888888888889,0.02666666666666663
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,0.9961988304093568,0.00604563541758341
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,0.9918128654970759,0.011043577466679232
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.9573099415204678,0.054992724553075086
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Cumulative,9,171,0.5444444444444445,0.01881369349958528
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Naive B=2,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Naive B=4,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Naive B=8,9,171,0.9728070175438597,0.04023390750373862
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.90906432748538,0.011776948756225989
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,aligned,Bound-Aware B=2,9,180,0.9988888888888889,0.00220479275922053
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,aligned,Bound-Aware B=4,9,180,0.9969444444444444,0.003908679799852886
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,aligned,Bound-Aware B=8,9,180,0.995,0.005994789404140837
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,aligned,Cumulative,9,180,0.5358333333333333,0.016630168369562607
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,aligned,Naive B=2,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,aligned,Naive B=4,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,aligned,Naive B=8,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,aligned,Periodic-Reset,9,180,0.9966666666666666,0.005000000000000027
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,0.9994152046783626,0.0011604172416949572
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,0.9982456140350878,0.002942194707236575
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.9964912280701754,0.005425138981075876
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Cumulative,9,171,0.5263157894736842,0.011008684559658794
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Naive B=2,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Naive B=4,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Naive B=8,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=1.5;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.90906432748538,0.011776948756225989
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,aligned,Bound-Aware B=2,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,aligned,Bound-Aware B=4,9,180,0.9991666666666666,0.0017677669529664233
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,aligned,Bound-Aware B=8,9,180,0.9777777777777779,0.03362115322894868
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,aligned,Cumulative,9,180,0.5786111111111111,0.019490025939210856
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,aligned,Naive B=2,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,aligned,Naive B=4,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,aligned,Naive B=8,9,180,0.9727777777777776,0.04106862481803411
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,aligned,Periodic-Reset,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,0.9850877192982455,0.01770213690404432
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,0.9730994152046782,0.0316276427672281
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.9114035087719299,0.09374480595029931
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Cumulative,9,171,0.4561403508771929,0.04576980823927915
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Naive B=2,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Naive B=4,9,171,0.9994152046783626,0.001160417241694973
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Naive B=8,9,171,0.967251461988304,0.04827550907918445
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.7035087719298246,0.0341091615705677
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,aligned,Bound-Aware B=2,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,aligned,Bound-Aware B=4,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,aligned,Bound-Aware B=8,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,aligned,Cumulative,9,180,0.5563888888888889,0.008579691784155862
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,aligned,Naive B=2,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,aligned,Naive B=4,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,aligned,Naive B=8,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,aligned,Periodic-Reset,9,180,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,0.9988304093567252,0.002667878302762356
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,0.9935672514619883,0.00853856242716305
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.9853801169590644,0.017312065224553204
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Cumulative,9,171,0.44269005847953213,0.044050025424736974
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Naive B=2,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Naive B=4,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Naive B=8,9,171,1.0,0.0
+sweep:switch_period,switching,period_w=1;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.7035087719298246,0.0341091615705677
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,aligned,Bound-Aware B=2,9,360,0.9948611111111111,0.006387379048648237
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,aligned,Bound-Aware B=4,9,360,0.9781944444444444,0.025898774638538014
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,aligned,Bound-Aware B=8,9,360,0.9475,0.058252548227523925
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,aligned,Cumulative,9,360,0.6083333333333333,0.024606274606286983
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,aligned,Naive B=2,9,360,0.9961111111111111,0.005094591358598906
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,aligned,Naive B=4,9,360,0.9902777777777777,0.014083703150962964
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,aligned,Naive B=8,9,360,0.9586111111111111,0.05719840894737461
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,400,aligned,Periodic-Reset,9,360,0.9968055555555555,0.004379957508672628
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,aligned,Bound-Aware B=2,9,360,0.9993055555555556,0.001267242193812144
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,aligned,Bound-Aware B=4,9,360,0.9973611111111111,0.0037209523123940785
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,aligned,Bound-Aware B=8,9,360,0.9938888888888889,0.00818354972558436
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,aligned,Cumulative,9,360,0.605,0.022887291779500694
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,aligned,Naive B=2,9,360,0.9995833333333333,0.0008838834764832219
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,aligned,Naive B=4,9,360,0.9995833333333333,0.0008838834764832146
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,aligned,Naive B=8,9,360,0.9995833333333333,0.0006250000000000143
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,50000,1600,aligned,Periodic-Reset,9,360,0.9997222222222223,0.0008333333333333412
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Bound-Aware B=2,9,180,0.9974999999999999,0.004841229182759264
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Bound-Aware B=4,9,180,0.9877777777777779,0.01348867838019885
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Bound-Aware B=8,9,180,0.9647222222222221,0.03518798721786241
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Cumulative,9,180,0.6222222222222222,0.020327184862750765
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Naive B=2,9,180,0.9988888888888889,0.002534484387624253
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Naive B=4,9,180,0.9927777777777776,0.01100031565203685
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Naive B=8,9,180,0.9627777777777777,0.05249173215321106
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,aligned,Periodic-Reset,9,180,0.9991666666666666,0.0024999999999999727
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,162,0.9882878492527615,0.017007430722659728
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,162,0.9691281580858464,0.04172029248429163
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,162,0.9429977449069296,0.06661339014640508
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Cumulative,9,162,0.6070070328326262,0.027856131251964518
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=2,9,162,0.9935185185185185,0.00941990275434061
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=4,9,162,0.9882878492527615,0.016312711351517333
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Naive B=8,9,162,0.9582607116920843,0.05708715806709959
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,162,0.7846252341092382,0.013163726346326106
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,8,9,0.9875,0.0353553390593274
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,8,9,0.95625,0.08210402808980465
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,8,9,0.91875,0.11630471062809844
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Cumulative,8,9,0.721875,0.09007685210815422
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=2,8,9,0.9875,0.0353553390593274
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=4,8,9,0.98125,0.037201190457142264
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Naive B=8,8,9,0.93125,0.09613049166924836
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,400,nonaligned_no_hotflow_before_reset,Periodic-Reset,8,9,0.94375,0.0942545944314046
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Bound-Aware B=2,9,180,0.9997222222222223,0.0008333333333333343
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Bound-Aware B=4,9,180,0.9986111111111112,0.003333333333333378
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Bound-Aware B=8,9,180,0.9972222222222222,0.005220818369225732
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Cumulative,9,180,0.6166666666666667,0.019202864369671512
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Naive B=2,9,180,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Naive B=4,9,180,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Naive B=8,9,180,0.9997222222222223,0.0008333333333333412
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,aligned,Periodic-Reset,9,180,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,162,0.9978395061728396,0.003615856331438214
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,162,0.9950617283950618,0.007705239341246808
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,162,0.9867446393762184,0.02017371697883774
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Cumulative,9,162,0.6014495661812483,0.02402564986317497
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=2,9,162,0.9987654320987654,0.0024497697324672367
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=4,9,162,0.9990740740740741,0.0019641855032959633
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Naive B=8,9,162,0.9987654320987654,0.0020180087701577192
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,162,0.7846252341092382,0.013163726346326106
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,8,9,0.99375,0.017677669529663712
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,8,9,0.99375,0.017677669529663712
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,8,9,0.9875,0.0353553390593274
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Cumulative,8,9,0.721875,0.09007685210815422
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=2,8,9,0.99375,0.017677669529663712
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=4,8,9,0.99375,0.017677669529663712
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Naive B=8,8,9,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,100000,1600,nonaligned_no_hotflow_before_reset,Periodic-Reset,8,9,0.95625,0.08634441002668984
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,aligned,Bound-Aware B=2,9,90,0.9972222222222222,0.006666666666666698
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,aligned,Bound-Aware B=4,9,90,0.9827777777777776,0.023599670430843933
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,aligned,Bound-Aware B=8,9,90,0.9622222222222222,0.04624061466335023
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,aligned,Cumulative,9,90,0.6588888888888889,0.017638342073763878
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,aligned,Naive B=2,9,90,0.9966666666666667,0.007071067811865473
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,aligned,Naive B=4,9,90,0.9927777777777779,0.011486707293408532
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,aligned,Naive B=8,9,90,0.9638888888888888,0.055100917516055246
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,aligned,Periodic-Reset,9,90,0.9966666666666667,0.007071067811865473
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,79,0.9920634920634921,0.009109714510515045
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,79,0.9822751322751322,0.020870148876674183
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,79,0.9586419753086418,0.04615719844672047
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,nonaligned_hotflow_before_reset,Cumulative,9,79,0.634567901234568,0.025576346883209426
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,nonaligned_hotflow_before_reset,Naive B=2,9,79,0.9926807760141093,0.008159349477931807
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,nonaligned_hotflow_before_reset,Naive B=4,9,79,0.9925044091710757,0.00983383544645304
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,nonaligned_hotflow_before_reset,Naive B=8,9,79,0.9607583774250441,0.056285050543639414
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,79,0.7999118165784833,0.02194930356247657
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,1,2,1.0,
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,1,2,0.95,
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,1,2,0.85,
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,nonaligned_no_hotflow_before_reset,Cumulative,1,2,0.875,
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,nonaligned_no_hotflow_before_reset,Naive B=2,1,2,1.0,
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,nonaligned_no_hotflow_before_reset,Naive B=4,1,2,0.925,
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,nonaligned_no_hotflow_before_reset,Naive B=8,1,2,0.7749999999999999,
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,400,nonaligned_no_hotflow_before_reset,Periodic-Reset,1,2,1.0,
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,aligned,Bound-Aware B=2,9,90,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,aligned,Bound-Aware B=4,9,90,0.9983333333333333,0.005000000000000012
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,aligned,Bound-Aware B=8,9,90,0.9966666666666667,0.008291561975888498
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,aligned,Cumulative,9,90,0.645,0.014142135623730928
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,aligned,Naive B=2,9,90,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,aligned,Naive B=4,9,90,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,aligned,Naive B=8,9,90,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,aligned,Periodic-Reset,9,90,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,79,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,79,0.9971781305114639,0.004926249854374559
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,79,0.9914462081128748,0.010308129005089418
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,nonaligned_hotflow_before_reset,Cumulative,9,79,0.6192239858906525,0.022454068967114216
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,nonaligned_hotflow_before_reset,Naive B=2,9,79,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,nonaligned_hotflow_before_reset,Naive B=4,9,79,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,nonaligned_hotflow_before_reset,Naive B=8,9,79,1.0,0.0
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,79,0.7999118165784833,0.02194930356247657
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,1,2,1.0,
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,1,2,1.0,
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,1,2,1.0,
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,nonaligned_no_hotflow_before_reset,Cumulative,1,2,0.775,
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,nonaligned_no_hotflow_before_reset,Naive B=2,1,2,1.0,
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,nonaligned_no_hotflow_before_reset,Naive B=4,1,2,1.0,
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,nonaligned_no_hotflow_before_reset,Naive B=8,1,2,1.0,
+sweep:window,burst,length_w=0.2;jitter_w=0.4;share=0.3;ids=5,200000,1600,nonaligned_no_hotflow_before_reset,Periodic-Reset,1,2,1.0,
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,aligned,Bound-Aware B=2,9,360,0.995138888888889,0.005844483391293991
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,aligned,Bound-Aware B=4,9,360,0.9824999999999999,0.021731673313392156
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,aligned,Bound-Aware B=8,9,360,0.9106944444444444,0.11619472999141478
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,aligned,Cumulative,9,360,0.4848611111111111,0.030621456711121875
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,aligned,Naive B=2,9,360,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,aligned,Naive B=4,9,360,0.9988888888888889,0.002291666666666677
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,aligned,Naive B=8,9,360,0.9693055555555554,0.045152134808641955
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,400,aligned,Periodic-Reset,9,360,0.9865277777777778,0.019098611060609758
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,aligned,Bound-Aware B=2,9,360,0.9994444444444444,0.0011023963796102834
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,aligned,Bound-Aware B=4,9,360,0.9984722222222222,0.002779513346692988
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,aligned,Bound-Aware B=8,9,360,0.9952777777777777,0.005921946001479989
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,aligned,Cumulative,9,360,0.48055555555555557,0.02878470127998166
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,aligned,Naive B=2,9,360,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,aligned,Naive B=4,9,360,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,aligned,Naive B=8,9,360,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,50000,1600,aligned,Periodic-Reset,9,360,0.9986111111111112,0.002610409184612906
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Bound-Aware B=2,9,180,0.9947222222222223,0.006428020258558905
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Bound-Aware B=4,9,180,0.9841666666666666,0.0188745860881769
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Bound-Aware B=8,9,180,0.9063888888888888,0.12240500852134735
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Cumulative,9,180,0.5175,0.02471714991660648
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Naive B=2,9,180,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Naive B=4,9,180,0.9997222222222223,0.0008333333333333412
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Naive B=8,9,180,0.9694444444444444,0.04522129230548131
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,aligned,Periodic-Reset,9,180,0.9763888888888889,0.02666666666666663
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,0.9961988304093568,0.00604563541758341
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,0.9859649122807017,0.018514799051934636
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.9067251461988304,0.12743549174091087
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Cumulative,9,171,0.5017543859649122,0.030434298700579933
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Naive B=2,9,171,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Naive B=4,9,171,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Naive B=8,9,171,0.9728070175438597,0.04023390750373862
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.8035087719298245,0.02189910128564903
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Bound-Aware B=2,9,180,0.9988888888888889,0.00220479275922053
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Bound-Aware B=4,9,180,0.9969444444444444,0.003908679799852886
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Bound-Aware B=8,9,180,0.995,0.005994789404140837
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Cumulative,9,180,0.5069444444444444,0.02307520916000062
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Naive B=2,9,180,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Naive B=4,9,180,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Naive B=8,9,180,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,aligned,Periodic-Reset,9,180,0.9966666666666666,0.005000000000000027
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,0.9994152046783626,0.0011604172416949572
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,0.9982456140350878,0.002942194707236575
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,0.9964912280701754,0.005425138981075876
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Cumulative,9,171,0.4868421052631579,0.022903809454643702
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Naive B=2,9,171,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Naive B=4,9,171,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Naive B=8,9,171,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,100000,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,0.8169590643274853,0.021057199796768105
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,aligned,Bound-Aware B=2,9,90,0.995,0.007500000000000008
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,aligned,Bound-Aware B=4,9,90,0.9905555555555554,0.014240006242195975
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,aligned,Bound-Aware B=8,9,90,0.9044444444444445,0.128365796759798
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,aligned,Cumulative,9,90,0.5783333333333334,0.02783882181415009
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,aligned,Naive B=2,9,90,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,aligned,Naive B=4,9,90,0.9994444444444444,0.0016666666666667065
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,aligned,Naive B=8,9,90,0.9688888888888888,0.04560549430837376
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,aligned,Periodic-Reset,9,90,0.9777777777777776,0.027963269559270882
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,81,0.9938271604938271,0.007051641764688833
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,81,0.9895061728395061,0.01344985096882779
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,81,0.9049382716049382,0.1259973925743232
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,nonaligned_hotflow_before_reset,Cumulative,9,81,0.5561728395061728,0.03583704163030307
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,nonaligned_hotflow_before_reset,Naive B=2,9,81,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,nonaligned_hotflow_before_reset,Naive B=4,9,81,0.9993827160493827,0.0018518518518518701
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,nonaligned_hotflow_before_reset,Naive B=8,9,81,0.9703703703703703,0.04418326033496359
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,81,0.7759259259259259,0.03706017795590651
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,aligned,Bound-Aware B=2,9,90,0.9994444444444444,0.0016666666666667065
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,aligned,Bound-Aware B=4,9,90,0.9977777777777779,0.00440958551844097
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,aligned,Bound-Aware B=8,9,90,0.995,0.007500000000000008
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,aligned,Cumulative,9,90,0.5605555555555556,0.015701203067847277
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,aligned,Naive B=2,9,90,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,aligned,Naive B=4,9,90,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,aligned,Naive B=8,9,90,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,aligned,Periodic-Reset,9,90,0.995,0.007500000000000008
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,81,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,81,0.998148148148148,0.002777777777777858
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,81,0.9932098765432098,0.007746852097537779
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,nonaligned_hotflow_before_reset,Cumulative,9,81,0.5234567901234568,0.021114359724058097
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,nonaligned_hotflow_before_reset,Naive B=2,9,81,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,nonaligned_hotflow_before_reset,Naive B=4,9,81,1.0,0.0
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,nonaligned_hotflow_before_reset,Naive B=8,9,81,0.9993827160493827,0.0018518518518518701
+sweep:window,switching,period_w=0.75;share=0.2;hot_ids=0,200000,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,81,0.7913580246913581,0.02694746705713936

@@ -1,0 +1,241 @@
+scenario,total_counters,category,method_label,n_seed_alpha,n_queries,tie_recall_mean_pct,tie_recall_sd_pct
+burst,400,aligned,Bound-Aware B=2,9,180,99.7500,0.4841
+burst,400,aligned,Bound-Aware B=4,9,180,98.7778,1.3489
+burst,400,aligned,Bound-Aware B=8,9,180,96.4722,3.5188
+burst,400,aligned,Cumulative,9,180,62.2222,2.0327
+burst,400,aligned,Naive B=2,9,180,99.8889,0.2534
+burst,400,aligned,Naive B=4,9,180,99.2778,1.1000
+burst,400,aligned,Naive B=8,9,180,96.2778,5.2492
+burst,400,aligned,Periodic-Reset,9,180,99.9167,0.2500
+burst,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,162,98.8288,1.7007
+burst,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,162,96.9128,4.1720
+burst,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,162,94.2998,6.6613
+burst,400,nonaligned_hotflow_before_reset,Cumulative,9,162,60.7007,2.7856
+burst,400,nonaligned_hotflow_before_reset,Naive B=2,9,162,99.3519,0.9420
+burst,400,nonaligned_hotflow_before_reset,Naive B=4,9,162,98.8288,1.6313
+burst,400,nonaligned_hotflow_before_reset,Naive B=8,9,162,95.8261,5.7087
+burst,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,162,78.4625,1.3164
+burst,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,8,9,98.7500,3.5355
+burst,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,8,9,95.6250,8.2104
+burst,400,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,8,9,91.8750,11.6305
+burst,400,nonaligned_no_hotflow_before_reset,Cumulative,8,9,72.1875,9.0077
+burst,400,nonaligned_no_hotflow_before_reset,Naive B=2,8,9,98.7500,3.5355
+burst,400,nonaligned_no_hotflow_before_reset,Naive B=4,8,9,98.1250,3.7201
+burst,400,nonaligned_no_hotflow_before_reset,Naive B=8,8,9,93.1250,9.6130
+burst,400,nonaligned_no_hotflow_before_reset,Periodic-Reset,8,9,94.3750,9.4255
+burst,800,aligned,Bound-Aware B=2,9,180,99.8889,0.2534
+burst,800,aligned,Bound-Aware B=4,9,180,99.7222,0.5221
+burst,800,aligned,Bound-Aware B=8,9,180,98.8333,1.2809
+burst,800,aligned,Cumulative,9,180,61.8333,1.9685
+burst,800,aligned,Naive B=2,9,180,99.9722,0.0833
+burst,800,aligned,Naive B=4,9,180,99.9722,0.0833
+burst,800,aligned,Naive B=8,9,180,99.5000,0.7603
+burst,800,aligned,Periodic-Reset,9,180,99.9722,0.0833
+burst,800,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,162,99.5988,0.6382
+burst,800,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,162,98.7378,1.8393
+burst,800,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,162,96.9128,4.0738
+burst,800,nonaligned_hotflow_before_reset,Cumulative,9,162,60.2993,2.4990
+burst,800,nonaligned_hotflow_before_reset,Naive B=2,9,162,99.7531,0.3790
+burst,800,nonaligned_hotflow_before_reset,Naive B=4,9,162,99.7840,0.3616
+burst,800,nonaligned_hotflow_before_reset,Naive B=8,9,162,99.2883,1.0395
+burst,800,nonaligned_hotflow_before_reset,Periodic-Reset,9,162,78.4625,1.3164
+burst,800,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,8,9,99.3750,1.7678
+burst,800,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,8,9,98.7500,3.5355
+burst,800,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,8,9,95.6250,8.2104
+burst,800,nonaligned_no_hotflow_before_reset,Cumulative,8,9,72.1875,9.0077
+burst,800,nonaligned_no_hotflow_before_reset,Naive B=2,8,9,99.3750,1.7678
+burst,800,nonaligned_no_hotflow_before_reset,Naive B=4,8,9,99.3750,1.7678
+burst,800,nonaligned_no_hotflow_before_reset,Naive B=8,8,9,98.7500,2.3146
+burst,800,nonaligned_no_hotflow_before_reset,Periodic-Reset,8,9,95.0000,8.8641
+burst,1600,aligned,Bound-Aware B=2,9,180,99.9722,0.0833
+burst,1600,aligned,Bound-Aware B=4,9,180,99.8611,0.3333
+burst,1600,aligned,Bound-Aware B=8,9,180,99.7222,0.5221
+burst,1600,aligned,Cumulative,9,180,61.6667,1.9203
+burst,1600,aligned,Naive B=2,9,180,100.0000,0.0000
+burst,1600,aligned,Naive B=4,9,180,100.0000,0.0000
+burst,1600,aligned,Naive B=8,9,180,99.9722,0.0833
+burst,1600,aligned,Periodic-Reset,9,180,100.0000,0.0000
+burst,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,162,99.7840,0.3616
+burst,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,162,99.5062,0.7705
+burst,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,162,98.6745,2.0174
+burst,1600,nonaligned_hotflow_before_reset,Cumulative,9,162,60.1450,2.4026
+burst,1600,nonaligned_hotflow_before_reset,Naive B=2,9,162,99.8765,0.2450
+burst,1600,nonaligned_hotflow_before_reset,Naive B=4,9,162,99.9074,0.1964
+burst,1600,nonaligned_hotflow_before_reset,Naive B=8,9,162,99.8765,0.2018
+burst,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,162,78.4625,1.3164
+burst,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,8,9,99.3750,1.7678
+burst,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,8,9,99.3750,1.7678
+burst,1600,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,8,9,98.7500,3.5355
+burst,1600,nonaligned_no_hotflow_before_reset,Cumulative,8,9,72.1875,9.0077
+burst,1600,nonaligned_no_hotflow_before_reset,Naive B=2,8,9,99.3750,1.7678
+burst,1600,nonaligned_no_hotflow_before_reset,Naive B=4,8,9,99.3750,1.7678
+burst,1600,nonaligned_no_hotflow_before_reset,Naive B=8,8,9,100.0000,0.0000
+burst,1600,nonaligned_no_hotflow_before_reset,Periodic-Reset,8,9,95.6250,8.6344
+burst,3200,aligned,Bound-Aware B=2,9,180,100.0000,0.0000
+burst,3200,aligned,Bound-Aware B=4,9,180,99.9722,0.0833
+burst,3200,aligned,Bound-Aware B=8,9,180,99.8333,0.3307
+burst,3200,aligned,Cumulative,9,180,61.6111,1.9207
+burst,3200,aligned,Naive B=2,9,180,100.0000,0.0000
+burst,3200,aligned,Naive B=4,9,180,100.0000,0.0000
+burst,3200,aligned,Naive B=8,9,180,99.9444,0.1102
+burst,3200,aligned,Periodic-Reset,9,180,100.0000,0.0000
+burst,3200,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,162,99.9074,0.1389
+burst,3200,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,162,99.7840,0.3616
+burst,3200,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,162,99.4444,0.8784
+burst,3200,nonaligned_hotflow_before_reset,Cumulative,9,162,59.9906,2.2778
+burst,3200,nonaligned_hotflow_before_reset,Naive B=2,9,162,99.9383,0.1225
+burst,3200,nonaligned_hotflow_before_reset,Naive B=4,9,162,99.9691,0.0926
+burst,3200,nonaligned_hotflow_before_reset,Naive B=8,9,162,99.9691,0.0926
+burst,3200,nonaligned_hotflow_before_reset,Periodic-Reset,9,162,78.4625,1.3164
+burst,3200,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,8,9,100.0000,0.0000
+burst,3200,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,8,9,99.3750,1.7678
+burst,3200,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,8,9,99.3750,1.7678
+burst,3200,nonaligned_no_hotflow_before_reset,Cumulative,8,9,72.1875,9.0077
+burst,3200,nonaligned_no_hotflow_before_reset,Naive B=2,8,9,100.0000,0.0000
+burst,3200,nonaligned_no_hotflow_before_reset,Naive B=4,8,9,100.0000,0.0000
+burst,3200,nonaligned_no_hotflow_before_reset,Naive B=8,8,9,100.0000,0.0000
+burst,3200,nonaligned_no_hotflow_before_reset,Periodic-Reset,8,9,95.6250,8.6344
+burst,6400,aligned,Bound-Aware B=2,9,180,100.0000,0.0000
+burst,6400,aligned,Bound-Aware B=4,9,180,100.0000,0.0000
+burst,6400,aligned,Bound-Aware B=8,9,180,99.9167,0.1768
+burst,6400,aligned,Cumulative,9,180,61.6111,1.9207
+burst,6400,aligned,Naive B=2,9,180,100.0000,0.0000
+burst,6400,aligned,Naive B=4,9,180,100.0000,0.0000
+burst,6400,aligned,Naive B=8,9,180,99.9722,0.0833
+burst,6400,aligned,Periodic-Reset,9,180,100.0000,0.0000
+burst,6400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,162,99.9383,0.1225
+burst,6400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,162,99.9074,0.1389
+burst,6400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,162,99.8148,0.3106
+burst,6400,nonaligned_hotflow_before_reset,Cumulative,9,162,59.9598,2.2411
+burst,6400,nonaligned_hotflow_before_reset,Naive B=2,9,162,99.9691,0.0926
+burst,6400,nonaligned_hotflow_before_reset,Naive B=4,9,162,99.9691,0.0926
+burst,6400,nonaligned_hotflow_before_reset,Naive B=8,9,162,100.0000,0.0000
+burst,6400,nonaligned_hotflow_before_reset,Periodic-Reset,9,162,78.4625,1.3164
+burst,6400,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,8,9,100.0000,0.0000
+burst,6400,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,8,9,100.0000,0.0000
+burst,6400,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,8,9,99.3750,1.7678
+burst,6400,nonaligned_no_hotflow_before_reset,Cumulative,8,9,72.1875,9.0077
+burst,6400,nonaligned_no_hotflow_before_reset,Naive B=2,8,9,100.0000,0.0000
+burst,6400,nonaligned_no_hotflow_before_reset,Naive B=4,8,9,100.0000,0.0000
+burst,6400,nonaligned_no_hotflow_before_reset,Naive B=8,8,9,100.0000,0.0000
+burst,6400,nonaligned_no_hotflow_before_reset,Periodic-Reset,8,9,95.6250,8.6344
+burst,10000,aligned,Bound-Aware B=2,9,180,100.0000,0.0000
+burst,10000,aligned,Bound-Aware B=4,9,180,100.0000,0.0000
+burst,10000,aligned,Bound-Aware B=8,9,180,99.9722,0.0833
+burst,10000,aligned,Cumulative,9,180,61.5833,1.9080
+burst,10000,aligned,Naive B=2,9,180,100.0000,0.0000
+burst,10000,aligned,Naive B=4,9,180,100.0000,0.0000
+burst,10000,aligned,Naive B=8,9,180,99.9722,0.0833
+burst,10000,aligned,Periodic-Reset,9,180,100.0000,0.0000
+burst,10000,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,162,100.0000,0.0000
+burst,10000,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,162,99.9383,0.1225
+burst,10000,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,162,99.8457,0.2450
+burst,10000,nonaligned_hotflow_before_reset,Cumulative,9,162,59.9598,2.2411
+burst,10000,nonaligned_hotflow_before_reset,Naive B=2,9,162,100.0000,0.0000
+burst,10000,nonaligned_hotflow_before_reset,Naive B=4,9,162,100.0000,0.0000
+burst,10000,nonaligned_hotflow_before_reset,Naive B=8,9,162,100.0000,0.0000
+burst,10000,nonaligned_hotflow_before_reset,Periodic-Reset,9,162,78.4625,1.3164
+burst,10000,nonaligned_no_hotflow_before_reset,Bound-Aware B=2,8,9,100.0000,0.0000
+burst,10000,nonaligned_no_hotflow_before_reset,Bound-Aware B=4,8,9,100.0000,0.0000
+burst,10000,nonaligned_no_hotflow_before_reset,Bound-Aware B=8,8,9,100.0000,0.0000
+burst,10000,nonaligned_no_hotflow_before_reset,Cumulative,8,9,72.1875,9.0077
+burst,10000,nonaligned_no_hotflow_before_reset,Naive B=2,8,9,100.0000,0.0000
+burst,10000,nonaligned_no_hotflow_before_reset,Naive B=4,8,9,100.0000,0.0000
+burst,10000,nonaligned_no_hotflow_before_reset,Naive B=8,8,9,100.0000,0.0000
+burst,10000,nonaligned_no_hotflow_before_reset,Periodic-Reset,8,9,95.6250,8.6344
+switching,400,aligned,Bound-Aware B=2,9,180,99.4722,0.6428
+switching,400,aligned,Bound-Aware B=4,9,180,98.4167,1.8875
+switching,400,aligned,Bound-Aware B=8,9,180,90.6389,12.2405
+switching,400,aligned,Cumulative,9,180,51.7500,2.4717
+switching,400,aligned,Naive B=2,9,180,100.0000,0.0000
+switching,400,aligned,Naive B=4,9,180,99.9722,0.0833
+switching,400,aligned,Naive B=8,9,180,96.9444,4.5221
+switching,400,aligned,Periodic-Reset,9,180,97.6389,2.6667
+switching,400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,99.6199,0.6046
+switching,400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,98.5965,1.8515
+switching,400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,90.6725,12.7435
+switching,400,nonaligned_hotflow_before_reset,Cumulative,9,171,50.1754,3.0434
+switching,400,nonaligned_hotflow_before_reset,Naive B=2,9,171,100.0000,0.0000
+switching,400,nonaligned_hotflow_before_reset,Naive B=4,9,171,100.0000,0.0000
+switching,400,nonaligned_hotflow_before_reset,Naive B=8,9,171,97.2807,4.0234
+switching,400,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,80.3509,2.1899
+switching,800,aligned,Bound-Aware B=2,9,180,99.6944,0.3909
+switching,800,aligned,Bound-Aware B=4,9,180,99.5000,0.5995
+switching,800,aligned,Bound-Aware B=8,9,180,98.2778,2.0594
+switching,800,aligned,Cumulative,9,180,51.0278,2.3367
+switching,800,aligned,Naive B=2,9,180,100.0000,0.0000
+switching,800,aligned,Naive B=4,9,180,100.0000,0.0000
+switching,800,aligned,Naive B=8,9,180,99.9167,0.1768
+switching,800,aligned,Periodic-Reset,9,180,99.0278,1.4056
+switching,800,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,99.8246,0.2942
+switching,800,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,99.6199,0.6046
+switching,800,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,98.4795,2.1043
+switching,800,nonaligned_hotflow_before_reset,Cumulative,9,171,49.0643,2.4123
+switching,800,nonaligned_hotflow_before_reset,Naive B=2,9,171,100.0000,0.0000
+switching,800,nonaligned_hotflow_before_reset,Naive B=4,9,171,100.0000,0.0000
+switching,800,nonaligned_hotflow_before_reset,Naive B=8,9,171,99.9708,0.0877
+switching,800,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,81.1696,1.9118
+switching,1600,aligned,Bound-Aware B=2,9,180,99.8889,0.2205
+switching,1600,aligned,Bound-Aware B=4,9,180,99.6944,0.3909
+switching,1600,aligned,Bound-Aware B=8,9,180,99.5000,0.5995
+switching,1600,aligned,Cumulative,9,180,50.6944,2.3075
+switching,1600,aligned,Naive B=2,9,180,100.0000,0.0000
+switching,1600,aligned,Naive B=4,9,180,100.0000,0.0000
+switching,1600,aligned,Naive B=8,9,180,100.0000,0.0000
+switching,1600,aligned,Periodic-Reset,9,180,99.6667,0.5000
+switching,1600,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,99.9415,0.1160
+switching,1600,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,99.8246,0.2942
+switching,1600,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,99.6491,0.5425
+switching,1600,nonaligned_hotflow_before_reset,Cumulative,9,171,48.6842,2.2904
+switching,1600,nonaligned_hotflow_before_reset,Naive B=2,9,171,100.0000,0.0000
+switching,1600,nonaligned_hotflow_before_reset,Naive B=4,9,171,100.0000,0.0000
+switching,1600,nonaligned_hotflow_before_reset,Naive B=8,9,171,100.0000,0.0000
+switching,1600,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,81.6959,2.1057
+switching,3200,aligned,Bound-Aware B=2,9,180,100.0000,0.0000
+switching,3200,aligned,Bound-Aware B=4,9,180,99.8889,0.2205
+switching,3200,aligned,Bound-Aware B=8,9,180,99.7222,0.3841
+switching,3200,aligned,Cumulative,9,180,50.4722,2.2060
+switching,3200,aligned,Naive B=2,9,180,100.0000,0.0000
+switching,3200,aligned,Naive B=4,9,180,100.0000,0.0000
+switching,3200,aligned,Naive B=8,9,180,100.0000,0.0000
+switching,3200,aligned,Periodic-Reset,9,180,99.9722,0.0833
+switching,3200,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,99.9415,0.1160
+switching,3200,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,99.9415,0.1160
+switching,3200,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,99.8246,0.2942
+switching,3200,nonaligned_hotflow_before_reset,Cumulative,9,171,48.5088,2.2599
+switching,3200,nonaligned_hotflow_before_reset,Naive B=2,9,171,100.0000,0.0000
+switching,3200,nonaligned_hotflow_before_reset,Naive B=4,9,171,100.0000,0.0000
+switching,3200,nonaligned_hotflow_before_reset,Naive B=8,9,171,100.0000,0.0000
+switching,3200,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,81.8129,2.1678
+switching,6400,aligned,Bound-Aware B=2,9,180,100.0000,0.0000
+switching,6400,aligned,Bound-Aware B=4,9,180,100.0000,0.0000
+switching,6400,aligned,Bound-Aware B=8,9,180,99.8889,0.2205
+switching,6400,aligned,Cumulative,9,180,50.4722,2.2060
+switching,6400,aligned,Naive B=2,9,180,100.0000,0.0000
+switching,6400,aligned,Naive B=4,9,180,100.0000,0.0000
+switching,6400,aligned,Naive B=8,9,180,100.0000,0.0000
+switching,6400,aligned,Periodic-Reset,9,180,100.0000,0.0000
+switching,6400,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,100.0000,0.0000
+switching,6400,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,99.9415,0.1160
+switching,6400,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,99.9415,0.1160
+switching,6400,nonaligned_hotflow_before_reset,Cumulative,9,171,48.4503,2.2540
+switching,6400,nonaligned_hotflow_before_reset,Naive B=2,9,171,100.0000,0.0000
+switching,6400,nonaligned_hotflow_before_reset,Naive B=4,9,171,100.0000,0.0000
+switching,6400,nonaligned_hotflow_before_reset,Naive B=8,9,171,100.0000,0.0000
+switching,6400,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,81.9006,2.2553
+switching,10000,aligned,Bound-Aware B=2,9,180,100.0000,0.0000
+switching,10000,aligned,Bound-Aware B=4,9,180,100.0000,0.0000
+switching,10000,aligned,Bound-Aware B=8,9,180,100.0000,0.0000
+switching,10000,aligned,Cumulative,9,180,50.4722,2.2060
+switching,10000,aligned,Naive B=2,9,180,100.0000,0.0000
+switching,10000,aligned,Naive B=4,9,180,100.0000,0.0000
+switching,10000,aligned,Naive B=8,9,180,100.0000,0.0000
+switching,10000,aligned,Periodic-Reset,9,180,100.0000,0.0000
+switching,10000,nonaligned_hotflow_before_reset,Bound-Aware B=2,9,171,100.0000,0.0000
+switching,10000,nonaligned_hotflow_before_reset,Bound-Aware B=4,9,171,100.0000,0.0000
+switching,10000,nonaligned_hotflow_before_reset,Bound-Aware B=8,9,171,99.9415,0.1160
+switching,10000,nonaligned_hotflow_before_reset,Cumulative,9,171,48.4211,2.2484
+switching,10000,nonaligned_hotflow_before_reset,Naive B=2,9,171,100.0000,0.0000
+switching,10000,nonaligned_hotflow_before_reset,Naive B=4,9,171,100.0000,0.0000
+switching,10000,nonaligned_hotflow_before_reset,Naive B=8,9,171,100.0000,0.0000
+switching,10000,nonaligned_hotflow_before_reset,Periodic-Reset,9,171,81.9006,2.2553

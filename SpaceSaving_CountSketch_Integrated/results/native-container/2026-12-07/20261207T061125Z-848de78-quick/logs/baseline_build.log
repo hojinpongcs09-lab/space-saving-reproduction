@@ -1,0 +1,5 @@
+make: Entering directory '/work/baseline/baseline/SpaceSaving_CountSketch_Integrated'
+mkdir -p build
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/windowed_experiment.cpp src/windowed_space_saving.cpp src/space_saving.cpp -o build/windowed_experiment
+make: Leaving directory '/work/baseline/baseline/SpaceSaving_CountSketch_Integrated'
+exit_code=0

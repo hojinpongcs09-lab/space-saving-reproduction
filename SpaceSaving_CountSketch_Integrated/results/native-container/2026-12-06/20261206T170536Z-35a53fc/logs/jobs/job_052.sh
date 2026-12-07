@@ -1,0 +1,2 @@
+set -o pipefail
+/work/src/build/windowed_experiment --events 2000000 --alphabet 10000 --window 100000 --topk 20 --query-interval 50000 --repeats 3 --alphas 1,1.5,2 --counters 400 --scenarios highcard --highcard-share 0.75 --validate --output /results/sweeps/highcard_share/u0.75_M400.csv --query-log /results/sweeps/highcard_share/u0.75_M400.queries.csv --episode-log /results/sweeps/highcard_share/u0.75_M400.episodes.csv > /results/sweeps/highcard_share/u0.75_M400.log 2>&1

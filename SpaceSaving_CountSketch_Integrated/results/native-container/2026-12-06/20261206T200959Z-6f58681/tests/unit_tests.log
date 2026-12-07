@@ -1,0 +1,20 @@
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude tests/test_topk_metrics.cpp -o build/test_topk_metrics
+./build/test_topk_metrics
+PASS: tie-aware metrics (alternative ties, missing mandatory, duplicate, short/long result)
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude tests/test_periodic_reset_space_saving.cpp src/space_saving.cpp -o build/test_periodic_reset_space_saving
+./build/test_periodic_reset_space_saving
+Periodic-reset tests passed
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude tests/windowed_walkthrough.cpp src/windowed_space_saving.cpp src/space_saving.cpp -o build/windowed_walkthrough
+./build/windowed_walkthrough
+PASS: two fixtures, six aligned queries, partial-query rejection, direct-count oracle, expiration, bounds and certificates
+./build/test_workloads
+workload tests passed
+./build/test_windowed_properties
+windowed property tests passed (53 cases, 637971 checks)
+./build/test_space_saving
+PASS: Space-Saving / Stream-Summary / error bounds / Top-k checks
+./build/test_count_sketch
+CountSketch Stream-Summary tests passed
+./build/test_windowed_space_saving
+PASS: block rotation, merged bounds, Top-k certification, and exact-window differential tests
+exit_code=0

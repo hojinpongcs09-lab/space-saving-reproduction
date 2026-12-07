@@ -1,0 +1,10 @@
+pin_cpu=10
+shape=--events 2000000 --alphabet 10000 --window 100000 --topk 20 --query-interval 50000
+main=--scenarios static,shift,switching,burst,highcard --alphas 1,1.5,2 --repeats 3 --counters 400,1600,6400 --rounds 5 --timer both
+memory_counters=400 1600 6400
+instrumented_rounds=3 instrumented=--events 2000000 --alphabet 10000 --window 100000 --topk 20 --query-interval 50000 --counters 1600 --repeats 3 --alphas 1,1.5,2 --scenarios all
+g++ (Debian 12.2.0-14+deb12u1) 12.2.0
+CXXFLAGS ?= -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude
+utc=2026-12-06T22:05:58Z loadavg=2.09 0.97 0.69 1/1996 46
+pin=10 cur_freq_khz=4777470
+Cpus_allowed_list:	10-11

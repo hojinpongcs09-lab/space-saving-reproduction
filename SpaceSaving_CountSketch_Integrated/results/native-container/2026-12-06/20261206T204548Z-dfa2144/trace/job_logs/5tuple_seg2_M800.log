@@ -1,0 +1,2 @@
+scenario=trace alpha=0 repeat=0 seed=0 queries=39 | cumulative P/R=0.747436/0.747436 | bound-aware B=4 P/R=0.951282/0.951282 cert=0.025641 violations=0
+Saved /results/trace/runs/5tuple_seg2_M800.csv

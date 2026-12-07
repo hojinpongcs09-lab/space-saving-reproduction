@@ -1,0 +1,97 @@
+key,M,method_label,bound_violations,queries,certified_queries
+5tuple,400,Bound-Aware B=2,0,195,1
+5tuple,400,Bound-Aware B=4,0,195,0
+5tuple,400,Bound-Aware B=8,0,195,0
+5tuple,400,Cumulative,0,195,0
+5tuple,400,Naive B=2,0,195,0
+5tuple,400,Naive B=4,0,195,0
+5tuple,400,Naive B=8,0,195,0
+5tuple,400,Periodic-Reset,0,195,0
+5tuple,800,Bound-Aware B=2,0,195,24
+5tuple,800,Bound-Aware B=4,0,195,1
+5tuple,800,Bound-Aware B=8,0,195,0
+5tuple,800,Cumulative,0,195,0
+5tuple,800,Naive B=2,0,195,0
+5tuple,800,Naive B=4,0,195,0
+5tuple,800,Naive B=8,0,195,0
+5tuple,800,Periodic-Reset,0,195,0
+5tuple,1600,Bound-Aware B=2,0,195,84
+5tuple,1600,Bound-Aware B=4,0,195,11
+5tuple,1600,Bound-Aware B=8,0,195,0
+5tuple,1600,Cumulative,0,195,0
+5tuple,1600,Naive B=2,0,195,0
+5tuple,1600,Naive B=4,0,195,0
+5tuple,1600,Naive B=8,0,195,0
+5tuple,1600,Periodic-Reset,0,195,0
+5tuple,3200,Bound-Aware B=2,0,195,127
+5tuple,3200,Bound-Aware B=4,0,195,64
+5tuple,3200,Bound-Aware B=8,0,195,8
+5tuple,3200,Cumulative,0,195,0
+5tuple,3200,Naive B=2,0,195,0
+5tuple,3200,Naive B=4,0,195,0
+5tuple,3200,Naive B=8,0,195,0
+5tuple,3200,Periodic-Reset,0,195,0
+5tuple,6400,Bound-Aware B=2,0,195,163
+5tuple,6400,Bound-Aware B=4,0,195,118
+5tuple,6400,Bound-Aware B=8,0,195,61
+5tuple,6400,Cumulative,0,195,0
+5tuple,6400,Naive B=2,0,195,0
+5tuple,6400,Naive B=4,0,195,0
+5tuple,6400,Naive B=8,0,195,0
+5tuple,6400,Periodic-Reset,0,195,0
+5tuple,10000,Bound-Aware B=2,0,195,177
+5tuple,10000,Bound-Aware B=4,0,195,144
+5tuple,10000,Bound-Aware B=8,0,195,92
+5tuple,10000,Cumulative,0,195,0
+5tuple,10000,Naive B=2,0,195,0
+5tuple,10000,Naive B=4,0,195,0
+5tuple,10000,Naive B=8,0,195,0
+5tuple,10000,Periodic-Reset,0,195,0
+src,400,Bound-Aware B=2,0,195,136
+src,400,Bound-Aware B=4,0,195,28
+src,400,Bound-Aware B=8,0,195,0
+src,400,Cumulative,0,195,0
+src,400,Naive B=2,0,195,0
+src,400,Naive B=4,0,195,0
+src,400,Naive B=8,0,195,0
+src,400,Periodic-Reset,0,195,0
+src,800,Bound-Aware B=2,0,195,175
+src,800,Bound-Aware B=4,0,195,123
+src,800,Bound-Aware B=8,0,195,15
+src,800,Cumulative,0,195,0
+src,800,Naive B=2,0,195,0
+src,800,Naive B=4,0,195,0
+src,800,Naive B=8,0,195,0
+src,800,Periodic-Reset,0,195,0
+src,1600,Bound-Aware B=2,0,195,191
+src,1600,Bound-Aware B=4,0,195,166
+src,1600,Bound-Aware B=8,0,195,116
+src,1600,Cumulative,0,195,0
+src,1600,Naive B=2,0,195,0
+src,1600,Naive B=4,0,195,0
+src,1600,Naive B=8,0,195,0
+src,1600,Periodic-Reset,0,195,0
+src,3200,Bound-Aware B=2,0,195,194
+src,3200,Bound-Aware B=4,0,195,191
+src,3200,Bound-Aware B=8,0,195,162
+src,3200,Cumulative,0,195,0
+src,3200,Naive B=2,0,195,0
+src,3200,Naive B=4,0,195,0
+src,3200,Naive B=8,0,195,0
+src,3200,Periodic-Reset,0,195,0
+src,6400,Bound-Aware B=2,0,195,194
+src,6400,Bound-Aware B=4,0,195,194
+src,6400,Bound-Aware B=8,0,195,188
+src,6400,Cumulative,0,195,0
+src,6400,Naive B=2,0,195,0
+src,6400,Naive B=4,0,195,0
+src,6400,Naive B=8,0,195,0
+src,6400,Periodic-Reset,0,195,0
+src,10000,Bound-Aware B=2,0,195,194
+src,10000,Bound-Aware B=4,0,195,194
+src,10000,Bound-Aware B=8,0,195,194
+src,10000,Cumulative,0,195,0
+src,10000,Naive B=2,0,195,0
+src,10000,Naive B=4,0,195,0
+src,10000,Naive B=8,0,195,0
+src,10000,Periodic-Reset,0,195,0

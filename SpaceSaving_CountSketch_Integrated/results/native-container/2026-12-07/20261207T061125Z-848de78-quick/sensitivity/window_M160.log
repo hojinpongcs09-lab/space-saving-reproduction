@@ -1,0 +1,9 @@
+scenario=static alpha=1 repeat=0 seed=2026 queries=19 | cumulative P/R=0.989474/0.989474 | bound-aware B=4 P/R=0.915789/0.915789 cert=0 violations=0
+scenario=shift alpha=1 repeat=0 seed=11400714819323198463 queries=19 | cumulative P/R=0.689474/0.689474 | bound-aware B=4 P/R=0.936842/0.936842 cert=0 violations=0
+scenario=gradual alpha=1 repeat=0 seed=11400714819323198463 queries=19 | cumulative P/R=0.705263/0.705263 | bound-aware B=4 P/R=0.957895/0.957895 cert=0 violations=0
+scenario=overlap alpha=1 repeat=0 seed=11400714819323198463 queries=19 | cumulative P/R=0.805263/0.805263 | bound-aware B=4 P/R=0.936842/0.936842 cert=0 violations=0
+scenario=static alpha=2 repeat=0 seed=1002029 queries=19 | cumulative P/R=0.994737/0.994737 | bound-aware B=4 P/R=1/1 cert=1 violations=0
+scenario=shift alpha=2 repeat=0 seed=11400714819322852920 queries=19 | cumulative P/R=0.715789/0.715789 | bound-aware B=4 P/R=0.994737/0.994737 cert=0.947368 violations=0
+scenario=gradual alpha=2 repeat=0 seed=11400714819322852920 queries=19 | cumulative P/R=0.736842/0.736842 | bound-aware B=4 P/R=0.994737/0.994737 cert=0.947368 violations=0
+scenario=overlap alpha=2 repeat=0 seed=11400714819322852920 queries=19 | cumulative P/R=0.805263/0.805263 | bound-aware B=4 P/R=0.994737/0.994737 cert=0.894737 violations=0
+Saved /results/sensitivity/window_M160.csv

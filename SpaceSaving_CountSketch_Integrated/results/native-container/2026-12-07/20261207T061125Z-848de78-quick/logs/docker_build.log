@@ -1,0 +1,33 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.49kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 1.5s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/debian:bookworm-slim@sha256:99c0b25c46d0214d5a2091092e7908907dcaecd6a962cde0ac700acee222b6f3
+#4 DONE 1.4s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [bench 1/3] FROM docker.io/library/debian:bookworm-slim@sha256:99c0b25c46d0214d5a2091092e7908907dcaecd6a962cde0ac700acee222b6f3
+#6 DONE 0.0s
+
+#7 [bench 2/3] RUN apt-get update  && apt-get install -y --no-install-recommends       g++ make python3 python3-matplotlib python3-numpy python3-pandas       util-linux procps coreutils ca-certificates  && rm -rf /var/lib/apt/lists/*  && groupadd -g "1000" dev  && useradd -m -u "1000" -g "1000" -s /bin/bash dev
+#7 CACHED
+
+#8 [bench 3/3] WORKDIR /home/dev
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 writing image sha256:37ba75066bbf1a298c09b88adb8ce70540e336dd69aea162442eb34370e76b33 done
+#9 naming to docker.io/library/sdnfv-ss-bench:latest done
+#9 DONE 0.0s

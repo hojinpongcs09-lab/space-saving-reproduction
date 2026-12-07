@@ -46,3 +46,17 @@ Before the final report, read the full papers and record the exact model, window
 | Agarwal et al., ACM TODS 38(4) (2013), https://doi.org/10.1145/2500128 | Formal mergeability and size/error guarantees for HH summaries, MG and SpaceSaving equivalence. | We aggregate intervals across retained blocks at query time; do not claim a new mergeable-summary theorem or fixed-size re-compressed summary. |
 
 These sources establish importance and technical context, not experimental superiority of our implementation. The matrix is based on publisher abstracts/introduction and original project notes; in particular, FSW is characterized through Song et al.'s discussion rather than a verified full-text reconstruction. Read the complete papers before making detailed algorithmic comparisons or selecting new baselines.
+
+## Citation check (2026-12-06)
+
+Bibliographic metadata was checked against Crossref / arXiv:
+
+| Reference | Verified metadata | What the check covers |
+|---|---|---|
+| Metwally, Agrawal & El Abbadi, ICDT 2005, LNCS 3363, pp. 398–412, https://doi.org/10.1007/978-3-540-30570-5_27 | "Efficient Computation of Frequent and Top-k Elements in Data Streams" (Crossref lists print year 2004 for the ICDT 2005 proceedings) | Original algorithm and the `c − e ≤ f ≤ c` guarantee used here. |
+| Homem & Carvalho, *Evolving Systems* 2, 51–70 (2011), https://doi.org/10.1007/s12530-010-9020-z | "Finding top-k elements in a time-sliding window"; FSW = Filtered Space-Saving with an approximate time-sliding-window counter | Abstract: returns the Top-k list with frequency and per-element error estimates within the window. **Time** window, not packet-count. Full method not reproduced. |
+| Song, Liu, Ge & Ge, *Information Sciences* 475, 100–120 (2019), https://doi.org/10.1016/j.ins.2018.09.066 | "Top-k frequent items and item frequency tracking over sliding windows of any size" | Title/venue/pages verified. |
+| Ben Basat et al., arXiv:1810.02899 (extended version of ACM CoNEXT 2018) | "Memento: Making Sliding Windows Efficient for Heavy Hitters" | Abstract: heavy hitters and hierarchical heavy hitters for load balancing, traffic engineering and attack mitigation; sliding windows detect new heavy hitters faster. A **heavy-hitter** problem, not fixed-k ranking. |
+| Han, Huang, Sun, Liu & Chen, *Computer Networks* 258, 111010 (2025), https://doi.org/10.1016/j.comnet.2024.111010 | "Expiration filter: Mining recent heavy flows in high-speed networks" | Title/authors/volume verified via Crossref; the abstract was not available, so the matrix row above remains based on earlier notes. |
+
+None of these methods is implemented or compared experimentally in this project. The motivation (recent popularity differs from lifetime popularity; recently dominant flows matter for traffic engineering and anomaly response) is supported by these works. Their problem definitions differ from ours: threshold vs fixed-k, and time vs packet-count windows.

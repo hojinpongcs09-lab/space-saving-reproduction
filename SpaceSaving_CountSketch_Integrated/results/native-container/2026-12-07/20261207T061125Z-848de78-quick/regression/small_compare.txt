@@ -1,0 +1,6 @@
+old=/results/regression/small_old.csv rows=32
+new=/results/regression/small_new.csv rows=32
+compared columns=37 (timing columns ignored: ['query_ms', 'runtime_ms', 'update_ms'])
+columns only in new file (not compared): ['workload_params']
+IDENTICAL
+exit_code=0

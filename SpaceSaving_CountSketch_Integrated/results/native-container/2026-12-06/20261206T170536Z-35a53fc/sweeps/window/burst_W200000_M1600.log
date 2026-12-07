@@ -1,0 +1,10 @@
+scenario=burst alpha=1 repeat=0 seed=11775387339963358700 queries=19 | cumulative P/R=0.639474/0.639474 | bound-aware B=4 P/R=0.989474/0.989474 cert=0.842105 violations=0
+scenario=burst alpha=1 repeat=1 seed=11775387339963355613 queries=19 | cumulative P/R=0.644737/0.644737 | bound-aware B=4 P/R=0.997368/0.997368 cert=0.894737 violations=0
+scenario=burst alpha=1 repeat=2 seed=11775387339963356618 queries=19 | cumulative P/R=0.660526/0.660526 | bound-aware B=4 P/R=0.994737/0.994737 cert=0.894737 violations=0
+scenario=burst alpha=1.5 repeat=0 seed=11775387339963666475 queries=19 | cumulative P/R=0.618421/0.618421 | bound-aware B=4 P/R=1/1 cert=0.947368 violations=0
+scenario=burst alpha=1.5 repeat=1 seed=11775387339963667480 queries=19 | cumulative P/R=0.642105/0.642105 | bound-aware B=4 P/R=1/1 cert=0.947368 violations=0
+scenario=burst alpha=1.5 repeat=2 seed=11775387339963664393 queries=19 | cumulative P/R=0.628947/0.628947 | bound-aware B=4 P/R=1/1 cert=0.894737 violations=0
+scenario=burst alpha=2 repeat=0 seed=11775387339964765814 queries=19 | cumulative P/R=0.634211/0.634211 | bound-aware B=4 P/R=1/1 cert=1 violations=0
+scenario=burst alpha=2 repeat=1 seed=11775387339964762727 queries=19 | cumulative P/R=0.647368/0.647368 | bound-aware B=4 P/R=1/1 cert=1 violations=0
+scenario=burst alpha=2 repeat=2 seed=11775387339964763732 queries=19 | cumulative P/R=0.594737/0.594737 | bound-aware B=4 P/R=1/1 cert=1 violations=0
+Saved /results/sweeps/window/burst_W200000_M1600.csv

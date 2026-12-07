@@ -1,0 +1,3 @@
+done scenario=static alpha=1 repeat=0 M=400
+sink=10464261073107022773
+exit_code=0

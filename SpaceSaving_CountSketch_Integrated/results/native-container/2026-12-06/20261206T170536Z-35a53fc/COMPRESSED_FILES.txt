@@ -1,0 +1,4 @@
+Files compressed after the run (for the Git repository) with: gzip -9 -n
+MANIFEST.sha256 lists the checksum of the UNCOMPRESSED content. Verify with:
+  zcat benchmark/main/query_raw.csv.gz | sha256sum   # must equal the MANIFEST entry
+benchmark/main/query_raw.csv -> benchmark/main/query_raw.csv.gz (sha256 of uncompressed content: 36d83f4a1ea705b766ab06937d92883556fbb5ea643778de019172a747299cc0)

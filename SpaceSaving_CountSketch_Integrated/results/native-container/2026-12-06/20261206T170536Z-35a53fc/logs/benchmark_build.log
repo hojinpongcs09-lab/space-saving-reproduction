@@ -1,0 +1,4 @@
+mkdir -p build
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/batch_benchmark.cpp src/windowed_space_saving.cpp src/space_saving.cpp -o build/batch_benchmark
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/windowed_experiment.cpp src/windowed_space_saving.cpp src/space_saving.cpp -o build/windowed_experiment
+exit_code=0

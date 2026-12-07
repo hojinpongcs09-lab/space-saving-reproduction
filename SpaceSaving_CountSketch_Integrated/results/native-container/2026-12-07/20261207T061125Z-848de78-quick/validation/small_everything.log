@@ -1,0 +1,11 @@
+scenario=static alpha=1 repeat=0 seed=2026 queries=11 | cumulative P/R=0.981818/0.981818 | bound-aware B=4 P/R=0.890909/0.890909 cert=0 violations=0
+scenario=shift alpha=1 repeat=0 seed=11400714819323198463 queries=11 | cumulative P/R=0.709091/0.709091 | bound-aware B=4 P/R=0.918182/0.918182 cert=0 violations=0
+scenario=gradual alpha=1 repeat=0 seed=11400714819323198463 queries=11 | cumulative P/R=0.754545/0.754545 | bound-aware B=4 P/R=0.927273/0.927273 cert=0 violations=0
+scenario=overlap alpha=1 repeat=0 seed=11400714819323198463 queries=11 | cumulative P/R=0.8/0.8 | bound-aware B=4 P/R=0.909091/0.909091 cert=0 violations=0
+scenario=switching alpha=1 repeat=0 seed=15111065706836454121 queries=11 | cumulative P/R=0.636364/0.636364 | bound-aware B=4 P/R=0.763636/0.763636 cert=0 violations=0
+scenario=burst alpha=1 repeat=0 seed=11775387339963358700 queries=11 | cumulative P/R=0.963636/0.963636 | bound-aware B=4 P/R=0.490909/0.490909 cert=0 violations=0
+scenario=neartie alpha=1 repeat=0 seed=8439708973090259171 queries=11 | cumulative P/R=0.963636/0.963636 | bound-aware B=4 P/R=0.7/0.7 cert=0 violations=0
+scenario=repeated alpha=1 repeat=0 seed=5104030606217163750 queries=11 | cumulative P/R=0.527273/0.527273 | bound-aware B=4 P/R=0.836364/0.836364 cert=0 violations=0
+scenario=highcard alpha=1 repeat=0 seed=1768352239344068325 queries=11 | cumulative P/R=0.972727/0.972727 | bound-aware B=4 P/R=0.636364/0.636364 cert=0 violations=0
+Saved /results/validation/small_everything.csv
+exit_code=0
