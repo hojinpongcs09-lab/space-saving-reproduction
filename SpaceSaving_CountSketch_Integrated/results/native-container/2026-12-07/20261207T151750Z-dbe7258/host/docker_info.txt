@@ -1,0 +1,2 @@
+ServerVersion=28.3.3 CgroupDriver=systemd CgroupVersion=2 SecurityOptions=["name=apparmor","name=seccomp,profile=builtin","name=cgroupns"]
+Rootless=false

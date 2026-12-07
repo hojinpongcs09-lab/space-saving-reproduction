@@ -22,33 +22,27 @@ independent replay, which separates timer overhead (per-packet − batch,
 same replay type) from execution-order/interleaving effects (original
 instrumented − independent per-packet).
 
-Since `5243e6e`, both modes execute the same queries at the same packet
-positions (each query is timed in both modes but never counted in the
-update time; only batch mode logs them), so the
+Both modes execute the same queries at the same packet positions (each
+query is timed in both modes but never counted in the update time), so the
 two modes differ only in the clock reads and the per-packet bookkeeping
-around them, and end with the same
-checksum (`BENCHMARK_TABLES.md` reports how many per-packet replays match; `analyze_benchmark.py` exits 1 on any mismatch or unpaired replay, except for runs recognised as predating `5243e6e`, where every per-packet checksum equals the packet count).
-Before that commit, per-packet mode ran no queries, so per-packet − batch
-also contained any effect of queries on later updates. The official run
-`20261206T170536Z-35a53fc` predates the change; the rerun
-`20261206T220551Z-8fa1adb` uses it (3,375/3,375 checksums match) and gives
-12.0–14.3 ns/packet against 12.1–14.6 ns before.
+around them, and end with the same checksum (`BENCHMARK_TABLES.md` reports
+how many per-packet replays match; `analyze_benchmark.py` exits 1 on any
+mismatch or unpaired replay). Runs made with an earlier `batch_benchmark`,
+in which per-packet mode ran no queries, are recognised (every per-packet
+checksum equals the packet count) and reported for information only; for
+them per-packet − batch also contains any effect of queries on later
+updates.
 
-Up to and including `8fa1adb`, batch mode wrote each query's row to the
-query log (formatting, buffering, possibly a file write) right after the
-query and before the next timed update segment, while per-packet mode
-wrote nothing. Since the commit that adds this paragraph, both
-modes only append the query records to a buffer reserved before the
-replay; batch mode writes that buffer after the replay and all its timing
-have finished. The query log is unchanged except for the `ns` values (same
-rows, same order); both runs above predate this change.
+During a replay, both modes only append the query records to a buffer
+reserved before the replay; batch mode writes that buffer to the query log
+after the replay and all its timing have finished, so no formatting or file
+I/O happens between timed update segments.
 
 The per-query `membership_certified` column is "not applicable" (−1 in
-the benchmark, NaN in `windowed_experiment`) for Periodic-Reset (always)
-and, since `cee3fab`, for Cumulative, whose `guaranteed_topk_strict` refers
-to the cumulative stream, not the most recent W events. In the official
-run's benchmark analysis, the Cumulative `certified_rate` therefore must
-not be used.
+the benchmark, NaN in `windowed_experiment`) for Cumulative and
+Periodic-Reset: their `guaranteed_topk_strict` refers to the cumulative
+stream or the current reset interval, not the most recent W events. Only
+Bound-Aware certifies window membership.
 
 ### Queries
 

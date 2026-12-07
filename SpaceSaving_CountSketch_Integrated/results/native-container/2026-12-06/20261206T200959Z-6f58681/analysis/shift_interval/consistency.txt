@@ -1,3 +1,0 @@
-M=400: official repeated rows=72 new epoch1.3 rows=72 non-timing columns IDENTICAL
-M=1600: official repeated rows=72 new epoch1.3 rows=72 non-timing columns IDENTICAL
-bound_violations total=0

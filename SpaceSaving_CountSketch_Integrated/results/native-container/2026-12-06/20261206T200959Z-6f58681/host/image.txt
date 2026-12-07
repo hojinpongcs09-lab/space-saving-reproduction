@@ -1,5 +1,0 @@
-image_id=sha256:37ba75066bbf1a298c09b88adb8ce70540e336dd69aea162442eb34370e76b33
-repo_digests=[]
-created=2026-12-07T00:52:12.143301657+08:00
-architecture=amd64
-FROM debian:bookworm-slim@sha256:99c0b25c46d0214d5a2091092e7908907dcaecd6a962cde0ac700acee222b6f3

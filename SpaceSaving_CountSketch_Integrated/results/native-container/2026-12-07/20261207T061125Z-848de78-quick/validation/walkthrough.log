@@ -1,2 +1,0 @@
-PASS: two fixtures, six aligned queries, partial-query rejection, direct-count oracle, expiration, bounds and certificates
-exit_code=0

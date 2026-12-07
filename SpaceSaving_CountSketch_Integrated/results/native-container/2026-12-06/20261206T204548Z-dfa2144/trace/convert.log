@@ -1,5 +1,0 @@
-pcap: little-endian, us timestamps, snaplen 96, linktype 1
-records read: 10008579
-full segments: 5 of 5 x 2000000 kept packets
-stopped after the last segment (rest of the trace not read)
-exit_codes zcat=141 pcap_to_ids=0

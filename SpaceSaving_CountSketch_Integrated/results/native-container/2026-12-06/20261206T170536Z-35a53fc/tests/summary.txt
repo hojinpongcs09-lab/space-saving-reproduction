@@ -1,8 +1,0 @@
-PASS: tie-aware metrics (alternative ties, missing mandatory, duplicate, short/long result)
-Periodic-reset tests passed
-PASS: two fixtures, six aligned queries, partial-query rejection, direct-count oracle, expiration, bounds and certificates
-workload tests passed
-windowed property tests passed (53 cases, 637971 checks)
-PASS: Space-Saving / Stream-Summary / error bounds / Top-k checks
-CountSketch Stream-Summary tests passed
-PASS: block rotation, merged bounds, Top-k certification, and exact-window differential tests

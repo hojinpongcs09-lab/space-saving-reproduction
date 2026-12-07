@@ -1,2 +1,0 @@
-set -o pipefail
-/work/src/build/windowed_experiment --events 2000000 --alphabet 10000 --window 200000 --topk 20 --query-interval 100000 --repeats 3 --alphas 1,1.5,2 --counters 400 --scenarios burst --validate --output /results/sweeps/window/burst_W200000_M400.csv --query-log /results/sweeps/window/burst_W200000_M400.queries.csv --episode-log /results/sweeps/window/burst_W200000_M400.episodes.csv > /results/sweeps/window/burst_W200000_M400.log 2>&1

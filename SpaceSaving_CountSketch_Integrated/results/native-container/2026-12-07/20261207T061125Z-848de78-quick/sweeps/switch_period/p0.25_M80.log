@@ -1,3 +1,0 @@
-scenario=switching alpha=1 repeat=0 seed=15111065706836454121 queries=19 | cumulative P/R=0.836842/0.836842 | bound-aware B=4 P/R=0.363158/0.363158 cert=0 violations=0
-scenario=switching alpha=2 repeat=0 seed=15111065706837157678 queries=19 | cumulative P/R=0.657895/0.657895 | bound-aware B=4 P/R=0.915789/0.915789 cert=0 violations=0
-Saved /results/sweeps/switch_period/p0.25_M80.csv

@@ -1,6 +1,0 @@
-[2026-12-06T20:33:59Z] copy source + checksums
-[2026-12-06T20:34:04Z] ok: build
-[2026-12-06T20:34:11Z] ok: unit tests (make test)
-[2026-12-06T20:34:11Z] running 6 phase jobs with 6 workers
-[2026-12-06T20:35:05Z] ok: A6 query-phase analysis (consistency checks + tables)
-[2026-12-06T20:35:05Z] phase pipeline done

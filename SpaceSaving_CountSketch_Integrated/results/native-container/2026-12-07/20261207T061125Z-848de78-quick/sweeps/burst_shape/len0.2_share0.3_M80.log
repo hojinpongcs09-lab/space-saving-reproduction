@@ -1,3 +1,0 @@
-scenario=burst alpha=1 repeat=0 seed=11775387339963358700 queries=19 | cumulative P/R=0.894737/0.894737 | bound-aware B=4 P/R=0.436842/0.436842 cert=0 violations=0
-scenario=burst alpha=2 repeat=0 seed=11775387339963666475 queries=19 | cumulative P/R=0.668421/0.668421 | bound-aware B=4 P/R=0.921053/0.921053 cert=0 violations=0
-Saved /results/sweeps/burst_shape/len0.2_share0.3_M80.csv

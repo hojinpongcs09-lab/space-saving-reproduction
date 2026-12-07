@@ -1,2 +1,0 @@
-scenario=trace alpha=0 repeat=0 seed=0 queries=39 | cumulative P/R=0.874359/0.874359 | bound-aware B=4 P/R=0.996154/0.996154 cert=0.717949 violations=0
-Saved /results/trace/runs/src_seg2_M800.csv

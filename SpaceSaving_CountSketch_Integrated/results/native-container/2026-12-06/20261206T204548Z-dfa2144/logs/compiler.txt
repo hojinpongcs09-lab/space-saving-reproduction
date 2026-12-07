@@ -1,3 +1,0 @@
-g++ (Debian 12.2.0-14+deb12u1) 12.2.0
-CXX ?= g++
-CXXFLAGS ?= -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude

@@ -6,12 +6,12 @@ records how the implementation fills in points A5 leaves open.
 What was seen of the trace while implementing (times +0800, 2026-12-07;
 corrected after the final review, the earlier wording covered only item 1):
 
-1. Before `1978523` (04:23, converter and the first two sections of this
-   file): the converter's statistics of segment 1 (2,000,000 kept packets,
+1. Before the commit of 04:23 that added the converter and the first two sections of this
+   file: the converter's statistics of segment 1 (2,000,000 kept packets,
    483,978 5-tuple / 58,845 source flows, top-20 share 25.4 % / 51.8 %,
    2,079 non-IP packets, 3.83 s), while checking that the converter runs.
-2. 04:42, before `8392be4` (analysis script) and `dfa2144` (trace stage and
-   the last two sections of this file): the quick pipeline on the first
+2. 04:42, before the commits that added the analysis script and the trace
+   stage (with the last two sections of this file): the quick pipeline on the first
    2 × 200,000 packets with W = 20,000, k = 10, M ∈ {80, 400}, i.e. recall
    and Block − Periodic tables for both keys at those small parameters. No
    code or analysis rule was changed between this run and the two commits.

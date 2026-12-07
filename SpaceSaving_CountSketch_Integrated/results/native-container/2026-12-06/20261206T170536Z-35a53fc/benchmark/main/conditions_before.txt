@@ -1,3 +1,0 @@
-utc=2026-12-06T17:08:08Z loadavg=5.03 2.97 2.34 7/1905 54
-pin=10 cur_freq_khz=4724422
-Cpus_allowed_list:	10-11

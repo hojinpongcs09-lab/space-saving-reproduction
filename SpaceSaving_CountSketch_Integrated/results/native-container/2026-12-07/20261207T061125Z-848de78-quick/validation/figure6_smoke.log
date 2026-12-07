@@ -1,9 +1,0 @@
-alpha=0 M=500 source=full-alphabet-fallback-alpha-lt-1 true_gap=0 | SS P/R=1/1 t=0.839003ms mem=64136B heap=64048B guarantee=0 | CS P/R=0.05/0.05 t=3.64769ms mem=23288B heap=23088B
-alpha=0.5 M=500 source=full-alphabet-fallback-alpha-lt-1 true_gap=16 | SS P/R=1/1 t=1.36913ms mem=64136B heap=64048B guarantee=1 | CS P/R=0.9/0.9 t=4.07221ms mem=23288B heap=21104B
-alpha=1 M=500 source=technical-report-theorem7 true_gap=6 | SS P/R=1/1 t=1.52997ms mem=64136B heap=64064B guarantee=1 | CS P/R=1/1 t=2.84056ms mem=23288B heap=21120B
-alpha=1.5 M=419 source=technical-report-theorem7 true_gap=26 | SS P/R=1/1 t=1.30738ms mem=53768B heap=53696B guarantee=1 | CS P/R=1/1 t=1.93377ms mem=23288B heap=21104B
-alpha=2 M=178 source=technical-report-theorem7 true_gap=11 | SS P/R=1/1 t=0.966096ms mem=22920B heap=22832B guarantee=1 | CS P/R=1/1 t=1.42795ms mem=23288B heap=21104B
-alpha=2.5 M=115 source=technical-report-theorem7 true_gap=1 | SS P/R=1/1 t=0.75451ms mem=14856B heap=14784B guarantee=1 | CS P/R=1/1 t=1.23437ms mem=23288B heap=20960B
-alpha=3 M=89 source=technical-report-theorem7 true_gap=1 | SS P/R=1/1 t=0.61914ms mem=11528B heap=11456B guarantee=1 | CS P/R=1/1 t=1.07344ms mem=23288B heap=20912B
-Saved /results/validation/figure6_smoke.csv
-exit_code=0

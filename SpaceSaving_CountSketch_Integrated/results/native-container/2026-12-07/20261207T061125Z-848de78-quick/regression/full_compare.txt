@@ -1,6 +1,0 @@
-old=/results/regression/full_old_M160.csv rows=64
-new=/results/sensitivity/window_M160.csv rows=64
-compared columns=37 (timing columns ignored: ['query_ms', 'runtime_ms', 'update_ms'])
-columns only in new file (not compared): ['workload_params']
-IDENTICAL
-exit_code=0

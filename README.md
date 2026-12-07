@@ -74,15 +74,15 @@ make windowed-walkthrough    # 可手算的小型視窗驗證
 - [Floating Top-k](https://doi.org/10.1016/j.ins.2018.09.066)（2019）、[Memento](https://arxiv.org/abs/1810.02899)（2018）、[Expiration Filter](https://doi.org/10.1016/j.comnet.2024.111010)（2025）、[Mergeable Summaries](https://doi.org/10.1145/2500128)（2013）。
 - [byronknoll 的 C++ Space-Saving 實作](https://github.com/byronknoll/space-saving)、[Frequent Items 演算法比較套件](https://hadjieleftheriou.com/frequent-items/)。
 
-## 實體機 Container 正式實驗（2026-12-06，最終結果）
+## 實體機 Container 正式實驗（最終結果）
 
-[最終結果分析（RQ1–RQ5）](SpaceSaving_CountSketch_Integrated/results/native-container/2026-12-06/RESULTS_ZH.md)：在實體 Linux 主機（i7-12700KF）上以受限 Docker Container 完成 Periodic-Reset 六種 M 的 Counter Sensitivity（1,728 列）、五種 Challenging Workloads（2,160 列）與預先登記的因素 Sweep，以及新的 Batch-timed Benchmark。重點：
+[最終結果分析（RQ1–RQ5）](SpaceSaving_CountSketch_Integrated/results/native-container/RESULTS_ZH.md)：在實體 Linux 主機（i7-12700KF）上以受限 Docker Container，於最終版本上一次跑完全部 stage（[run 索引](SpaceSaving_CountSketch_Integrated/results/native-container/README.md)），完成 Periodic-Reset 六種 M 的 Counter Sensitivity（1,728 列）、五種 Challenging Workloads（2,160 列）與預先登記的因素 Sweep，以及新的 Batch-timed Benchmark。重點：
 
 - Block-based 相對 Periodic-Reset 的改善主要來自**非對齊查詢**：原四種情境約 +0.6 到 +1.2 pp（已飽和）；熱門 Flow 在一個 W 內更替的情境（switching、burst、repeated、neartie）約 +7 到 +10 pp。只在 Reset 邊界查詢時，Periodic-Reset 通常一樣好或更好；高基數、低記憶體時大 B 明顯較差。
 - Bound-Aware 只在每個 Block counter 很少時比 Naive 準（+1 到 +5 pp），在 switching／burst 反而較差；被認證的 44,078 次查詢 100% 正確；查詢成本約為 Naive 的 1.5–2 倍。
-- Update 成本：Block 與 Periodic-Reset 相同等級（兩次 benchmark 分別為 −3.1 到 +1.1% 與 +1.0 到 +5.5%，幾個百分點的差距不作解讀），比 Cumulative 慢約 12–26%；原逐筆計時方法會反轉方法排序。
+- Update 成本：Block 與 Periodic-Reset 相同等級（平均差 −2.5 到 +5.7%，個別配對分散很大，幾個百分點的差距不作解讀），比 Cumulative 慢約 13–26%；原逐筆計時方法會反轉方法排序。
 
-重跑方式見 [整合專案 README](SpaceSaving_CountSketch_Integrated/README.md#bare-metal-container-experiments-2026-12-06-final-results) 與 [container/README.md](SpaceSaving_CountSketch_Integrated/container/README.md)。
+重跑方式見 [整合專案 README](SpaceSaving_CountSketch_Integrated/README.md#bare-metal-container-experiments-final-results) 與 [container/README.md](SpaceSaving_CountSketch_Integrated/container/README.md)。
 
 ## Linux VM 效能重跑（歷史結果，原始計時方法）
 

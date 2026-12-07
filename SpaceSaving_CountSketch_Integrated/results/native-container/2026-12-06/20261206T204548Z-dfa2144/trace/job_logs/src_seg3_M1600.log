@@ -1,2 +1,0 @@
-scenario=trace alpha=0 repeat=0 seed=0 queries=39 | cumulative P/R=0.830769/0.830769 | bound-aware B=4 P/R=1/1 cert=0.871795 violations=0
-Saved /results/trace/runs/src_seg3_M1600.csv

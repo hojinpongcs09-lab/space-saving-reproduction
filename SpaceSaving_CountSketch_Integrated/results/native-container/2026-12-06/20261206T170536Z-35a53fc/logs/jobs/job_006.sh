@@ -1,2 +1,0 @@
-set -o pipefail
-/work/src/build/windowed_experiment --events 2000000 --alphabet 10000 --window 100000 --topk 20 --query-interval 50000 --repeats 3 --alphas 1,1.5,2 --counters 3200 --scenarios challenging --validate --output /results/challenging/challenging_M3200.csv --query-log /results/challenging/queries_M3200.csv --episode-log /results/challenging/episodes_M3200.csv > /results/challenging/challenging_M3200.log 2>&1

@@ -1,3 +1,0 @@
-mode=full official_run=20261206T170536Z-35a53fc
-events=2000000 alphabet=10000 window=100000 topk=20 repeats(seeds)=3 alphas=1,1.5,2 base_seed=2026 scenarios=everything
-query phase (A6): blocks=2 4 8 (one invocation each, query_interval = W/B) counters=400 1600
