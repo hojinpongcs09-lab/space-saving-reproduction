@@ -1,0 +1,2 @@
+mode=full trace=data/mawi/samplepoint-F/2026-12-06/202612061400.pcap.gz
+segments=5 segment_packets=2000000 keys=5tuple src window=100000 topk=20 query_interval=50000 counters=400 800 1600 3200 6400 10000 blocks=2,4,8 validate=yes

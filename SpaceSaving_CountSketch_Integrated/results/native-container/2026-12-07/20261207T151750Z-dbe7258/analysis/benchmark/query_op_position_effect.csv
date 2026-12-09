@@ -1,0 +1,10 @@
+op,op_position,median_us
+bound,1,132.469
+bound,2,131.263
+bound,3,125.585
+merge_rank,1,125.669
+merge_rank,2,129.257
+merge_rank,3,126.599
+naive,1,67.862
+naive,2,75.166
+naive,3,73.311

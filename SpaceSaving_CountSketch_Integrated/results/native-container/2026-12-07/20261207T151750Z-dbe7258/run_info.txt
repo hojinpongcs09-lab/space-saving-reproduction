@@ -1,0 +1,15 @@
+run_id=20261207T151750Z-dbe7258
+mode=full
+stages=verify,accuracy,benchmark,supplementary,phase,trace,analysis
+git_sha=dbe72585c64e14730d2293a171eb8e126395232a
+git_branch=research/bare-metal-container-experiments
+baseline_commit=cabdc85
+dirty=no
+accuracy_cpuset=0-7
+bench_cpuset=10,11
+bench_pin=10
+jobs=6
+reference_run=this run (accuracy stage, /results)
+started_utc=2026-12-07T15:17:50Z
+source=git archive HEAD
+finished_utc=2026-12-07T15:32:51Z

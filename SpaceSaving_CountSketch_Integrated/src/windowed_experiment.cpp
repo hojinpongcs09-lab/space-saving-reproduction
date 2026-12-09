@@ -4,6 +4,7 @@
 #include "space_saving.hpp"
 #include "periodic_reset_space_saving.hpp"
 #include "windowed_space_saving.hpp"
+#include "workloads.hpp"
 
 #include <algorithm>
 #include <chrono>
@@ -42,8 +43,25 @@ struct Options {
     std::vector<std::size_t> blocks{2, 4, 8};
     std::string scenarios = "all";
     std::string output = "results/windowed/windowed_comparison.csv";
+    std::string query_log;                 // optional per-query CSV
+    std::string episode_log;               // optional injected-episode CSV
     bool validate = false;
+    // External ID stream (real-trace experiment, A5): raw little-endian
+    // uint32 IDs >= 1, as written by build/pcap_to_ids.
+    std::string trace_file;
+    std::string trace_label;
+    bool events_set = false;
+    workloads::ChallengingParams params;   // challenging scenarios only
+    std::vector<std::string> scenario_list;
 };
+
+double fraction(const std::string& value) {
+    std::size_t end = 0;
+    const double v = std::stod(value, &end);
+    if (end != value.size() || !std::isfinite(v) || v <= 0)
+        throw std::invalid_argument("expected positive number: " + value);
+    return v;
+}
 
 std::size_t positive(const std::string& value) {
     std::size_t end = 0;
@@ -52,6 +70,8 @@ std::size_t positive(const std::string& value) {
         throw std::invalid_argument("expected positive integer: " + value);
     return static_cast<std::size_t>(parsed);
 }
+
+void check_blocks(const Options& o);
 
 Options parse(int argc, char** argv) {
     Options o;
@@ -68,15 +88,40 @@ Options parse(int argc, char** argv) {
   --repeats R            seeds per scenario/alpha (default 3)
   --seed S               base random seed (default 2026)
   --alphas CSV           Zipf alpha values (default 1,1.5,2)
-  --scenarios MODE       all|static|shift|gradual|overlap (default all)
+  --scenarios LIST       all (= legacy four, historical meaning) |
+                         challenging (= the five new ones) | everything |
+                         comma list of static,shift,gradual,overlap,
+                         switching,burst,neartie,repeated,highcard
   --output PATH          output CSV
+  --query-log PATH       optional per-query, per-method CSV
+  --episode-log PATH     optional CSV of injected hot-flow episodes
   --validate             validate data structures and every frequency bound
+  --blocks LIST          block counts B of the block-based methods (default
+                         2,4,8); query alignment is required only for these
+
+External ID stream (real-trace experiment, docs/REAL_TRACE.md, A5):
+  --trace-file PATH      raw little-endian uint32 IDs (>= 1), e.g. from
+                         build/pcap_to_ids; replaces the generated workloads.
+                         One run: scenario=trace, alpha=0, repeat=0, seed=0,
+                         alphabet = largest ID; --events N uses the first N IDs
+                         (default: the whole file). --alphas/--repeats/
+                         --scenarios/--seed are ignored.
+  --trace-label TEXT     written to the workload_params column (no commas),
+                         e.g. key=5tuple;segment=1
+
+Challenging-workload overrides (defaults pre-registered in
+docs/CHALLENGING_WORKLOADS.md; lengths are fractions of W):
+  --switch-period-w F (0.75)  --switch-share F (0.2)
+  --burst-length-w F (0.2)    --burst-jitter-w F (0.4)  --burst-share F (0.3)
+  --neartie-share F (0.2)     --repeated-epoch-w F (1.3)
+  --highcard-share F (0.5)
 
 Scenarios:
   static: one Zipf distribution over the full alphabet.
   shift:  at shift_at = events/2 + window/2, the active flow-ID half changes.
   gradual: linearly mix old/new halves over one window after shift_at.
   overlap: abrupt shift, retaining the first floor(k/2) ranks' original IDs.
+  switching/burst/neartie/repeated/highcard: see docs/CHALLENGING_WORKLOADS.md.
 
 Methods:
   Cumulative-SpaceSaving: one summary over the entire history.
@@ -97,7 +142,9 @@ at least one full window. query_interval must align with every block size.
         if (key == "--validate") { o.validate = true; continue; }
         if (i + 1 >= argc) throw std::invalid_argument("missing value for " + key);
         const std::string value = argv[++i];
-        if (key == "--events") o.events = positive(value);
+        if (key == "--events") { o.events = positive(value); o.events_set = true; }
+        else if (key == "--trace-file") o.trace_file = value;
+        else if (key == "--trace-label") o.trace_label = value;
         else if (key == "--alphabet") o.alphabet = positive(value);
         else if (key == "--window") o.window = positive(value);
         else if (key == "--counters") o.counters = positive(value);
@@ -107,6 +154,28 @@ at least one full window. query_interval must align with every block size.
         else if (key == "--seed") o.seed = std::stoull(value);
         else if (key == "--output") o.output = value;
         else if (key == "--scenarios") o.scenarios = value;
+        else if (key == "--query-log") o.query_log = value;
+        else if (key == "--episode-log") o.episode_log = value;
+        else if (key == "--switch-period-w") o.params.switching_period_w = fraction(value);
+        else if (key == "--switch-share") o.params.switching_share = fraction(value);
+        else if (key == "--burst-length-w") o.params.burst_length_w = fraction(value);
+        else if (key == "--burst-jitter-w") o.params.burst_jitter_w = fraction(value);
+        else if (key == "--burst-share") o.params.burst_share = fraction(value);
+        else if (key == "--neartie-share") o.params.neartie_share = fraction(value);
+        else if (key == "--repeated-epoch-w") o.params.repeated_epoch_w = fraction(value);
+        else if (key == "--highcard-share") o.params.highcard_unique_share = fraction(value);
+        else if (key == "--blocks") {
+            o.blocks.clear();
+            std::stringstream ss(value);
+            std::string token;
+            while (std::getline(ss, token, ',')) {
+                const auto b = positive(token);
+                if (std::find(o.blocks.begin(), o.blocks.end(), b) != o.blocks.end())
+                    throw std::invalid_argument("duplicate block count: " + token);
+                o.blocks.push_back(b);
+            }
+            if (o.blocks.empty()) throw std::invalid_argument("--blocks needs at least one value");
+        }
         else if (key == "--alphas") {
             o.alphas.clear();
             std::stringstream ss(value);
@@ -123,8 +192,19 @@ at least one full window. query_interval must align with every block size.
         }
     }
 
-    if (o.scenarios != "all" && o.scenarios != "static" && o.scenarios != "shift" && o.scenarios != "gradual" && o.scenarios != "overlap")
-        throw std::invalid_argument("--scenarios must be all, static, shift, gradual, or overlap");
+    if (!o.trace_file.empty()) {
+        // Trace mode: events/alphabet come from the file (checked in main).
+        if (o.trace_label.find_first_of(",\n\r\"") != std::string::npos)
+            throw std::invalid_argument("--trace-label must not contain commas, quotes or newlines");
+        o.scenario_list = {"trace"};
+        check_blocks(o);
+        return o;
+    }
+    if (!o.trace_label.empty()) throw std::invalid_argument("--trace-label requires --trace-file");
+    o.scenario_list = workloads::parse_scenarios(o.scenarios);
+    for (double share : {o.params.switching_share, o.params.burst_share,
+                         o.params.neartie_share, o.params.highcard_unique_share})
+        if (share >= 1.0) throw std::invalid_argument("traffic shares must be < 1");
     if (o.alphabet < 2 || o.alphabet % 2 != 0 || o.alphabet >= UINT32_MAX)
         throw std::invalid_argument("alphabet must be even, >=2, and < UINT32_MAX");
     if (o.topk == 0 || o.topk > o.alphabet || o.counters < o.topk)
@@ -132,6 +212,11 @@ at least one full window. query_interval must align with every block size.
     if (o.window == 0 || o.query_interval == 0 || o.events < o.window)
         throw std::invalid_argument("require events >= window > 0 and query interval > 0");
     if (o.alphas.empty()) throw std::invalid_argument("at least one alpha is required");
+    check_blocks(o);
+    return o;
+}
+
+void check_blocks(const Options& o) {
     for (auto b : o.blocks) {
         if (o.window % b || o.counters % b)
             throw std::invalid_argument("window and counter budget must be divisible by each B");
@@ -141,48 +226,7 @@ at least one full window. query_interval must align with every block size.
         if (o.counters / b == 0)
             throw std::invalid_argument("each block must receive at least one counter");
     }
-    return o;
 }
-
-class ZipfSampler {
-public:
-    ZipfSampler(std::size_t alphabet, double alpha, std::uint32_t offset)
-        : probability_(alphabet), alias_(alphabet), offset_(offset) {
-        std::vector<long double> weights(alphabet), scaled(alphabet);
-        long double sum = 0;
-        for (std::size_t i = 0; i < alphabet; ++i) {
-            weights[i] = std::pow(static_cast<long double>(i + 1), -alpha);
-            sum += weights[i];
-        }
-        std::vector<std::size_t> small, large;
-        for (std::size_t i = 0; i < alphabet; ++i) {
-            scaled[i] = weights[i] * alphabet / sum;
-            (scaled[i] < 1 ? small : large).push_back(i);
-        }
-        while (!small.empty() && !large.empty()) {
-            const auto lo = small.back(); small.pop_back();
-            const auto hi = large.back(); large.pop_back();
-            probability_[lo] = static_cast<double>(scaled[lo]);
-            alias_[lo] = static_cast<std::uint32_t>(hi);
-            scaled[hi] += scaled[lo] - 1;
-            (scaled[hi] < 1 ? small : large).push_back(hi);
-        }
-        for (auto i : large) { probability_[i] = 1; alias_[i] = static_cast<std::uint32_t>(i); }
-        for (auto i : small) { probability_[i] = 1; alias_[i] = static_cast<std::uint32_t>(i); }
-    }
-
-    std::uint32_t sample(std::mt19937_64& rng) const {
-        const auto i = std::uniform_int_distribution<std::size_t>(0, probability_.size() - 1)(rng);
-        const auto u = std::generate_canonical<double, 53>(rng);
-        const auto rank = u < probability_[i] ? i : alias_[i];
-        return offset_ + static_cast<std::uint32_t>(rank + 1);
-    }
-
-private:
-    std::vector<double> probability_;
-    std::vector<std::uint32_t> alias_;
-    std::uint32_t offset_;
-};
 
 struct MethodMetrics {
     double update_ms = 0;
@@ -260,7 +304,6 @@ void update_detection(MethodMetrics& metrics,
 
 void validate_bounds(const BlockWindowedSpaceSaving& windowed,
                      const ExactSlidingWindow& exact,
-                     std::size_t alphabet,
                      const space_saving::WindowTopKResult& topk_result,
                      MethodMetrics& metrics) {
     const auto all_bounds = windowed.merged_bounds();
@@ -268,8 +311,11 @@ void validate_bounds(const BlockWindowedSpaceSaving& windowed,
     by_id.reserve(all_bounds.size() * 2 + 1);
     for (const auto& b : all_bounds) by_id.emplace(b.element, b);
 
-    for (std::uint32_t id = 1; id <= alphabet; ++id) {
-        const auto truth = exact.count(id);
+    // Every ID with positive window frequency is in exact.counts(); this
+    // covers fresh IDs > alphabet used by the challenging workloads.
+    for (const auto& kv : exact.counts()) {
+        const auto id = kv.first;
+        const auto truth = kv.second;
         const auto it = by_id.find(id);
         if (it == by_id.end()) {
             if (truth > topk_result.unseen_upper_bound) ++metrics.bound_violations;
@@ -277,6 +323,11 @@ void validate_bounds(const BlockWindowedSpaceSaving& windowed,
             ++metrics.bound_violations;
         }
     }
+    // An ID absent from exact.counts() has true window frequency 0. It still
+    // violates its interval if it is a merged candidate with lower bound > 0
+    // (an earlier loop over 1..alphabet checked this only for IDs <= alphabet).
+    for (const auto& b : all_bounds)
+        if (b.lower_bound > 0 && exact.count(b.element) == 0) ++metrics.bound_violations;
 }
 
 struct RunRow {
@@ -302,12 +353,13 @@ struct RunRow {
     std::uint64_t missed_entries = 0, bound_violations = 0;
     double avg_candidates = 0;
     std::size_t memory_bytes = 0;
+    std::string workload_params;
 };
 
 RunRow finalize(const MethodMetrics& m, const Options& o, const std::string& scenario,
                 double alpha, std::size_t repeat, std::uint64_t seed,
                 const std::string& method, std::size_t blocks,
-                std::uint64_t shift_at) {
+                std::uint64_t shift_at, const std::string& params_text) {
     RunRow row;
     row.scenario = scenario; row.alpha = alpha; row.repeat = repeat; row.seed = seed;
     row.method = method; row.blocks = blocks;
@@ -345,6 +397,7 @@ RunRow finalize(const MethodMetrics& m, const Options& o, const std::string& sce
     }
     row.memory_bytes = m.memory_bytes;
     row.bound_violations = m.bound_violations;
+    row.workload_params = params_text;
 
     if (scenario != "static" && !m.true_entry_time.empty()) {
         std::uint64_t delay_sum = 0;
@@ -373,38 +426,32 @@ void write_row(std::ofstream& out, const RunRow& r) {
         << r.bound_violations << ',' << r.avg_candidates << ',' << r.memory_bytes << ',' <<r.tie_precision<<','<<r.tie_recall<<','<<r.valid_rate<<','
         << r.observed_window_fraction << ',' << r.full_window_query_rate << ',' << r.aligned_query_count << ','
         << r.aligned_precision << ',' << r.aligned_recall << ',' << r.aligned_tie_precision << ','
-        << r.aligned_tie_recall << ',' << r.aligned_topk_set_valid_rate << '\n';
+        << r.aligned_tie_recall << ',' << r.aligned_topk_set_valid_rate << ','
+        << r.workload_params << '\n';
 }
 
-void run_one(const Options& o, const std::string& scenario, double alpha,
-             std::size_t repeat, std::uint64_t seed, std::ofstream& csv) {
-    const std::size_t half = o.alphabet / 2;
-    const std::uint64_t shift_at = o.events / 2 + o.window / 2;
-    ZipfSampler static_sampler(o.alphabet, alpha, 0);
-    ZipfSampler old_sampler(half, alpha, 0);
-    ZipfSampler new_sampler(half, alpha, static_cast<std::uint32_t>(half));
+struct Logs {
+    std::ofstream query;
+    std::ofstream episode;
+};
 
-    std::mt19937_64 rng(seed);
-    std::vector<std::uint32_t> data(o.events);
-    for (std::size_t i = 0; i < o.events; ++i) {
-        if(scenario=="static") data[i]=static_sampler.sample(rng);
-        else {
-            bool after=i+1>shift_at;
-            if(scenario=="gradual" && after) {
-                const double p=std::min(1.0,double(i+1-shift_at)/o.window);
-                after=std::generate_canonical<double,53>(rng)<p;
-            }
-            data[i]=after?new_sampler.sample(rng):old_sampler.sample(rng);
-            // Keep half of the old top-k ranks unchanged after the shift.
-            if(scenario=="overlap" && after && data[i]<=half+o.topk/2)
-                data[i]-=static_cast<std::uint32_t>(half);
-        }
-    }
+// Runs every method over one stream and writes one CSV row per method.
+void run_stream(const Options& o, const std::string& scenario, double alpha, std::size_t repeat,
+                const workloads::Stream& stream, const std::string& params_text,
+                std::ofstream& csv, Logs& logs) {
+    const std::vector<std::uint32_t>& data = stream.data;
+    const std::uint64_t seed = stream.seed;
+    const std::uint64_t shift_at = workloads::is_legacy(scenario) ? stream.shift_at : 0;
+    if (logs.episode.is_open())
+        for (const auto& e : stream.episodes)
+            logs.episode << scenario << ',' << alpha << ',' << repeat << ',' << seed << ','
+                         << o.window << ',' << o.counters << ',' << params_text << ','
+                         << e.start << ',' << e.end << ',' << e.first_id << ',' << e.ids << '\n';
 
     SpaceSaving cumulative(o.counters);
     PeriodicResetSpaceSaving periodic(o.window, o.counters);
     ExactSlidingWindow exact(o.window);
-    std::vector<std::size_t> block_counts{2, 4, 8};
+    const std::vector<std::size_t>& block_counts = o.blocks;   // --blocks (default 2,4,8)
     std::vector<std::unique_ptr<BlockWindowedSpaceSaving>> windowed;
     windowed.reserve(block_counts.size());
     for (auto b : block_counts)
@@ -420,7 +467,17 @@ void run_one(const Options& o, const std::string& scenario, double alpha,
         bound_metrics[i].memory_bytes = windowed[i]->allocated_bytes();
     }
 
-    const std::uint32_t new_id_begin = static_cast<std::uint32_t>(half + 1);
+    const std::uint32_t new_id_begin = stream.tracked_id_begin;
+    auto log_query = [&](const std::string& method, std::size_t blocks, std::uint64_t packet,
+                         std::uint64_t span, const space_saving::TieMetrics& tie, double certified) {
+        if (!logs.query.is_open()) return;
+        logs.query << scenario << ',' << alpha << ',' << repeat << ',' << seed << ',' << o.window << ','
+                   << o.counters << ',' << params_text << ',' << method << ',' << blocks << ','
+                   << packet << ',' << (packet % o.window == 0 ? 1 : 0) << ',' << span << ','
+                   << tie.precision << ',' << tie.recall << ',' << (tie.valid ? 1 : 0) << ',';
+        if (std::isnan(certified)) logs.query << "nan"; else logs.query << certified;
+        logs.query << '\n';
+    };
     for (std::size_t i = 0; i < data.size(); ++i) {
         const std::uint32_t id = data[i];
         auto t0 = Clock::now();
@@ -466,6 +523,7 @@ void run_one(const Options& o, const std::string& scenario, double alpha,
                 m.aligned_tie_precision_sum+=tie.precision; m.aligned_tie_recall_sum+=tie.recall;
                 m.aligned_valid_sum+=tie.valid;
             }
+            return tie;
         };
 
         // Cumulative Space-Saving baseline.
@@ -474,9 +532,11 @@ void run_one(const Options& o, const std::string& scenario, double alpha,
         t1 = Clock::now();
         cumulative_metrics.query_ms += std::chrono::duration<double, std::milli>(t1 - t0).count();
         const auto cumulative_ids = ids_of(cumulative_top.elements);
-        add_accuracy(cumulative_metrics, cumulative_top.elements, o.window);
-        cumulative_metrics.certification_sum += cumulative_top.guaranteed_topk_strict ? 1.0 : 0.0;
-        cumulative_metrics.order_certification_sum += cumulative_top.guaranteed_order ? 1.0 : 0.0;
+        log_query("Cumulative-SpaceSaving", 0, packet_index, o.window,
+                  add_accuracy(cumulative_metrics, cumulative_top.elements, o.window),
+                  // Not applicable: guaranteed_topk_strict certifies the Top-k of
+                  // the cumulative stream, not of the most recent W events.
+                  std::numeric_limits<double>::quiet_NaN());
         for (const auto& x : cumulative_top.elements) {
             cumulative_metrics.bound_width_sum += static_cast<double>(x.error);
             ++cumulative_metrics.bound_width_item_count;
@@ -493,7 +553,9 @@ void run_one(const Options& o, const std::string& scenario, double alpha,
         t1 = Clock::now();
         periodic_metrics.query_ms += std::chrono::duration<double, std::milli>(t1-t0).count();
         const auto periodic_ids = ids_of(periodic_top.elements);
-        add_accuracy(periodic_metrics, periodic_top.elements, periodic.active_span());
+        log_query("Periodic-Reset-SpaceSaving", 0, packet_index, periodic.active_span(),
+                  add_accuracy(periodic_metrics, periodic_top.elements, periodic.active_span()),
+                  std::numeric_limits<double>::quiet_NaN());
         periodic_metrics.candidate_sum += periodic.monitored_count();
         ++periodic_metrics.query_count;
         if (scenario != "static")
@@ -511,7 +573,9 @@ void run_one(const Options& o, const std::string& scenario, double alpha,
             t1 = Clock::now();
             naive_metrics[b].query_ms += std::chrono::duration<double, std::milli>(t1 - t0).count();
             const auto naive_ids = ids_of(naive_top);
-            add_accuracy(naive_metrics[b], naive_top, o.window);
+            log_query("Naive-Block-Merge", block_counts[b], packet_index, o.window,
+                      add_accuracy(naive_metrics[b], naive_top, o.window),
+                      std::numeric_limits<double>::quiet_NaN());
             ++naive_metrics[b].query_count;
             if (scenario != "static")
                 update_detection(naive_metrics[b], naive_ids, truth_set, packet_index, new_id_begin);
@@ -522,7 +586,9 @@ void run_one(const Options& o, const std::string& scenario, double alpha,
             t1 = Clock::now();
             bound_metrics[b].query_ms += std::chrono::duration<double, std::milli>(t1 - t0).count();
             const auto bounded_ids = ids_of(bounded_top.elements);
-            add_accuracy(bound_metrics[b], bounded_top.elements, o.window);
+            log_query("Bound-Aware-Block-Merge", block_counts[b], packet_index, o.window,
+                      add_accuracy(bound_metrics[b], bounded_top.elements, o.window),
+                      bounded_top.membership_certified ? 1.0 : 0.0);
             bound_metrics[b].certification_sum += bounded_top.membership_certified ? 1.0 : 0.0;
             bound_metrics[b].order_certification_sum += bounded_top.order_certified ? 1.0 : 0.0;
             for (const auto& x : bounded_top.elements) {
@@ -538,7 +604,7 @@ void run_one(const Options& o, const std::string& scenario, double alpha,
             if (o.validate) {
                 if (!windowed[b]->validate() || (b==0 && !exact.validate()))
                     throw std::runtime_error("window/exact data structure invariant failed");
-                validate_bounds(*windowed[b], exact, o.alphabet, bounded_top, bound_metrics[b]);
+                validate_bounds(*windowed[b], exact, bounded_top, bound_metrics[b]);
                 if(bound_metrics[b].bound_violations) throw std::runtime_error("frequency bound violated");
                 if (bounded_top.membership_certified) {
                     std::unordered_set<std::uint32_t> got(bounded_ids.begin(), bounded_ids.end());
@@ -562,35 +628,86 @@ void run_one(const Options& o, const std::string& scenario, double alpha,
     }
 
     write_row(csv, finalize(cumulative_metrics, o, scenario, alpha, repeat, seed,
-                           "Cumulative-SpaceSaving", 0, shift_at));
+                           "Cumulative-SpaceSaving", 0, shift_at, params_text));
     periodic_metrics.memory_bytes = periodic.allocated_bytes();
     write_row(csv, finalize(periodic_metrics, o, scenario, alpha, repeat, seed,
-                           "Periodic-Reset-SpaceSaving", 0, shift_at));
+                           "Periodic-Reset-SpaceSaving", 0, shift_at, params_text));
     for (std::size_t b = 0; b < block_counts.size(); ++b) {
         write_row(csv, finalize(naive_metrics[b], o, scenario, alpha, repeat, seed,
-                               "Naive-Block-Merge", block_counts[b], shift_at));
+                               "Naive-Block-Merge", block_counts[b], shift_at, params_text));
         write_row(csv, finalize(bound_metrics[b], o, scenario, alpha, repeat, seed,
-                               "Bound-Aware-Block-Merge", block_counts[b], shift_at));
+                               "Bound-Aware-Block-Merge", block_counts[b], shift_at, params_text));
     }
 
+    // Console summary: second listed B (B=4 for the default list), else the first.
+    const std::size_t shown = block_counts.size() > 1 ? 1 : 0;
+    const MethodMetrics& bm = bound_metrics[shown];
     std::cout << "scenario=" << scenario << " alpha=" << alpha << " repeat=" << repeat
               << " seed=" << seed << " queries=" << cumulative_metrics.query_count
               << " | cumulative P/R="
               << (cumulative_metrics.query_count ? cumulative_metrics.precision_sum / cumulative_metrics.query_count : 0)
               << "/" << (cumulative_metrics.query_count ? cumulative_metrics.recall_sum / cumulative_metrics.query_count : 0)
-              << " | bound-aware B=4 P/R="
-              << (bound_metrics[1].query_count ? bound_metrics[1].precision_sum / bound_metrics[1].query_count : 0)
-              << "/" << (bound_metrics[1].query_count ? bound_metrics[1].recall_sum / bound_metrics[1].query_count : 0)
+              << " | bound-aware B=" << block_counts[shown] << " P/R="
+              << (bm.query_count ? bm.precision_sum / bm.query_count : 0)
+              << "/" << (bm.query_count ? bm.recall_sum / bm.query_count : 0)
               << " cert="
-              << (bound_metrics[1].query_count ? bound_metrics[1].certification_sum / bound_metrics[1].query_count : 0)
-              << " violations=" << bound_metrics[1].bound_violations << "\n";
+              << (bm.query_count ? bm.certification_sum / bm.query_count : 0)
+              << " violations=" << bm.bound_violations << "\n";
+}
+
+void run_one(const Options& o, const std::string& scenario, double alpha,
+             std::size_t repeat, std::uint64_t base, std::ofstream& csv, Logs& logs) {
+    // Stream generation is shared with batch_benchmark (include/workloads.hpp).
+    // Legacy scenarios are bit-identical to the pre-refactor loop
+    // (tests/test_workloads.cpp); seed = base for static, base^golden else.
+    const auto stream = workloads::generate(scenario, o.events, o.alphabet, o.window,
+                                            o.topk, alpha, base, o.params);
+    run_stream(o, scenario, alpha, repeat, stream, o.params.describe(scenario), csv, logs);
+}
+
+// Reads raw little-endian uint32 IDs; all must be in [1, UINT32_MAX).
+workloads::Stream read_trace(const std::string& path, std::size_t limit, bool use_limit) {
+    std::ifstream f(path, std::ios::binary | std::ios::ate);
+    if (!f) throw std::runtime_error("cannot open trace file: " + path);
+    const auto bytes = static_cast<std::uint64_t>(f.tellg());
+    if (bytes % 4) throw std::runtime_error("trace file size is not a multiple of 4: " + path);
+    std::uint64_t n = bytes / 4;
+    if (use_limit) {
+        if (limit > n) throw std::runtime_error("--events exceeds the trace length (" + std::to_string(n) + ")");
+        n = limit;
+    }
+    std::vector<unsigned char> raw(n * 4);
+    f.seekg(0);
+    f.read(reinterpret_cast<char*>(raw.data()), static_cast<std::streamsize>(raw.size()));
+    if (!f) throw std::runtime_error("cannot read trace file: " + path);
+    workloads::Stream s;
+    s.data.resize(n);
+    for (std::size_t i = 0; i < n; ++i) {
+        const std::uint32_t id = std::uint32_t(raw[4 * i]) | (std::uint32_t(raw[4 * i + 1]) << 8) |
+                                 (std::uint32_t(raw[4 * i + 2]) << 16) | (std::uint32_t(raw[4 * i + 3]) << 24);
+        if (id == 0 || id == std::numeric_limits<std::uint32_t>::max())
+            throw std::runtime_error("trace IDs must be in [1, 2^32-1): " + path);
+        s.data[i] = id;
+        s.max_id = std::max(s.max_id, id);
+    }
+    // seed 0, shift_at 0, no tracked IDs (detection metrics are NaN), no episodes.
+    return s;
 }
 
 } // namespace
 
 int main(int argc, char** argv) {
     try {
-        const Options o = parse(argc, argv);
+        Options o = parse(argc, argv);
+        workloads::Stream trace;
+        if (!o.trace_file.empty()) {
+            trace = read_trace(o.trace_file, o.events, o.events_set);
+            o.events = trace.data.size();
+            o.alphabet = trace.max_id;
+            if (o.events < o.window) throw std::invalid_argument("trace is shorter than one window");
+            if (o.topk == 0 || o.counters < o.topk)
+                throw std::invalid_argument("require topk >= 1 and counters >= topk");
+        }
         std::ofstream csv(o.output);
         if (!csv) throw std::runtime_error("cannot open output CSV: " + o.output);
         csv << "scenario,alpha,repeat,seed,method,blocks,per_block_counters,events,alphabet,window,"
@@ -600,18 +717,37 @@ int main(int argc, char** argv) {
                "avg_candidates,memory_bytes,tie_precision,tie_recall,topk_set_valid_rate,"
                "observed_window_fraction,full_window_query_rate,aligned_query_count,"
                "aligned_precision,aligned_recall,aligned_tie_precision,aligned_tie_recall,"
-               "aligned_topk_set_valid_rate\n";
+               "aligned_topk_set_valid_rate,workload_params\n";
         csv << std::fixed << std::setprecision(8);
+        Logs logs;
+        if (!o.query_log.empty()) {
+            logs.query.open(o.query_log);
+            if (!logs.query) throw std::runtime_error("cannot open query log: " + o.query_log);
+            logs.query << "scenario,alpha,repeat,seed,window,total_counters,workload_params,method,blocks,"
+                          "packet_index,aligned,observed_span,tie_precision,tie_recall,topk_set_valid,"
+                          "membership_certified\n";
+            logs.query << std::fixed << std::setprecision(6);
+        }
+        if (!o.episode_log.empty()) {
+            logs.episode.open(o.episode_log);
+            if (!logs.episode) throw std::runtime_error("cannot open episode log: " + o.episode_log);
+            logs.episode << "scenario,alpha,repeat,seed,window,total_counters,workload_params,"
+                            "start,end,first_id,ids\n";
+        }
 
+        if (!o.trace_file.empty()) {
+            run_stream(o, "trace", 0.0, 0, trace, o.trace_label, csv, logs);
+            std::cout << "Saved " << o.output << "\n";
+            return 0;
+        }
         for (std::size_t ai = 0; ai < o.alphas.size(); ++ai) {
             for (std::size_t repeat = 0; repeat < o.repeats; ++repeat) {
-                const std::uint64_t seed = o.seed + ai * 1000003ULL + repeat * 1009ULL;
-                if (o.scenarios == "all" || o.scenarios == "static")
-                    run_one(o, "static", o.alphas[ai], repeat, seed, csv);
-                for(const std::string scenario: {"shift","gradual","overlap"})
-                    if(o.scenarios=="all"||o.scenarios==scenario)
-                        run_one(o,scenario,o.alphas[ai],repeat,seed ^ 0x9e3779b97f4a7c15ULL,csv);
+                const std::uint64_t base = workloads::base_seed(o.seed, ai, repeat);
+                // Legacy order static, shift, gradual, overlap is preserved.
+                for (const auto& scenario : o.scenario_list)
+                    run_one(o, scenario, o.alphas[ai], repeat, base, csv, logs);
                 csv.flush();
+                if (logs.query.is_open()) logs.query.flush();
             }
         }
         std::cout << "Saved " << o.output << "\n";

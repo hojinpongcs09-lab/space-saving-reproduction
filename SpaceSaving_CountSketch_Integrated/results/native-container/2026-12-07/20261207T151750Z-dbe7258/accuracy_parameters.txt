@@ -1,0 +1,9 @@
+mode=full
+events=2000000 alphabet=10000 window=100000 topk=20 query_interval=50000 repeats(seeds)=3 alphas=1,1.5,2 base_seed=2026
+counters=10000 6400 3200 1600 800 400
+sweep_counters=400 1600 windows_for_window_sweep=50000 100000 200000
+blocks=2,4,8 (fixed in windowed_experiment)
+seed derivation: base=2026+alpha_index*1000003+repeat*1009; per-scenario stream seed in include/workloads.hpp
+window_sweep W=50000 query_interval=50000
+window_sweep W=100000 query_interval=50000
+window_sweep W=200000 query_interval=100000
