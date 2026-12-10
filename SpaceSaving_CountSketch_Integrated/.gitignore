@@ -2,3 +2,11 @@ build/
 *.o
 *.out
 __pycache__/
+# Inputs copied in by container/run_experiments.sh (baseline source tarball)
+results/native-container/**/.inputs/
+results/benchmark-smoke/
+# Quick pipeline smoke runs are not results
+results/native-container/**/*-quick/
+# External datasets (MAWI trace etc.): research-use-only, not redistributed.
+# Kept locally under data/; only SHA-256, source URL and aggregates are committed.
+data/

@@ -129,3 +129,82 @@ test-windowed-walkthrough: build/windowed_walkthrough
 windowed-walkthrough: build/windowed_walkthrough
 	mkdir -p results/validation
 	./build/windowed_walkthrough --write-results
+
+# ---------------------------------------------------------------------------
+# Shared workload generator, property tests and batch-timed benchmark
+# (research/bare-metal-container-experiments). Existing targets are unchanged.
+.PHONY: test-workloads test-properties batch-benchmark-smoke
+build/windowed_experiment: include/workloads.hpp
+
+build/test_workloads: tests/test_workloads.cpp include/workloads.hpp | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+build/test_windowed_properties: tests/test_windowed_properties.cpp src/windowed_space_saving.cpp src/space_saving.cpp include/workloads.hpp include/windowed_space_saving.hpp include/periodic_reset_space_saving.hpp include/exact_sliding_window.hpp include/space_saving.hpp | build
+	$(CXX) $(CXXFLAGS) tests/test_windowed_properties.cpp src/windowed_space_saving.cpp src/space_saving.cpp -o $@
+
+build/batch_benchmark: src/batch_benchmark.cpp src/windowed_space_saving.cpp src/space_saving.cpp include/workloads.hpp include/windowed_space_saving.hpp include/periodic_reset_space_saving.hpp include/space_saving.hpp | build
+	$(CXX) $(CXXFLAGS) src/batch_benchmark.cpp src/windowed_space_saving.cpp src/space_saving.cpp -o $@
+
+all: build/batch_benchmark build/test_workloads build/test_windowed_properties
+
+test: test-workloads test-properties
+
+test-workloads: build/test_workloads
+	./build/test_workloads
+
+test-properties: build/test_windowed_properties
+	./build/test_windowed_properties
+
+batch-benchmark-smoke: build/batch_benchmark
+	mkdir -p results/benchmark-smoke
+	./build/batch_benchmark --events 200000 --alphabet 1000 --window 20000 --query-interval 10000 \
+	  --counters 80 --topk 10 --alphas 1 --repeats 1 --rounds 2 --scenarios static,burst \
+	  --output-dir results/benchmark-smoke
+
+# Accuracy-only diagnostic for the Bound-Aware vs Naive question (RQ3).
+.PHONY: merge-error-diagnostic
+build/merge_error_diagnostic: src/merge_error_diagnostic.cpp src/windowed_space_saving.cpp src/space_saving.cpp include/workloads.hpp include/windowed_space_saving.hpp include/exact_sliding_window.hpp include/space_saving.hpp | build
+	$(CXX) $(CXXFLAGS) src/merge_error_diagnostic.cpp src/windowed_space_saving.cpp src/space_saving.cpp -o $@
+all: build/merge_error_diagnostic
+
+# Real-trace experiment (amendment A5, docs/REAL_TRACE.md): pcap -> flow-ID streams.
+.PHONY: test-pcap
+build/pcap_to_ids: src/pcap_to_ids.cpp include/pcap_flow.hpp | build
+	$(CXX) $(CXXFLAGS) src/pcap_to_ids.cpp -o $@
+
+build/test_pcap_flow: tests/test_pcap_flow.cpp include/pcap_flow.hpp | build
+	$(CXX) $(CXXFLAGS) tests/test_pcap_flow.cpp -o $@
+
+all: build/pcap_to_ids build/test_pcap_flow
+
+test: test-pcap
+
+test-pcap: build/test_pcap_flow build/pcap_to_ids
+	./build/test_pcap_flow ./build/pcap_to_ids
+
+# --blocks option of windowed_experiment (amendment A6).
+.PHONY: test-blocks-option
+test: test-blocks-option
+test-blocks-option: build/windowed_experiment
+	bash tests/test_blocks_option.sh ./build/windowed_experiment
+
+# --trace-file input of windowed_experiment (amendment A5).
+.PHONY: test-trace-input
+build/write_workload_stream: tests/write_workload_stream.cpp include/workloads.hpp | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+all: build/write_workload_stream
+test: test-trace-input
+test-trace-input: build/windowed_experiment build/write_workload_stream
+	bash tests/test_trace_input.sh ./build/windowed_experiment ./build/write_workload_stream
+
+# Per-query certification columns are "not applicable" except for Bound-Aware.
+.PHONY: test-certification-columns
+test: test-certification-columns
+test-certification-columns: build/windowed_experiment build/batch_benchmark
+	bash tests/test_certification_columns.sh ./build/windowed_experiment ./build/batch_benchmark
+
+# batch_benchmark timer modes run the same queries (checksums match).
+.PHONY: test-batch-timer-modes
+test: test-batch-timer-modes
+test-batch-timer-modes: build/batch_benchmark
+	bash tests/test_batch_timer_modes.sh ./build/batch_benchmark

@@ -1,0 +1,3 @@
+rows python=240 awk=240 unmatched=0 max|mean diff|=0.000049pp max|sd diff|=0.000050pp n_queries mismatches=0
+MATCH
+exit_code=0

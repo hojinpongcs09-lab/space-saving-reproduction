@@ -1,0 +1,28 @@
+rm -rf build
+mkdir -p build
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/figure6_comparison.cpp src/space_saving.cpp src/count_sketch.cpp -o build/figure6_comparison
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude tests/test_space_saving.cpp src/space_saving.cpp -o build/test_space_saving
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude tests/test_count_sketch.cpp src/count_sketch.cpp -o build/test_count_sketch
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/windowed_experiment.cpp src/windowed_space_saving.cpp src/space_saving.cpp -o build/windowed_experiment
+src/windowed_experiment.cpp: In instantiation of 'std::pair<double, double> {anonymous}::score(const std::vector<_RealType>&, const std::unordered_set<unsigned int>&) [with Candidate = space_saving::CountEstimate]':
+src/windowed_experiment.cpp:457:37:   required from '{anonymous}::run_one(const Options&, const std::string&, double, std::size_t, uint64_t, std::ofstream&)::<lambda({anonymous}::MethodMetrics&, const auto:3&, uint64_t)> [with auto:3 = std::vector<space_saving::CountEstimate>; uint64_t = long unsigned int]'
+src/windowed_experiment.cpp:477:21:   required from here
+src/windowed_experiment.cpp:218:27: note: parameter passing for argument of type 'std::pair<double, double>' when C++17 is enabled changed to match C++14 in GCC 10.1
+  218 | std::pair<double, double> score(const std::vector<Candidate>& returned,
+      |                           ^~~~~
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude tests/test_windowed_space_saving.cpp src/windowed_space_saving.cpp src/space_saving.cpp -o build/test_windowed_space_saving
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude tests/test_topk_metrics.cpp -o build/test_topk_metrics
+./build/test_topk_metrics
+PASS: tie-aware metrics (alternative ties, missing mandatory, duplicate, short/long result)
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude tests/test_periodic_reset_space_saving.cpp src/space_saving.cpp -o build/test_periodic_reset_space_saving
+./build/test_periodic_reset_space_saving
+Periodic-reset tests passed
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic -Iinclude tests/windowed_walkthrough.cpp src/windowed_space_saving.cpp src/space_saving.cpp -o build/windowed_walkthrough
+./build/windowed_walkthrough
+PASS: two fixtures, six aligned queries, partial-query rejection, direct-count oracle, expiration, bounds and certificates
+./build/test_space_saving
+PASS: Space-Saving / Stream-Summary / error bounds / Top-k checks
+./build/test_count_sketch
+CountSketch Stream-Summary tests passed
+./build/test_windowed_space_saving
+PASS: block rotation, merged bounds, Top-k certification, and exact-window differential tests

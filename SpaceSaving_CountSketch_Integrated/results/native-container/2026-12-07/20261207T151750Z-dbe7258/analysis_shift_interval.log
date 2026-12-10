@@ -1,0 +1,4 @@
+M=400: reference repeated rows=72 new epoch1.3 rows=72 non-timing columns IDENTICAL
+M=1600: reference repeated rows=72 new epoch1.3 rows=72 non-timing columns IDENTICAL
+bound_violations total=0
+exit_code=0

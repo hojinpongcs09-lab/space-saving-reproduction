@@ -1,0 +1,20 @@
+{
+  "Makefile": "be78ecb1dc79376e25fc3ea2aab6db41b278f8b67cd093b516aa9163302f86c5",
+  "include/count_sketch.hpp": "591ee39c0964a16311ce9edd3801d1781b56b3a4b0825b85c564248d8205c33a",
+  "include/exact_sliding_window.hpp": "0445bf0af72500fcfdfabae79da09410fed429fe0e42fdf1071d450a60d8c13a",
+  "include/periodic_reset_space_saving.hpp": "0f56e0657661009fed028867b5b9cc59d2937ca1621d2bb6365e0accb69901c1",
+  "include/space_saving.hpp": "a0030d5e44d8a4b2e9febdd7e1c2846f8201c583e50dbc3735ef4ac124c54c2b",
+  "include/topk_metrics.hpp": "bae47ce353aa320a7df10b137b988ce9413ae12f01396d4c64c97c7f8724f2d1",
+  "include/windowed_space_saving.hpp": "82effe5a823e027d7fc4f200ea50b8c674a5f2942776d8e185a9dfdcf9b6e42c",
+  "src/count_sketch.cpp": "be02d325d9e842bba69f14538324082c8838c9348e5a5b13ea7008c536ad4ee7",
+  "src/figure6_comparison.cpp": "def45b648c19375b9062e91a59c7bef3066c4b9b22b54f20b24841a12ef6ad58",
+  "src/space_saving.cpp": "9bf83c735a128bef34519ad73c450c0895a9707a7abfc2406668ff45e6ccc475",
+  "src/windowed_experiment.cpp": "14531b69ea686d07549abfd51978765e01049574b60f91ab4d44ff9bced3aa05",
+  "src/windowed_space_saving.cpp": "80822079a57e0497943e81365bc24589f7231c4b2e3ba59682af185d7632f2c9",
+  "tests/test_count_sketch.cpp": "a8a880cc5847bbdf09fc9e8dab2514d677fb9dc74c47e6366ca19ad063ded9e0",
+  "tests/test_periodic_reset_space_saving.cpp": "edebba4d8232fc3c61707c7a33d944cbf3bd4fb90ce8050395c5d6bc6f367518",
+  "tests/test_space_saving.cpp": "def5e0df6ecc2e9e8abc307800aed69f246cd9f4a4020bff2c0237070c4d1206",
+  "tests/test_topk_metrics.cpp": "1069b58563bf1df287fe5738300962ecf28d36f8f8afa39439f5b2474212ec45",
+  "tests/test_windowed_space_saving.cpp": "538bd409f63dc2205f541d9c22be55c27e3ae7a9809e5a119d86a1e77d6b8ff3",
+  "tests/windowed_walkthrough.cpp": "7af75aba5504278a8741759ec9ad737d8c52081da956dcc33b564d89fcac2a38"
+}

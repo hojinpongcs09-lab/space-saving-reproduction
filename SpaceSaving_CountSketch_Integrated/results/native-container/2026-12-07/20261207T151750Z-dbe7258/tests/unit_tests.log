@@ -1,0 +1,27 @@
+./build/test_topk_metrics
+PASS: tie-aware metrics (alternative ties, missing mandatory, duplicate, short/long result)
+./build/test_periodic_reset_space_saving
+Periodic-reset tests passed
+./build/windowed_walkthrough
+PASS: two fixtures, six aligned queries, partial-query rejection, direct-count oracle, expiration, bounds and certificates
+./build/test_workloads
+workload tests passed
+./build/test_windowed_properties
+windowed property tests passed (53 cases, 637971 checks)
+./build/test_pcap_flow ./build/pcap_to_ids
+PASS: pcap parsing (VLAN/QinQ, IPv4 options/fragments, IPv6 extension headers/fragments, non-IP, truncation), segmentation, dense IDs, statistics, pcap_to_ids end-to-end
+bash tests/test_blocks_option.sh ./build/windowed_experiment
+PASS: --blocks (B=8 with Q=W/8 runs, B=2 with Q=W/8 rejected, default list unchanged, bad lists rejected)
+bash tests/test_trace_input.sh ./build/windowed_experiment ./build/write_workload_stream
+PASS: --trace-file (generated stream == trace file per query for shift/burst/repeated, B=2,4,8 and B=8 at Q=W/8; prefix; 8 rejections)
+bash tests/test_certification_columns.sh ./build/windowed_experiment ./build/batch_benchmark
+PASS: certification columns (Cumulative/Periodic/Naive not applicable, Bound-Aware 0/1)
+bash tests/test_batch_timer_modes.sh ./build/batch_benchmark
+PASS: timer modes (per-packet == batch checksum in 25 replays; per-packet replays do not log queries)
+./build/test_space_saving
+PASS: Space-Saving / Stream-Summary / error bounds / Top-k checks
+./build/test_count_sketch
+CountSketch Stream-Summary tests passed
+./build/test_windowed_space_saving
+PASS: block rotation, merged bounds, Top-k certification, and exact-window differential tests
+exit_code=0

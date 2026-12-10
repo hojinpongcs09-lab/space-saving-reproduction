@@ -1,0 +1,2 @@
+PASS memory limit enforced (768 MiB alloc under 256 MiB limit killed)
+PASS pids limit enforced (fork refused before 200 children under limit 64)

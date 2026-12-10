@@ -1,0 +1,5 @@
+# Generated benchmark tables
+
+Rounds per stream (excluding warm-up): 5; batch checksums identical across rounds: PASS; CPUs observed by the benchmark process: [10]
+
+exit_code=0

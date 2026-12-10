@@ -1,0 +1,7 @@
+invocations B = [2, 4, 8]; M = [400, 1600]; W = 100000; 1944 CSV rows, 174312 per-query rows
+check bound_violations: total = 0
+check vs reference (4 files): 75816 per-query rows at multiples of W/2, 0 without a reference row, 0 differing values
+check coverage: 0 reference rows (same scenarios, M, methods, B) not reproduced
+check Cumulative/Periodic across invocations: 24948 query points seen by more than one invocation, 0 disagree
+PASS
+exit_code=0

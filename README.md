@@ -56,8 +56,8 @@ make windowed-walkthrough    # 可手算的小型視窗驗證
 
 - 本專題是課程中的**實作、方法組合與實驗分析**；不宣稱首次提出 Sliding Window、Block 淘汰、摘要合併或 Space-Saving 頻率上下界。
 - Figure 6 是依照方法的部分重現：未實作 Probabilistic-InPlace，原作者的亂數、部分參數與程式無法完整取得。
-- 目前結果皆為合成 Zipf 資料（Static、Abrupt、Gradual、Overlapping Shift），尚未以真實網路 Trace 驗證。
-- Periodic-Reset 在全部六種 M 的 Counter Sensitivity 尚未重跑；效能數字需在同一 Linux 主機依序重跑後才作最終結論。
+- 主要結果為合成資料（Zipf 背景的四種原始情境，加上五種預先登記的 Challenging Workloads）；另以一段 MAWI 真實 Trace（一條鏈路、約 18 秒）補充驗證（報告第 9 節）。
+- 視窗以封包數計，不是時間視窗。主網格的查詢間隔為 Q = W/2；B = 4/8 的細粒度查詢與查詢相位另見報告第 8 節（修訂 A6）。
 
 ## 分工
 
@@ -73,3 +73,17 @@ make windowed-walkthrough    # 可手算的小型視窗驗證
 - Homem, Carvalho. [Finding Top-k Elements in a Time-Sliding Window](https://doi.org/10.1007/s12530-010-9020-z). Evolving Systems, 2011.
 - [Floating Top-k](https://doi.org/10.1016/j.ins.2018.09.066)（2019）、[Memento](https://arxiv.org/abs/1810.02899)（2018）、[Expiration Filter](https://doi.org/10.1016/j.comnet.2024.111010)（2025）、[Mergeable Summaries](https://doi.org/10.1145/2500128)（2013）。
 - [byronknoll 的 C++ Space-Saving 實作](https://github.com/byronknoll/space-saving)、[Frequent Items 演算法比較套件](https://hadjieleftheriou.com/frequent-items/)。
+
+## 實體機 Container 正式實驗（最終結果）
+
+[最終結果分析（RQ1–RQ5）](SpaceSaving_CountSketch_Integrated/results/native-container/RESULTS_ZH.md)：在實體 Linux 主機（i7-12700KF）上以受限 Docker Container，於最終版本上一次跑完全部 stage（[run 索引](SpaceSaving_CountSketch_Integrated/results/native-container/README.md)），完成 Periodic-Reset 六種 M 的 Counter Sensitivity（1,728 列）、五種 Challenging Workloads（2,160 列）與預先登記的因素 Sweep，以及新的 Batch-timed Benchmark。重點：
+
+- Block-based 相對 Periodic-Reset 的改善主要來自**非對齊查詢**：原四種情境約 +0.6 到 +1.2 pp（已飽和）；熱門 Flow 在一個 W 內更替的情境（switching、burst、repeated、neartie）約 +7 到 +10 pp。只在 Reset 邊界查詢時，Periodic-Reset 通常一樣好或更好；高基數、低記憶體時大 B 明顯較差。
+- Bound-Aware 只在每個 Block counter 很少時比 Naive 準（+1 到 +5 pp），在 switching／burst 反而較差；被認證的 44,078 次查詢 100% 正確；查詢成本約為 Naive 的 1.5–2 倍。
+- Update 成本：Block 與 Periodic-Reset 相同等級（平均差 −2.5 到 +5.7%，個別配對分散很大，幾個百分點的差距不作解讀），比 Cumulative 慢約 13–26%；原逐筆計時方法會反轉方法排序。
+
+重跑方式見 [整合專案 README](SpaceSaving_CountSketch_Integrated/README.md#bare-metal-container-experiments-final-results) 與 [container/README.md](SpaceSaving_CountSketch_Integrated/container/README.md)。
+
+## Linux VM 效能重跑（歷史結果，原始計時方法）
+
+[2026-12-01 量測結果與誤差棒](SpaceSaving_CountSketch_Integrated/results/linux/2026-12-01/RESULTS_ZH.md)包含同一 Linux ARM64 虛擬機的三輪序列量測與環境紀錄；[重跑流程與限制](SpaceSaving_CountSketch_Integrated/benchmarks/linux/README.md)。此為 ARM64 VM、逐筆計時與交錯執行的結果，保留作為原始量測方法的參考，不代表實體 Linux 主機效能，也不與上方實體機的 Batch Benchmark 數值直接比較。
