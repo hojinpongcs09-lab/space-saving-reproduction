@@ -11,6 +11,9 @@ from pptx.util import Inches, Pt
 REPORT_DIR = Path(__file__).resolve().parent
 REPO_DIR = REPORT_DIR.parent
 INT_DIR = REPO_DIR / "SpaceSaving_CountSketch_Integrated"
+NC_DIR = INT_DIR / "results/native-container/2026-12-07/20261207T151750Z-dbe7258/analysis"
+
+TOTAL_PAGES = 14
 
 # Color palette: Clean Academic Tech
 NAVY = RGBColor(0x0F, 0x25, 0x37)
@@ -52,7 +55,7 @@ def set_slide_bg(slide, color):
     fill.fore_color.rgb = color
 
 
-def add_header(slide, title, subtitle, page_num):
+def add_header(slide, title, subtitle, page_num, total_pages=TOTAL_PAGES):
     bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(0.10))
     bar.fill.solid()
     bar.fill.fore_color.rgb = TEAL
@@ -78,7 +81,7 @@ def add_header(slide, title, subtitle, page_num):
         sp = stf.paragraphs[0]
         sp.text = subtitle
         sp.font.name = FONT_MAIN
-        sp.font.size = Pt(12.5)
+        sp.font.size = Pt(12.0)
         sp.font.color.rgb = SLATE_MID
 
     line = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.55), Inches(1.12), Inches(12.23), Inches(0.02))
@@ -100,7 +103,7 @@ def add_header(slide, title, subtitle, page_num):
     pgf = pg.text_frame
     pgf.margin_right = pgf.margin_top = pgf.margin_bottom = 0
     pgp = pgf.paragraphs[0]
-    pgp.text = f"{page_num} / 12"
+    pgp.text = f"{page_num} / {total_pages}"
     pgp.alignment = PP_ALIGN.RIGHT
     pgp.font.name = FONT_MAIN
     pgp.font.size = Pt(9.5)
@@ -109,10 +112,9 @@ def add_header(slide, title, subtitle, page_num):
 
 
 def add_card(slide, left, top, width, height, title=None, bullets=None, fill_color=SLATE_LIGHT,
-             border_color=BORDER, title_color=NAVY, title_size=14.5, body_size=12.5,
-             accent_top=None, space_after=5.0, line_spacing=1.20, v_align=MSO_ANCHOR.TOP,
+             border_color=BORDER, title_color=NAVY, title_size=14.5, body_size=12.0,
+             accent_top=None, space_after=5.0, line_spacing=1.18, v_align=MSO_ANCHOR.TOP,
              title_align=PP_ALIGN.LEFT):
-    # Unified physical corner radius so accent cap, body, and border share exact curvature.
     radius = min(0.08, width * 0.25, height * 0.25)
     outer_adj = min(0.5, radius / min(width, height))
 
@@ -235,10 +237,10 @@ def add_table(slide, left, top, width, height, headers, rows, col_widths=None,
         cell.fill.solid()
         cell.fill.fore_color.rgb = NAVY
         cell.vertical_anchor = MSO_ANCHOR.MIDDLE
-        cell.margin_left = Inches(0.08)
-        cell.margin_right = Inches(0.08)
-        cell.margin_top = Inches(0.04)
-        cell.margin_bottom = Inches(0.04)
+        cell.margin_left = Inches(0.06)
+        cell.margin_right = Inches(0.06)
+        cell.margin_top = Inches(0.03)
+        cell.margin_bottom = Inches(0.03)
         tf = cell.text_frame
         tf.word_wrap = True
         p = tf.paragraphs[0]
@@ -256,10 +258,10 @@ def add_table(slide, left, top, width, height, headers, rows, col_widths=None,
             cell.fill.solid()
             cell.fill.fore_color.rgb = bg
             cell.vertical_anchor = MSO_ANCHOR.MIDDLE
-            cell.margin_left = Inches(0.10)
-            cell.margin_right = Inches(0.08)
-            cell.margin_top = Inches(0.04)
-            cell.margin_bottom = Inches(0.04)
+            cell.margin_left = Inches(0.08)
+            cell.margin_right = Inches(0.06)
+            cell.margin_top = Inches(0.03)
+            cell.margin_bottom = Inches(0.03)
             tf = cell.text_frame
             tf.word_wrap = True
             lines = str(val).split("\n")
@@ -272,13 +274,15 @@ def add_table(slide, left, top, width, height, headers, rows, col_widths=None,
                 p.font.size = Pt(font_size)
                 p.font.bold = (c == 0)
                 p.font.color.rgb = SLATE_DARK
-                p.line_spacing = 1.15
+                p.line_spacing = 1.12
                 if l_idx < len(lines) - 1:
-                    p.space_after = Pt(2.5)
+                    p.space_after = Pt(2.0)
     return tbl_shape
 
 
 def add_picture_fit(slide, img_path: Path, left, top, max_w, max_h):
+    if not img_path.exists():
+        raise FileNotFoundError(f"Missing image: {img_path}")
     data = img_path.read_bytes()
     w_px, h_px = struct.unpack(">II", data[16:24])
     aspect = w_px / h_px
@@ -377,13 +381,13 @@ def build_presentation(out_path: Path):
     disable_shadow(div)
 
     members = [
-        ("Akhilesh1004（學號待補）", "Part 1–3 核心演算法實作、四種流量情境、Periodic-Reset 與 Sensitivity 實驗框架"),
-        ("何錦鵬（學號待補）", "Repo 建置、FSP/FSW 文獻對照、手算驗證、結果分析與 Linux VM 三輪序列重跑"),
-        ("李曄（學號待補）", "整合書面報告與口頭簡報、跨實驗數據驗算解析與最終結論撰寫"),
+        ("Akhilesh1004（學號待補）", "Part 1–3 核心演算法、Challenging 負載、實體機 Container 全實驗、MAWI Trace、Batch Benchmark 與 Correctness Audit"),
+        ("何錦鵬（學號待補）", "Repo 建置、FSP/FSW 文獻對照、手算視窗驗證案例與 Linux ARM64 VM 序列基準重跑"),
+        ("李曄（學號待補）", "期末整合書面報告、14 頁簡報製作、跨實驗數據核對與 RQ1–RQ5 結論統整"),
     ]
     for idx, (name, role) in enumerate(members):
         x = 0.85 + idx * 3.96
-        card = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(4.60), Inches(3.71), Inches(1.75))
+        card = s1.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(4.60), Inches(3.71), Inches(1.78))
         card.adjustments[0] = 0.05
         card.fill.solid()
         card.fill.fore_color.rgb = NAVY_MID
@@ -393,35 +397,35 @@ def build_presentation(out_path: Path):
         ctf = card.text_frame
         ctf.word_wrap = True
         ctf.vertical_anchor = MSO_ANCHOR.MIDDLE
-        ctf.margin_left = Inches(0.22)
-        ctf.margin_right = Inches(0.22)
-        ctf.margin_top = Inches(0.14)
-        ctf.margin_bottom = Inches(0.14)
+        ctf.margin_left = Inches(0.20)
+        ctf.margin_right = Inches(0.20)
+        ctf.margin_top = Inches(0.12)
+        ctf.margin_bottom = Inches(0.12)
         p1 = ctf.paragraphs[0]
         p1.text = name
         p1.alignment = PP_ALIGN.LEFT
         p1.font.name = FONT_MAIN
-        p1.font.size = Pt(15)
+        p1.font.size = Pt(14.5)
         p1.font.bold = True
         p1.font.color.rgb = RGBColor(0x5E, 0xEA, 0xD4)
-        p1.space_after = Pt(8)
+        p1.space_after = Pt(6)
         p2 = ctf.add_paragraph()
         p2.text = role
         p2.alignment = PP_ALIGN.LEFT
         p2.font.name = FONT_MAIN
-        p2.font.size = Pt(12)
+        p2.font.size = Pt(11.5)
         p2.font.color.rgb = RGBColor(0xE2, 0xE8, 0xF0)
-        p2.line_spacing = 1.32
+        p2.line_spacing = 1.28
 
     ft = s1.shapes.add_textbox(Inches(0.85), Inches(6.72), Inches(11.63), Inches(0.36))
     ftf = ft.text_frame
     ftf.margin_left = ftf.margin_top = 0
     fp = ftf.paragraphs[0]
-    fp.text = "NYCU SDNFV Final Project  |  期末專題整合報告（含 2026-12-01 Linux VM M=1,600 三輪序列效能重跑與誤差棒）"
+    fp.text = "NYCU SDNFV Final Project  |  實體機 Linux Container 正式實驗最終整合版（run 20261207T151750Z-dbe7258）"
     fp.font.name = FONT_MAIN
     fp.font.size = Pt(11)
     fp.font.color.rgb = RGBColor(0x94, 0xA3, 0xB8)
-    set_notes(s1, "各位老師、助教大家好，我們這組的期末專題主題是 Block-based Windowed Space-Saving for Recent Top-k Flow Monitoring，探討有限計數器預算下，近期熱門 Flow 偵測在準確度、可認證性與資源成本之間的取捨。")
+    set_notes(s1, "各位老師、助教大家好，我們這組的期末專題主題是 Block-based Windowed Space-Saving for Recent Top-k Flow Monitoring，探討有限計數器預算下，近期熱門 Flow 偵測在準確度、可認證性與資源成本之間的取捨。本次簡報已完整整合實體 Linux 主機受限 Container 的最終實驗、MAWI 真實網路 Trace 與 Batch-timed Benchmark。")
 
     # =========================================================================
     # P2: Motivation & Research Question
@@ -430,34 +434,34 @@ def build_presentation(out_path: Path):
     set_slide_bg(s2, WHITE)
     add_header(s2, "研究動機與核心問題", "聚焦於 Sliding Window 近期 Top-k 監控，解決累積型摘要的舊歷史汙染問題", 2)
     add_card(s2, 0.55, 1.36, 5.85, 5.54, title="為什麼需要 Sliding Window 近期 Top-k？", bullets=[
-        ("即時監控痛點：", "SDN/NFV 流量工程、擁塞緩解與異常源頭偵測須掌握「最近一段時間」最熱門 Flow，而非開機至今的累積總量。"),
-        ("原始 Space-Saving 的侷限：", "ICDT 2005 方法單調累加整段歷史、無法直接扣減過期封包；流量切換時舊熱門 Flow 長期佔據排名，導致嚴重延遲。"),
+        ("即時監控痛點：", "SDN/NFV 流量工程、擁塞緩解與異常偵測須掌握「最近一段時間」最熱門 Flow，而非開機至今累積總量。"),
+        ("原始 Space-Saving 的侷限：", "ICDT 2005 方法單調累加整段歷史、無法扣除過期封包；流量切換時舊熱門 Flow 長期佔據排名，導致嚴重延遲。"),
         ("精確滑動視窗成本過高：", "維護逐封包 FIFO 與完整雜湊表（Exact Sliding Window）需隨視窗 W 線性耗費記憶體，僅適合作為評估用 Oracle。"),
-        ("本專題解法與比較：", "以「最近 W 筆封包」切分 B 區塊整塊淘汰，並系統比較 Periodic-Reset、Naive 與 Bound-Aware 的準確率、記憶體與效能優缺點。"),
-    ], fill_color=SLATE_LIGHT, accent_top=NAVY, title_size=15.5, body_size=13.5, space_after=11.0, line_spacing=1.28, v_align=MSO_ANCHOR.TOP)
+        ("本專題解法與比較：", "以「最近 W 筆封包」切分 B 區塊整塊淘汰，並系統比較 Cumulative、Periodic-Reset、Naive 與 Bound-Aware 的優缺點。"),
+    ], fill_color=SLATE_LIGHT, accent_top=NAVY, title_size=15.5, body_size=13.2, space_after=10.0, line_spacing=1.26, v_align=MSO_ANCHOR.TOP)
 
     add_card(s2, 6.68, 1.36, 6.10, 2.72, title="核心研究問題（Research Question）", bullets=[
         ("英文定義：", "Under a fixed counter budget, how do block granularity and summary aggregation strategies affect the accuracy, certifiability, detection delay, and processing overhead of recent Top-k flow monitoring?"),
         ("一句話白話：", "在固定 Counter 預算 M 下，區塊切分粒度（B）與摘要合併策略，如何影響近期 Top-k 偵測的準確率、可認證性、切換延遲與執行成本？"),
-    ], fill_color=TEAL_LIGHT, border_color=TEAL, title_color=NAVY, accent_top=TEAL, title_size=15, body_size=12.8, space_after=9.0, line_spacing=1.26, v_align=MSO_ANCHOR.TOP)
+    ], fill_color=TEAL_LIGHT, border_color=TEAL, title_color=NAVY, accent_top=TEAL, title_size=15, body_size=12.4, space_after=8.0, line_spacing=1.24, v_align=MSO_ANCHOR.TOP)
 
     pillars = [
-        ("1. 準確度與延遲", ["• Tie-aware Recall", "• All-query / Aligned", "• 切換覆蓋率與延遲"], BLUE, BLUE_LIGHT),
-        ("2. 結果可認證性", ["• 保守上下界 [L, U]", "• 嚴格 Top-k 成員認證", "• 區間寬度與零違規"], TEAL, TEAL_LIGHT),
-        ("3. 處理與空間成本", ["• Update / Query 時間", "• 同一 Linux 序列量測", "• 常駐結構 Bytes 開銷"], AMBER, AMBER_BG),
+        ("1. 準確度與延遲", ["• Tie-aware Recall", "• All-query / Aligned", "• A3/A6 相位 & MAWI"], BLUE, BLUE_LIGHT),
+        ("2. 結果可認證性", ["• 保守上下界 [L, U]", "• 嚴格 Top-k 成員認證", "• 44,078 認證 100% 正確"], TEAL, TEAL_LIGHT),
+        ("3. 處理與空間成本", ["• 實體機 Batch 計時", "• 破除逐筆計時偏差", "• 常駐結構與查詢比例"], AMBER, AMBER_BG),
     ]
     for i, (ptitle, pbullets, pcol, pbg) in enumerate(pillars):
         add_card(s2, 6.68 + i * 2.08, 4.30, 1.94, 2.60, title=ptitle, bullets=pbullets,
                  fill_color=pbg, border_color=pcol, title_color=pcol, accent_top=pcol,
-                 title_size=13.0, body_size=10.5, space_after=9.0, line_spacing=1.26, v_align=MSO_ANCHOR.TOP)
-    set_notes(s2, "在 SDN/NFV 網路流量監控中，我們關心的是最近一段時間誰正在消耗頻寬，而不是開機至今的歷史累積排名。原始 Space-Saving 雖能壓縮記憶體，但計數單調累加、無法扣除過期封包，在流量切換時舊熱門 Flow 會汙染近期排名。若改用精確滑動視窗則記憶體會隨 W 線性膨脹。因此我們提出以最近 W 筆封包切分區塊的 Block-based Windowed Space-Saving，並在固定總預算 M 下系統性比較 Periodic-Reset、Naive 與 Bound-Aware 在準確率、可認證性、記憶體與效能上的設計優缺點。")
+                 title_size=12.8, body_size=10.3, space_after=9.0, line_spacing=1.25, v_align=MSO_ANCHOR.TOP)
+    set_notes(s2, "在 SDN/NFV 網路流量監控中，我們關心的是最近一段時間誰正在消耗頻寬，而不是開機至今的歷史累積排名。原始 Space-Saving 雖能壓縮記憶體，但計數單調累加、無法扣除過期封包。我們提出以最近 W 筆封包切分區塊的 Block-based Windowed Space-Saving，並在固定預算 M 下透過三大維度與五個具體研究子問題 RQ1–RQ5 進行全面評估。")
 
     # =========================================================================
     # P3: Three Parts Overview
     # =========================================================================
     s3 = prs.slides.add_slide(blank)
     set_slide_bg(s3, WHITE)
-    add_header(s3, "專題三大組成與原論文重現界線", "由原論文重現出發，延伸至固定預算敏感度與區塊式滑動視窗核心研究", 3)
+    add_header(s3, "專題三大組成與原論文重現界線", "由原論文重現出發，延伸至固定預算敏感度與實體機全套滑動視窗實驗", 3)
     parts = [
         ("Part 1｜原論文部分重現", "基礎驗證", NAVY, SLATE_LIGHT, [
             ("目標：", "重現 ICDT 2005 Figure 6（Space-Saving vs. CountSketch）。"),
@@ -470,28 +474,28 @@ def build_presentation(out_path: Path):
             ("價值：", "釐清低偏度（α < 1）與高偏度（α ≥ 1.5）的資源敏感度。"),
         ]),
         ("Part 3｜Block-based Windowed", "核心研究延伸", TEAL, TEAL_LIGHT, [
-            ("目標：", "在固定總預算 M 下追蹤最近 W=100K 筆封包 Top-20。"),
             ("方法：", "比較 Cumulative、Periodic-Reset、Naive 與 Bound-Aware（B=2, 4, 8）。"),
-            ("情境：", "Static / Abrupt Shift / Gradual / Overlap × 6 種預算 M。"),
+            ("負載：", "原 4 情境（1,728 列）＋5 Challenging（2,160 列）＋Sweep＋A3/A4/A6＋MAWI A5。"),
+            ("效能：", "實體機單核 P-core Batch-timed Benchmark。"),
         ]),
     ]
     for i, (title, role, col, bg, blts) in enumerate(parts):
         add_card(s3, 0.55 + i * 4.18, 1.38, 3.90, 3.30, title=f"{title}\n（{role}）", bullets=blts,
                  fill_color=bg, border_color=col, title_color=col, accent_top=col,
-                 title_size=14.8, body_size=13.0, space_after=9.0, line_spacing=1.28, v_align=MSO_ANCHOR.MIDDLE)
+                 title_size=14.5, body_size=12.4, space_after=8.0, line_spacing=1.24, v_align=MSO_ANCHOR.MIDDLE)
     add_card(s3, 0.55, 4.92, 12.23, 1.98, title="Part 1 與原論文（ICDT 2005）之具體差異聲明", bullets=[
         ("部分重現：", "獨立以 C++17 實作 Space-Saving（LCU 雙向鏈結桶）與 CountSketch（7×8192 簽名雜湊＋median-of-three），未實作 Probabilistic-InPlace，非原作者原始碼。"),
         ("參數與退回政策：", "A=10,000、Vose Alias IID Zipf 與 CountSketch 維度皆為自選；Theorem 7 基於無雜訊 Zipf 模型，且 α < 1 退回全字母表、α = 1.0 截斷（α ≤ 1 非等記憶體比較）；至 α ≥ 2.0 空間方勝過 CountSketch。"),
     ], fill_color=AMBER_BG, border_color=AMBER, title_color=AMBER, accent_top=AMBER,
-             title_size=14.5, body_size=12.4, space_after=8.0, line_spacing=1.28, v_align=MSO_ANCHOR.MIDDLE)
-    set_notes(s3, "整個專題分為三個部分：Part 1 是原論文 Figure 6 的方法對齊部分重現，Part 2 補充 Space-Saving 在不同計數器預算下的敏感度，Part 3 是核心研究，探討 Block-based Windowed Space-Saving。我們也誠實註明未實作 Probabilistic-InPlace，且 α ≤ 1 採全字母表退回或截斷政策。")
+             title_size=14.2, body_size=12.0, space_after=7.0, line_spacing=1.24, v_align=MSO_ANCHOR.MIDDLE)
+    set_notes(s3, "整個專題分為三個部分：Part 1 是原論文 Figure 6 的方法對齊部分重現，Part 2 補充 Space-Saving 在不同計數器預算下的敏感度，Part 3 是核心研究，本次已補齊 6 預算含 Periodic-Reset、5 種預先登記的 Challenging Workloads、A3/A4/A6 補充實驗、MAWI 真實 Trace 與實體機 Batch Benchmark。")
 
     # =========================================================================
     # P4: Literature Comparison & NOT Full FSW
     # =========================================================================
     s4 = prs.slides.add_slide(blank)
     set_slide_bg(s4, WHITE)
-    add_header(s4, "相關文獻比較與定位：本專案不是完整重現 FSW", "參考 Homem & Carvalho (2011) 與近期滑動視窗文獻，但嚴格區分架構與理論保證邊界", 4)
+    add_header(s4, "相關文獻比較與定位：本專案不是完整重現 FSW", "參考 Homem & Carvalho (2011) 與近期滑動視窗文獻，嚴格區分架構與理論保證邊界", 4)
     headers4 = ["比較項目", "論文 FSP（2011, Sec. 3）", "論文 FSW（2011, Sec. 4）", "本專題方法（Block-based）"]
     rows4 = [
         ["底層演算法", "Filtered Space-Saving（FSS）", "Filtered Space-Saving（FSS）", "原始 Space-Saving（無雜湊過濾器）"],
@@ -508,15 +512,15 @@ def build_presentation(out_path: Path):
         ("2. 不能直接搬用 FSW 定理：", "FSW 正確性證明依賴其過濾與直方圖扣減規則；本專題改由獨立區塊上下界疊加推導＋精確視窗差分驗證確保零違規。"),
         ("3. 誠實研究定位：", "不宣稱首次提出滑動視窗、區塊淘汰或摘要合併，而是固定預算下之整合實作與受控取捨分析。"),
     ], fill_color=AMBER_BG, border_color=AMBER, title_color=AMBER, accent_top=AMBER,
-             title_size=14.0, body_size=11.4, space_after=6.5, line_spacing=1.22, v_align=MSO_ANCHOR.MIDDLE)
-    add_card(s4, 8.28, 4.38, 4.50, 2.54, title="其他相關文獻任務區隔", bullets=[
+             title_size=13.8, body_size=11.3, space_after=6.5, line_spacing=1.20, v_align=MSO_ANCHOR.MIDDLE)
+    add_card(s4, 8.28, 4.38, 4.50, 2.54, title="其他相關文獻任務區隔（摘要對照）", bullets=[
         ("Floating Top-k (2019)：", "支援查詢時任意視窗長度；本專題僅支援固定 W 區塊對齊。"),
         ("Memento (2018)：", "門檻型 Heavy Hitter / HHH，非固定 k Top-k 排序認證。"),
         ("Expiration Filter (2025)：", "硬體交換器單筆自清理；本專題為 CPU 整塊淘汰原型。"),
         ("Mergeable Summaries (2013)：", "探討重壓縮可合併定理；本專題為查詢時保守區間加總。"),
     ], fill_color=SLATE_LIGHT, border_color=NAVY_MID, title_color=NAVY, accent_top=NAVY_MID,
-             title_size=14.0, body_size=10.6, space_after=5.0, line_spacing=1.18, v_align=MSO_ANCHOR.MIDDLE)
-    set_notes(s4, "我們特別精讀了 Homem & Carvalho 2011 年論文全文。FSW 建立在 Filtered Space-Saving 與時間直方圖之上，透過輪替直方圖桶逐批扣除過期資料；而我們保留原始 Space-Saving，將最近 W 筆封包切成 B 個區塊，以 Ring Buffer 整塊淘汰。因此我們明確聲明這不是 FSW 的完整重現，也不能直接搬用 FSW 定理，而是自行推導跨區塊保守上下界並以精確基準驗證。")
+             title_size=13.5, body_size=10.4, space_after=5.0, line_spacing=1.18, v_align=MSO_ANCHOR.MIDDLE)
+    set_notes(s4, "我們特別精讀了 Homem & Carvalho 2011 年論文全文。FSW 建立在 Filtered Space-Saving 與時間直方圖之上；而我們保留原始 Space-Saving，將最近 W 筆封包切成 B 個區塊，以 Ring Buffer 整塊淘汰。因此明確聲明這不是 FSW 完整重現，也不能直接搬用 FSW 定理。另外如 Floating Top-k、Memento 與 Expiration Filter 僅列為相關研究對照，未實作為 Baseline。")
 
     # =========================================================================
     # P5: Core Method & Four Baselines
@@ -531,7 +535,7 @@ def build_presentation(out_path: Path):
         ("4. 邊界保護", "僅 t ≥ W 且\nt mod (W/B) == 0\n允許執行查詢", AMBER),
         ("5. 合併查詢", "聚合 B 份摘要\n計算 [L, U] 與 U_unseen\n輸出認證結果", NAVY_MID),
     ]
-    for i, (st, sb, col) in enumerate(steps):
+    for i, (st, sbody, col) in enumerate(steps):
         x = 0.55 + i * 2.52
         box = s5.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(1.42), Inches(2.15), Inches(2.05))
         box.adjustments[0] = 0.08
@@ -552,7 +556,7 @@ def build_presentation(out_path: Path):
         p1.font.color.rgb = WHITE
         p1.space_after = Pt(8)
         p2 = tf.add_paragraph()
-        p2.text = sb
+        p2.text = sbody
         p2.alignment = PP_ALIGN.CENTER
         p2.font.name = FONT_MAIN
         p2.font.size = Pt(11.6)
@@ -574,13 +578,13 @@ def build_presentation(out_path: Path):
             "• 單一 M 計數器結構",
             "• 累加全部歷史封包",
             "• 作為「不遺忘舊歷史」之對照組",
-            "• 認證：N/A（歷史範圍不符）",
+            "• 認證：N/A（保證針對全串流）",
         ]),
         ("Periodic-Reset\n(Tumbling Window)", AMBER, AMBER_BG, [
             "• 單一 M 計數器結構",
             "• t=nW 先查詢，第 nW+1 筆清空",
-            "• 中間查詢點僅涵蓋部分視窗",
-            "• 同步報告 All-query & Aligned",
+            "• 中間查詢點僅涵蓋目前區間",
+            "• 同步報告 All-query / Aligned / 非對齊",
         ]),
         ("Naive Block Merge\n(B = 2, 4, 8)", BLUE, BLUE_LIGHT, [
             "• M 平分給 B 份摘要（M/B）",
@@ -588,7 +592,7 @@ def build_presentation(out_path: Path):
             "• 缺席區塊直接視作 0",
             "• 認證：N/A（無保守頻率界限）",
         ]),
-        ("Bound-Aware Merge\n(本專題核心方法)", TEAL, TEAL_LIGHT, [
+        ("Bound-Aware Merge\n(區間合併與認證)", TEAL, TEAL_LIGHT, [
             "• M 平分給 B 份摘要（M/B）",
             "• 加總每區塊 [L_b, U_b] 與 U_unseen",
             "• 以區間中點排序 Top-k",
@@ -598,11 +602,11 @@ def build_presentation(out_path: Path):
     for i, (mt, mc, mbg, mblt) in enumerate(methods):
         add_card(s5, 0.55 + i * 3.11, 4.18, 2.90, 2.72, title=mt, bullets=mblt,
                  fill_color=mbg, border_color=mc, title_color=mc, accent_top=mc,
-                 title_size=14.0, body_size=11.8, space_after=7.0, line_spacing=1.24, v_align=MSO_ANCHOR.MIDDLE)
-    set_notes(s5, "這是我們的核心架構。上方展示 Ring Buffer 如何把最近 W 筆封包切成 B 個區塊，每收滿 W/B 筆就在下一筆覆寫最舊槽位，並只允許在區塊邊界查詢以確保涵蓋完整 W 筆。下方是相同預算 M 下的四種比較方法：Cumulative、補上的 Periodic-Reset、簡易加總 Naive，以及本專題的 Bound-Aware。")
+                 title_size=13.8, body_size=11.4, space_after=6.5, line_spacing=1.22, v_align=MSO_ANCHOR.MIDDLE)
+    set_notes(s5, "這是我們的核心架構。上方展示 Ring Buffer 如何把最近 W 筆封包切成 B 個區塊，每收滿 W/B 筆就在下一筆覆寫最舊槽位，並只允許在區塊邊界查詢以確保涵蓋完整 W 筆。下方是相同預算 M 下的四種比較方法：Cumulative 與 Periodic-Reset 的每查詢最近視窗認證皆定為不適用（N/A），Naive 與 Bound-Aware 共享底層區塊更新結構，僅在查詢合併階段不同。")
 
     # =========================================================================
-    # P6: Conservative Bound Merge & Certification (Redrawn with clear axis!)
+    # P6: Conservative Bound Merge & Certification
     # =========================================================================
     s6 = prs.slides.add_slide(blank)
     set_slide_bg(s6, WHITE)
@@ -616,9 +620,9 @@ def build_presentation(out_path: Path):
         ("3. 未見項目保守上界：", "U_unseen = Σ_{b: full} min_b（防範完全未進候選聯集之 Flow）"),
         ("4. 中點排序（點估計）：", "estimate(x) = L(x) + floor((U(x) − L(x)) / 2)，選出前 k 名集合 S"),
         ("5. 嚴格成員認證條件：", "min_{x ∈ S} L(x)  >  max( max_{y ∉ S} U(y),  U_unseen )"),
-        ("6. 寬度與參數直覺：", "最壞區間寬度 ∝ B·W/M = W/(M/B) → 固定 M 增 B 將拉寬區間、提高認證難度。"),
+        ("6. 寬度與膨脹機制直覺：", "寬度 ∝ B·W/M = W/(M/B)；未追蹤區塊補上 min_b 亦可能膨脹短命熱門 Flow 中點。"),
     ], fill_color=SLATE_LIGHT, border_color=NAVY_MID, title_color=NAVY, accent_top=NAVY,
-             title_size=15.0, body_size=12.6, space_after=7.5, line_spacing=1.24, v_align=MSO_ANCHOR.MIDDLE)
+             title_size=14.8, body_size=12.1, space_after=7.0, line_spacing=1.22, v_align=MSO_ANCHOR.MIDDLE)
 
     def draw_interval(slide, x_start, y, length, color, label, font_sz=9.5):
         bar = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x_start), Inches(y), Inches(length), Inches(0.30))
@@ -639,7 +643,6 @@ def build_presentation(out_path: Path):
         p.font.color.rgb = WHITE
 
     def draw_freq_axis(slide, x0, y_axis, length, color=SLATE_MID):
-        # Clean horizontal line + prominent right triangle arrowhead
         shaft = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(x0), Inches(y_axis + 0.055), Inches(length - 0.16), Inches(0.045))
         shaft.fill.solid()
         shaft.fill.fore_color.rgb = color
@@ -654,13 +657,11 @@ def build_presentation(out_path: Path):
         add_label(slide, x0, y_axis + 0.15, 0.5, 0.22, "0", size=9.0, bold=True, color=SLATE_MID)
         add_label(slide, x0 + length - 1.65, y_axis + 0.15, 1.65, 0.22, "估計頻率區間（次數 f）", size=8.8, bold=True, color=SLATE_MID, align=PP_ALIGN.RIGHT)
 
-    # Case A card: Strict separation on a frequency axis
     add_card(s6, 6.96, 1.36, 5.82, 2.68,
              title="情況 A：頻率區間嚴格分離 → 通過 Top-k 成員認證",
              bullets=["水平位置代表頻率大小：所選 Top-k 下界完全落在分隔線右側，無任何重疊。"],
              fill_color=GREEN_LIGHT, border_color=GREEN, title_color=GREEN, accent_top=GREEN,
              title_size=13.5, body_size=10.5, space_after=3.0)
-    # Separator line
     sep_a = s6.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(9.72), Inches(2.22), Inches(0.04), Inches(1.40))
     sep_a.fill.solid()
     sep_a.fill.fore_color.rgb = GREEN
@@ -672,13 +673,11 @@ def build_presentation(out_path: Path):
     draw_freq_axis(s6, 7.22, 3.55, 5.30)
     add_label(s6, 8.20, 3.69, 3.20, 0.24, "max U  <  min L(S)（嚴格分離 ✅）", size=9.5, bold=True, color=GREEN, align=PP_ALIGN.CENTER)
 
-    # Case B card: Overlapping intervals on a frequency axis
     add_card(s6, 6.96, 4.24, 5.82, 2.68,
              title="情況 B：頻率區間重疊 → 未認證（但不代表答案錯誤）",
              bullets=["中點排序仍可能猜對 Top-k，但區間交錯（或邊界平手）無法形式證明唯一性。"],
              fill_color=AMBER_BG, border_color=AMBER, title_color=AMBER, accent_top=AMBER,
              title_size=13.5, body_size=10.5, space_after=3.0)
-    # Highlight overlapping zone box
     ov = s6.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(9.10), Inches(5.12), Inches(0.95), Inches(1.36))
     ov.fill.solid()
     ov.fill.fore_color.rgb = RED_LIGHT
@@ -690,15 +689,14 @@ def build_presentation(out_path: Path):
     draw_interval(s6, 7.22, 5.76, 2.83, AMBER, "非 Top-k / 未見上界 [0, max U]")
     draw_freq_axis(s6, 7.22, 6.42, 5.30)
     add_label(s6, 8.25, 6.56, 3.00, 0.24, "重疊區：min L(S) ≤ max U（未認證 ⚠）", size=9.5, bold=True, color=RED_SOFT, align=PP_ALIGN.CENTER)
-
-    set_notes(s6, "Bound-Aware 的核心價值在於把每個區塊的 Space-Saving 上下界加總起來。右側兩張示意圖以橫向數線表示頻率次數由左到右遞增：情況 A 中，所選 Top-k 的最小下界完全落在綠色分隔線右側，嚴格大於所有未選與未見上界，因此通過認證；情況 B 中，兩組區間在紅色虛線框處出現水平重疊，即使中點排序答對，系統也會誠實回報未認證，這並不代表答案錯誤。")
+    set_notes(s6, "Bound-Aware 的核心價值在於把每個區塊的 Space-Saving 上下界加總起來。但需注意第 6 點機制直覺：對已滿且未追蹤某 Flow 的區塊，保守上界必須補上該區塊的 min_b，這雖保證真實頻率絕不越界，卻也會使短命熱門 Flow 的區間中點上膨，埋下後面 RQ3 在動態與真實流量中反輸 Naive 的伏筆。")
 
     # =========================================================================
-    # P7: Hand-Checkable Window Rotation Walkthrough
+    # P7: Hand-Checkable Walkthrough & 16-item Correctness Audit
     # =========================================================================
     s7 = prs.slides.add_slide(blank)
     set_slide_bg(s7, WHITE)
-    add_header(s7, "視窗輪替與手算正確性驗證案例", "固定參數 W=8、B=2（每區塊 4 筆）、M=4（每區塊 2 計數器）、Top-1；直接驗證核心程式且零違規", 7)
+    add_header(s7, "視窗輪替手算案例與 16 項正確性稽核", "W=8、B=2、M=4 手算案例直接驗證核心程式，並於正式版完成 16 項 Correctness Audit（零違規）", 7)
     headers7 = ["案例", "查詢點", "視窗範圍", "視窗內 8 筆封包", "精確 Top-1", "回傳 Top-1", "區間 [L, U]", "U_unseen", "集合認證"]
     rows7 = [
         ["shift", "8", "1–8", "1 1 1 1 2 2 2 3", "1（4）", "1", "[4, 5]", "1", "是 ✅"],
@@ -708,60 +706,57 @@ def build_presentation(out_path: Path):
         ["replacement", "12", "5–12", "5 6 7 8 9 9 9 9", "9（4）", "9", "[4, 6]", "2", "是 ✅"],
         ["replacement", "16", "9–16", "9 9 9 9 9 9 9 9", "9（8）", "9", "[8, 8]", "0", "是 ✅"],
     ]
-    add_table(s7, 0.55, 1.34, 12.23, 3.12, headers7, rows7,
+    add_table(s7, 0.55, 1.32, 12.23, 2.95, headers7, rows7,
               col_widths=[1.30, 0.85, 1.00, 2.45, 1.25, 1.15, 1.35, 1.25, 1.63],
-              font_size=10.8, header_h=0.44, highlight_rows={3: AMBER_LIGHT},
+              font_size=10.5, header_h=0.42, highlight_rows={3: AMBER_LIGHT},
               col_aligns=[PP_ALIGN.CENTER] * 9)
-    add_card(s7, 0.55, 4.66, 5.96, 2.26, title="案例一 shift：區塊輪替、邊界拒絕與整塊淘汰", bullets=[
-        ("邊界保護：", "第 1–7 筆（未滿視窗）與第 9–11 筆（覆寫最舊區塊後尚未填滿）呼叫 ready() 皆正確拒絕查詢。"),
-        ("徹底淘汰：", "第 9 筆一到即整塊覆寫區塊 0；第 12 筆時舊熱門 ID 1 退出候選集合，新熱門 ID 4 以 [4, 5] 立即取得認證。"),
-        ("區間收斂：", "第 16 筆兩區塊皆未滿且僅見 ID 4，U_unseen 歸零，界限精確收斂至 [8, 8]。"),
+    add_card(s7, 0.55, 4.44, 5.96, 2.48, title="手算案例機制驗證（54 筆檢查零違規）", bullets=[
+        ("邊界保護與淘汰（shift）：", "第 1–7 與 9–11 筆 ready() 皆回傳 false；第 9 筆一到整塊覆寫區塊 0，第 12 筆 ID 1 淘汰、ID 4 立即以 [4, 5] 取得認證。"),
+        ("保守拒絕（replacement）：", "※ 第 8 筆 ID 1–8 全平手（次數 1），回傳 ID 3 屬有效答案，但 U_unseen = 4 使下界未嚴格分離，誠實回報「未認證」。"),
     ], fill_color=TEAL_LIGHT, border_color=TEAL, title_color=NAVY, accent_top=TEAL,
-             title_size=14.0, body_size=11.6, space_after=6.0, line_spacing=1.22, v_align=MSO_ANCHOR.MIDDLE)
-    add_card(s7, 6.82, 4.66, 5.96, 2.26, title="案例二 replacement：替換、平手與「未認證 ≠ 錯誤」", bullets=[
-        ("強制替換：", "前兩區塊各有 4 種 ID 擠進 2 個計數器，兩區塊 min 皆為 2 → U_unseen = 2 + 2 = 4。"),
-        ("保守拒絕：", "※ 第 8 筆 ID 1–8 全平手（次數皆 1），回傳 ID 3 屬有效答案，但下界 1 未大於 U_unseen=4，誠實回報「未認證」。"),
-        ("零違規驗證：", "6 個查詢點 × ID 1–9（共 54 筆檢查）真實頻率全數落於 [L, U]，bound_violations = 0。"),
-    ], fill_color=AMBER_BG, border_color=AMBER, title_color=AMBER, accent_top=AMBER,
-             title_size=14.0, body_size=11.6, space_after=6.0, line_spacing=1.22, v_align=MSO_ANCHOR.MIDDLE)
-    set_notes(s7, "在大規模實驗前，我們用 W=8、B=2、M=4 做了完全可手算的案例。shift 案例清楚展示第 9 筆整塊淘汰舊區塊、第 9 到 11 筆拒絕查詢，到第 12 筆舊來源 1 完全消失、新來源 4 立刻取得認證。replacement 第 8 筆所有來源真實次數都是 1，雖然回傳的 ID 3 其實是合法答案，但因為 U_unseen 是 4，系統誠實地回報未認證，直觀展現未認證不等於錯誤。")
+             title_size=13.6, body_size=11.4, space_after=7.0, line_spacing=1.22, v_align=MSO_ANCHOR.MIDDLE)
+    add_card(s7, 6.82, 4.44, 5.96, 2.48, title="16 項 Correctness Audit（commit dbe7258）", bullets=[
+        ("13 項單元與性質測試：", "含 637,971 項隨機差分與不變量檢查，於四個 stage 建置後皆全數通過。"),
+        ("全程 --validate 與雙軌交叉驗證：", "含 F1 fresh ID 檢查補全、F6 episode 分類修正（Python vs. awk 最大差 0.00005 pp）；全部實驗 bound_violations = 0，44,078＋3,730 次認證查詢 100% 正確。"),
+    ], fill_color=BLUE_LIGHT, border_color=BLUE, title_color=NAVY, accent_top=BLUE,
+             title_size=13.6, body_size=11.4, space_after=7.0, line_spacing=1.22, v_align=MSO_ANCHOR.MIDDLE)
+    set_notes(s7, "除了上方可逐筆手算的 shift 與 replacement 案例外，我們在正式執行前對 commit dbe7258 做了完整的 16 項 Correctness Audit：13 項測試涵蓋 637,971 項性質檢查全部通過；全部實驗皆開啟 --validate 檢查所有視窗內 ID 與真實次數為 0 的合併候選，達成零違規；並以獨立 awk 腳本交叉驗算 Episode 分類，確保分析數據完全可信。")
 
     # =========================================================================
-    # P8: Experimental Setup
+    # P8: Experimental Setup & Bare-Metal Container Protocol
     # =========================================================================
     s8 = prs.slides.add_slide(blank)
     set_slide_bg(s8, WHITE)
-    add_header(s8, "實驗設計與公平評估協議", "統一參數與四種流量情境，並以雙口徑（All-query / Aligned-only）與 Linux VM 序列協議確保嚴謹性", 8)
-    h8 = ["實驗項目", "核心參數設定"]
+    add_header(s8, "實驗設計與實體機受限 Container 協議", "於實體 Linux 主機 i7-12700KF 受限 Docker 內一次跑完全部 stage（run 20261207T151750Z-dbe7258）", 8)
+    h8 = ["實驗範圍", "參數設定與規模"]
     r8 = [
-        ["Part 1 / Part 2\n全資料流", "N = 10,000,000、A = 10,000、k = 100\nZipf α ∈ {0, 0.5, 1, 1.5, 2, 2.5, 3}\nPart 2：M ∈ {500, 1K, 2K, 4K, 8K, 10K} vs. α-specific（147 筆）"],
-        ["Part 3\n滑動視窗", "N = 2,000,000、A = 10,000、W = 100,000、k = 20、查詢間隔 Q = 50,000\nα ∈ {1.0, 1.5, 2.0}、B ∈ {2, 4, 8}、M ∈ {400, 800, 1600, 3200, 6400, 10000}"],
-        ["四種流量情境\n（Part 3）", "• static：全字母表 10,000 ID 單一 Zipf 分布\n• shift：第 1,050,000 筆後突變切換至互斥後半部 5,000 ID\n• gradual：切換後 1 個 W 內線性過渡\n• overlap：突變但保留原半部理論排名前 k/2 固定 ID"],
-        ["查詢點配置", "每次 run 共 39 個查詢點（100K..2M 每隔 50K），其中 20 個位於完整 W 邊界"],
+        ["Part 1 / Part 2\n全資料流基準", "N = 10,000,000、A = 10,000、k = 100、Zipf α ∈ {0..3}\nPart 2：M ∈ {500..10K} vs. α-specific（147 筆，歷史常駐與 Recall 基準）"],
+        ["Part 3 共同設定\n& 原四種情境", "N = 2M、A = 10K、W = 100K、k = 20、Q = 50K（39 查詢點：20 對齊 / 19 非對齊）\nα ∈ {1, 1.5, 2}×3 Seed、B ∈ {2, 4, 8}、6 預算 M ∈ {400..10000}（1,728 列，含 Periodic）"],
+        ["5 種 Challenging\nWorkloads + Sweep", "switching（每 0.75W 換 20 ID）、burst（0.2W 突發）、repeated（1.3W 交替）\nneartie（40 近乎平手）、highcard（50% 單次雜訊 ID）→ 2,160 列＋因素 Sweep"],
+        ["補充實驗 A3–A6\n& MAWI 真實 Trace", "A3 切換間隔（0.25W–2.0W）、A4 Burst 跨邊界、A6 8 相位（--blocks，Q=W/B）\nA5 MAWI samplepoint-F（5 段 × 2M IP 封包，約 18 s）：5-tuple 與來源位址（60 run）"],
     ]
-    add_table(s8, 0.55, 1.36, 6.72, 5.56, h8, r8, col_widths=[1.62, 5.10],
-              font_size=11.0, header_h=0.46, col_aligns=[PP_ALIGN.CENTER, PP_ALIGN.LEFT])
-    add_card(s8, 7.50, 1.36, 5.28, 2.48, title="公平評估設計重點", bullets=[
-        ("Tie-aware 準確率：", "允許第 k 名邊界同頻平手之有效替代，避免對平手情境誤懲罰。"),
-        ("Periodic 雙口徑：", "同時呈現 All-query（39 點）與 Aligned（20 點）及 observed_window_fraction。"),
-        ("巢狀變異原則：", "每種子先取 3 輪平均，再跨 3 種子算平均 ± 樣本 SD（非 9 獨立樣本），各 α 分開呈現。"),
-    ], fill_color=BLUE_LIGHT, border_color=BLUE, title_color=NAVY, accent_top=BLUE,
-             title_size=14.2, body_size=11.4, space_after=7.0, line_spacing=1.24, v_align=MSO_ANCHOR.MIDDLE)
-    add_card(s8, 7.50, 4.04, 5.28, 2.88, title="Linux VM 序列重跑環境（2026-12-01）", bullets=[
-        ("宿主與 VM：", "Apple M5 Pro（24 GiB, macOS 26.6.2）→ Colima VZ Linux ARM64（2 vCPU / 4 GiB, Kernel 7.0.0）。"),
-        ("容器與編譯：", "Debian 12 容器（--cpuset-cpus=0, 2g, --network none）；GCC 12.2.0（-O3 -std=c++17）。"),
-        ("序列執行範圍：", "M=1,600（8 方法）3 輪 × 288 筆 = 864 筆；先過 6 組測試、64 筆 --validate（0 違規）與暖機。"),
-        ("未覆蓋邊界：", "非裸機 Linux；Figure 6、Part 2 與 6 預算 Periodic 掃描（1,728 筆）序列計時仍為待辦。"),
+    add_table(s8, 0.55, 1.34, 7.12, 5.56, h8, r8, col_widths=[1.72, 5.40],
+              font_size=10.3, header_h=0.44, col_aligns=[PP_ALIGN.CENTER, PP_ALIGN.LEFT])
+    add_card(s8, 7.88, 1.34, 4.90, 2.74, title="實體機受限 Container 與驗證", bullets=[
+        ("硬體／OS：", "Intel i7-12700KF（31 GiB）、Ubuntu 24.04 HWE（Kernel 7.0），g++ 12.2.0 -O3 -std=c++17。"),
+        ("容器隔離：", "--network none、非 root、--cap-drop ALL、唯讀 rootfs 與 git archive 快照；26 項檢查＋2 項超限實測 PASS。"),
+        ("可追溯性：", "準確率用 cpuset 0–7；所有原始檔以 MANIFEST.sha256 與 raw.tar.gz 保存驗證。"),
     ], fill_color=TEAL_LIGHT, border_color=TEAL, title_color=NAVY, accent_top=TEAL,
-             title_size=14.2, body_size=10.9, space_after=6.0, line_spacing=1.22, v_align=MSO_ANCHOR.MIDDLE)
-    set_notes(s8, "這頁說明實驗設計與序列重跑環境。Part 3 設計了四種情境並掃描 6 種預算 M 與 B=2, 4, 8。我們已於 Colima ARM64 Linux VM 的單 vCPU 離線 Debian 12 容器中完成預設 M=1,600 的三輪序列重跑，共 864 筆，並採巢狀統計：每種子先平均三輪再跨三種子算樣本 SD，不把 9 次量測當作 9 個獨立樣本。同時誠實揭露此為 Linux VM 環境，且 Figure 6 與 6 預算含 Periodic 的序列計時尚未重跑。")
+             title_size=13.5, body_size=10.5, space_after=5.5, line_spacing=1.20, v_align=MSO_ANCHOR.MIDDLE)
+    add_card(s8, 7.88, 4.24, 4.90, 2.66, title="Batch Benchmark 與計時規範", bullets=[
+        ("單核獨立重播：", "cpuset 10,11 固定單一 P-core CPU 10；5 情境 × 3 α × 3 Seed × M∈{400, 1600, 6400} × 5 輪（輪替順序，CV 0.7%）。"),
+        ("計時口徑禁止混用：", "準確率 CSV 的計時欄位屬併行逐筆計時，僅供欄位相容，效能一律以 batch_benchmark 為準。"),
+        ("歷史參考：", "PR #7（Colima ARM64 VM）保留作為原始逐筆計時參考，不與實體機數值混比。"),
+    ], fill_color=BLUE_LIGHT, border_color=BLUE, title_color=NAVY, accent_top=BLUE,
+             title_size=13.5, body_size=10.5, space_after=5.5, line_spacing=1.20, v_align=MSO_ANCHOR.MIDDLE)
+    set_notes(s8, "這頁總覽實體機受限 Container 的完整實驗協議。所有結果來自 commit dbe7258 上一次跑完的正式 run。除了補齊 Periodic-Reset 的原四情境 1,728 列外，新增五種預先登記的 Challenging Workloads（2,160 列）、因素 Sweep、A3/A4/A6 補充實驗、MAWI 真實 Trace（A5）以及在單一 P-core CPU 10 執行的 Batch Benchmark。")
 
     # =========================================================================
     # P9: Results I (Figure 6 & SS Budget Sensitivity)
     # =========================================================================
     s9 = prs.slides.add_slide(blank)
     set_slide_bg(s9, WHITE)
-    add_header(s9, "驗證結果（一）：原論文 Figure 6 與 Space-Saving 預算敏感度", "整合既有已驗證之常駐空間與 Tie-aware Recall 數據（註：兩者執行時間尚未於 Linux VM 序列重跑）", 9)
+    add_header(s9, "驗證結果（一）：原論文 Figure 6 與 Space-Saving 預算敏感度", "整合既有已驗證之常駐空間與 Tie-aware Recall 數據（註：兩者執行時間尚未於實體機重跑）", 9)
     add_card(s9, 0.55, 1.34, 6.02, 4.24, title="Part 1｜Figure 6 部分重現（歷史基準，42 筆）",
              fill_color=WHITE, border_color=NAVY_MID, title_color=NAVY, accent_top=NAVY, title_size=13.5, title_align=PP_ALIGN.CENTER)
     add_picture_fit(s9, INT_DIR / "results/comparison/figure6_comparison.png", 0.65, 1.80, 5.82, 3.68)
@@ -775,104 +770,193 @@ def build_presentation(out_path: Path):
         ("Part 2 預算轉折：", "α=0 未滿全字母表僅 1.3%–3.7%；α=0.5 於 M=1K→2K 由 63.67% 驟升至 99.67%（M≥4K 達 100%）；α≥1.5 於 M=500（64.1 KB）即 100%。"),
     ], fill_color=SLATE_LIGHT, border_color=BORDER, title_color=NAVY,
              title_size=13.5, body_size=10.3, space_after=6.0, line_spacing=1.20, v_align=MSO_ANCHOR.MIDDLE)
-    set_notes(s9, "這頁整理 Part 1 與 Part 2 目前已驗證的常駐空間與準確度結果。左側 Part 1 顯示 α≤1 因退回全字母表，Space-Saving 使用 1,280 KB 換得 100% Recall，到了 α=1.5 仍比 CountSketch 的 471 KB 大，要到 α≥2.0 才在空間上勝過 CountSketch，α=3.0 僅需 91.9 KB。右側 Part 2 顯示 α=0.5 在 M=1000 到 2000 有明顯轉折，而 α≥1.5 在最小 M=500 就達 100% 抽樣 Recall。須註明兩者執行時間屬歷史本地數據，尚未納入本次 Linux VM 序列重跑。")
+    set_notes(s9, "這頁整理 Part 1 與 Part 2 的常駐空間與準確度結果。左側 Part 1 顯示 α≤1 因退回全字母表，Space-Saving 使用 1,280 KB 換得 100% Recall，要到 α≥2.0 才在空間上勝過 CountSketch。右側 Part 2 顯示 α=0.5 在 M=1000 到 2000 有明顯轉折，而 α≥1.5 在最小 M=500 就達 100% 抽樣 Recall。")
 
     # =========================================================================
-    # P10: Results II (M=1,600 4-Method Comparison)
+    # P10: Results II (RQ1: Accuracy & Reset Boundary Mechanism)
     # =========================================================================
     s10 = prs.slides.add_slide(blank)
     set_slide_bg(s10, WHITE)
-    add_header(s10, "驗證結果（二）：四方法家族與流量切換比較（M = 1,600）", "整合預設 M=1,600 非時間指標與 Linux ARM64 VM 三輪序列量測（864 筆零違規、非時間欄位 100% 一致）", 10)
-    add_card(s10, 0.55, 1.34, 5.75, 4.24, title="Linux VM（α=1, M=1,600）四情境查詢總時間誤差棒",
-             fill_color=WHITE, border_color=TEAL, title_color=NAVY, accent_top=TEAL, title_size=13.2, title_align=PP_ALIGN.CENTER)
-    add_picture_fit(s10, REPORT_DIR / "assets/linux_2026-12-01/query_ms_alpha1.png", 0.63, 1.78, 5.59, 3.72)
+    add_header(s10, "驗證結果（二）：RQ1 準確度優勢來源與跨 Reset 邊界機制", "原四情境已飽和（+0.6–1.2 pp），真正優勢來自動態切換下的非對齊查詢；highcard 低 M 則反輸", 10)
+    add_card(s10, 0.55, 1.32, 12.23, 2.52,
+             title="Challenging Workloads（5 情境 × 6 預算）：Block − Periodic-Reset Tie-aware Recall 差異（pp）",
+             fill_color=WHITE, border_color=TEAL, title_color=NAVY, accent_top=TEAL, title_size=12.8, title_align=PP_ALIGN.CENTER)
+    add_picture_fit(s10, NC_DIR / "accuracy/plots/challenging_diff_vs_periodic.png", 0.68, 1.72, 11.97, 2.04)
 
-    h10 = ["方法（M=1600, Shift, α=1.0）", "All-query\nTie Recall", "Aligned\nTie Recall", "覆蓋率 /\n取樣延遲", "集合\n認證率", "Linux VM 查詢\n(ms ± 種子 SD)"]
+    h10 = ["情境（M=1,600）", "Cumulative", "Periodic\nAll / 對齊", "Naive B=2\nAll-query", "Naive B=8\nAll-query", "Naive B=2 − Periodic\n（9 配對差 / 勝敗）"]
     r10 = [
-        ["Cumulative (B=0)", "66.32%", "66.75%", "45.5% / 390K", "N/A", "2.04 ± 0.03"],
-        ["Periodic-Reset (B=0)", "99.10%", "100.00%", "98.6% / 3,102", "N/A", "2.05 ± 0.02"],
-        ["Naive Merge (B=4)", "100.00%", "100.00%", "100% / 0", "N/A", "3.99 ± 0.09"],
-        ["Bound-Aware (B=2)", "100.00%", "100.00%", "100% / 0", "97.44%", "5.78 ± 0.10"],
-        ["Bound-Aware (B=4)", "100.00%", "100.00%", "100% / 0", "96.58%", "6.00 ± 0.06"],
-        ["Bound-Aware (B=8)", "99.74%", "99.67%", "98.6% / 758", "67.52%", "6.62 ± 0.04"],
+        ["static / shift", "98.95 / 68.45%", "99.22 / 100%", "100.00 / 100.00%", "99.86 / 99.97%", "+0.78 pp (9/0/0)"],
+        ["switching", "49.72%", "90.91 / 99.67%", "100.00%", "100.00%", "+9.09 ±1.04 (9/0/0)"],
+        ["burst", "61.25%", "89.96 / 100%", "99.93%", "99.93%", "+9.97 ±0.70 (9/0/0)"],
+        ["repeated / neartie", "25.10 / 77.19%", "90.80 / 91.77%", "99.87 / 100.00%", "99.59 / 99.03%", "+9.07 / +8.23 (9/0/0)"],
+        ["highcard (M=1600)", "97.99%", "98.92 / 100%", "99.69%", "90.27% (B=8輸)", "B=2 +0.77 / B=8 −8.65"],
+        ["highcard (M=400)", "94.90%", "95.24 / 95.97%", "81.14%", "67.55%", "B=2 −14.10 / B=8 −27.69 (0/0/9)"],
     ]
-    add_table(s10, 6.45, 1.34, 6.33, 4.24, h10, r10,
-              col_widths=[1.75, 0.85, 0.85, 1.05, 0.73, 1.10], font_size=9.8, header_h=0.64,
-              highlight_rows={4: TEAL_LIGHT, 5: AMBER_LIGHT},
+    add_table(s10, 0.55, 3.96, 7.62, 2.94, h10, r10,
+              col_widths=[1.52, 1.10, 1.15, 1.05, 1.10, 1.70], font_size=9.5, header_h=0.46,
+              highlight_rows={4: AMBER_BG, 5: RED_LIGHT},
               col_aligns=[PP_ALIGN.LEFT, PP_ALIGN.CENTER, PP_ALIGN.CENTER, PP_ALIGN.CENTER, PP_ALIGN.CENTER, PP_ALIGN.CENTER])
 
-    add_card(s10, 0.55, 5.72, 12.23, 1.22, title="核心判讀（同口徑對齊：Shift、α=1.0；左圖繪製 α=1.0，α=1.5/2.0 趨勢一致且具表可查）", bullets=[
-        ("準確度與記憶體：", "Periodic 邊界達 100%，但中間點僅覆蓋半窗（75.64%）；區塊法 B=2, 4 於所有合法查詢點均覆蓋完整 W（100% Recall）。三者常駐空間皆約 205 KB（差 <0.6%），但區塊法查詢須配置合併暫存雜湊表。"),
-        ("認證價值與成本口徑：", "Bound-Aware B=4 查詢較 Naive 高約 1.51×（全體 CV 中位數 1.41%）、B=8 認證率降至 67.52%，證實「高準確不等於可認證」；計時受逐更新 overhead 與順序影響，視為相對趨勢不過度解讀。"),
-    ], fill_color=TEAL_LIGHT, border_color=TEAL, title_color=NAVY,
-             title_size=12.4, body_size=9.6, space_after=3.0, line_spacing=1.15, v_align=MSO_ANCHOR.MIDDLE)
-    set_notes(s10, "這頁是預設 M=1,600 的核心定量對照，全部欄位嚴格對齊 Shift 情境、α=1.0 口徑。左側是在 Linux ARM64 VM 測得的 α=1.0 四情境查詢總時間誤差棒圖，其餘 α=1.5 與 2.0 完整統計亦記錄於 CSV 且排序趨勢一致。右側表格與下方摘要清楚呈現：Cumulative 因保留過期歷史 Recall 僅 66.32%；Periodic 在完整邊界達 100% 且查詢最省時 2.05 ms、不需額外合併暫存空間，但中間查詢點只覆蓋半個視窗；區塊法與 Periodic 常駐記憶體皆約 205 KB（差異不到 0.6%），B=2, 4 達成 100% Tie Recall 與超過 96.5% 認證率。我們也註明因沿用逐更新計時與固定順序，時間數字視為相對趨勢，不過度解讀微小差距。")
+    add_card(s10, 8.32, 3.96, 4.46, 2.94, title="為什麼贏？跨 Reset 邊界逐查詢分析", bullets=[
+        ("對齊查詢（t = nW）：", "324 格中 291 格無任何配對是 Block 勝出（M≥1600 Periodic 已達 99.7–100%）。"),
+        ("非對齊且熱門 Flow 在 Reset 前：", "Periodic 在 burst 掉到 78.46%、switching 掉到 80.35–81.70%（增 M 至 ≥6,400 仍卡 81.9%），Block (M/B≥200) 維持 98.7–100%。"),
+        ("整體結論：", "動態情境整體勝 +6.8–10.0 pp（非對齊 +16–20 pp），highcard 低 M 則是明確弱點。"),
+    ], fill_color=TEAL_LIGHT, border_color=TEAL, title_color=NAVY, accent_top=TEAL,
+             title_size=13.0, body_size=10.3, space_after=5.5, line_spacing=1.18, v_align=MSO_ANCHOR.MIDDLE)
+    set_notes(s10, "這頁回答 RQ1。上方橫幅圖清楚顯示在 burst、neartie、repeated、switching 四個動態情境，Block 領先 Periodic 約 7 到 10 個百分點（只看非對齊查詢更達 16 到 20 pp）；但在高基數 highcard 低記憶體時 Block 大幅輸給 Periodic 10 到 28 個百分點。右下方點出核心機制：只看對齊點 324 格有 291 格 Block 沒贏，Periodic 的損失幾乎全部發生在熱門 Flow 跨越上次 Reset 邊界的非對齊查詢（78–82%），增加 M 也無法補救。")
 
     # =========================================================================
-    # P11: Results III (6-Budget Sensitivity)
+    # P11: Results III (RQ2 & RQ3: B Selection, Certification & Bound-Aware Mechanism)
     # =========================================================================
     s11 = prs.slides.add_slide(blank)
     set_slide_bg(s11, WHITE)
-    add_header(s11, "驗證結果（三）：區塊數 B 與計數器預算 M 之三維度取捨", "既有 7 方法 × 6 預算（1,512 筆零違規）呈現 M/B 關鍵門檻；跨預算序列計時與 Periodic 補跑仍為待辦", 11)
-    add_card(s11, 0.55, 1.34, 7.95, 2.72, title="維度一：準確度（α=1，6 預算 Tie-aware Recall｜歷史 7 方法）",
-             fill_color=WHITE, border_color=BLUE, title_color=BLUE, accent_top=BLUE, title_size=13.2, title_align=PP_ALIGN.CENTER)
-    add_picture_fit(s11, INT_DIR / "results/sensitivity/plots/window_tie_recall_alpha1.png", 0.63, 1.78, 7.79, 2.20)
+    add_header(s11, "驗證結果（三）：RQ2 區塊粒度 B 與 RQ3 Bound-Aware 雙面效應", "Q=W/2 下 B=2 佔優（B=8 價值在細粒度查詢）；Bound-Aware 認證 100% 正確但動態/真實流較差", 11)
+    add_card(s11, 0.55, 1.32, 12.23, 2.30,
+             title="Bound-Aware − Naive（pp）：扣掉雜訊 error（有利）vs. 未追蹤 Block 保守上界膨脹（不利）",
+             fill_color=WHITE, border_color=BLUE, title_color=BLUE, accent_top=BLUE, title_size=12.6, title_align=PP_ALIGN.CENTER)
+    add_picture_fit(s11, NC_DIR / "accuracy/plots/challenging_bound_minus_naive.png", 0.68, 1.70, 11.97, 1.84)
 
-    add_card(s11, 0.55, 4.20, 7.95, 2.74, title="維度二：認證率（α=1，6 預算 Bound-Aware 集合認證率）",
-             fill_color=WHITE, border_color=TEAL, title_color=TEAL, accent_top=TEAL, title_size=13.2, title_align=PP_ALIGN.CENTER)
-    add_picture_fit(s11, INT_DIR / "results/sensitivity/plots/window_certification_rate_alpha1.png", 0.63, 4.64, 7.79, 2.22)
+    add_card(s11, 0.55, 3.74, 12.23, 2.12,
+             title="Bound-Aware 嚴格成員認證率（%）：M/B 比例主導認證門檻，44,078 次認證查詢 100% 正確",
+             fill_color=WHITE, border_color=TEAL, title_color=TEAL, accent_top=TEAL, title_size=12.6, title_align=PP_ALIGN.CENTER)
+    add_picture_fit(s11, NC_DIR / "accuracy/plots/challenging_certification.png", 0.68, 4.12, 11.97, 1.66)
 
-    add_card(s11, 8.70, 1.34, 4.08, 3.04, title="關鍵發現：M/B 比例主導認證門檻", bullets=[
-        ("理論印證：", "區間寬度 ∝ B·W/M = W/(M/B)，由每區塊計數器 M/B 直接主導。"),
-        ("M/B ≤ 100（Shift α=1）：", "(400, 4) 與 (800, 8) Recall 達 93.3%–95.9%，但認證率 0.00%（寬度 ~220）；中點排序勝 Naive +2.9 至 +3.3 個百分點。"),
-        ("M/B = 400（Shift α=1）：", "(800, 2)、(1600, 4)、(3200, 8) 三組一致達 96.58% 認證率（寬度 1.8）。"),
-        ("M ≥ 3,200：", "所有測試 B 值跨四情境皆穩定於 97.9%–98.8% 認證率（M=10K 為跨區塊總預算，非精確）。"),
-    ], fill_color=TEAL_LIGHT, border_color=TEAL, title_color=NAVY, accent_top=TEAL,
-             title_size=13.8, body_size=10.3, space_after=5.5, line_spacing=1.20, v_align=MSO_ANCHOR.MIDDLE)
+    add_card(s11, 0.55, 5.96, 3.92, 1.00, title="RQ2：Q=W/2 下 B=2 最佳", bullets=[
+        "54 格中 B=2 在 51 格（Naive）/ 54 格（Bound）最佳；B=8 的價值在於支援每 W/8 查詢（見 A6）。",
+    ], fill_color=SLATE_LIGHT, border_color=BORDER, title_color=NAVY, title_size=11.8, body_size=9.6, space_after=2.0, line_spacing=1.15, v_align=MSO_ANCHOR.MIDDLE)
 
-    add_card(s11, 8.70, 4.52, 4.08, 2.42, title="維度三：空間與計時（含缺口聲明）", bullets=[
-        ("常駐記憶體：", "隨總預算 M 線性成長（51 KB → 1.28 MB）；同 M 增 B 僅多 <0.6%（M=1,600 多 240–1,104 B）。"),
-        ("Linux VM 查詢（M=1,600）：", "Bound-Aware 5.78–6.62 ms（Naive 1.42–1.75×）；更新路徑共享（56.5–60.9 ms）。"),
-        ("待補邊界：", "此 6 預算 CSV 不含 Periodic-Reset，且跨 M 序列計時（1,728 筆）尚待於 Linux 主機補跑。"),
-    ], fill_color=AMBER_BG, border_color=AMBER, title_color=AMBER, accent_top=AMBER,
-             title_size=13.5, body_size=10.5, space_after=6.5, line_spacing=1.22, v_align=MSO_ANCHOR.MIDDLE)
-    set_notes(s11, "這頁以 6 種預算 M=400 到 10,000 的既有 1,512 筆非時間數據，呈現準確度與認證率取捨。最關鍵的發現是每區塊預算 M/B 直接主導區間寬度與認證門檻：在 shift α=1 下，M/B≤100 時雖然 Recall 已達 93% 到 96%，但認證率為 0%，而且此時 Bound-Aware 中點排序反倒領先 Naive；當 M/B 達到 400，包含 (800,2)、(1600,4)、(3200,8) 三組配置一致達到 96.58% 認證率。右下方誠實註明：這批 6 預算資料尚未包含 Periodic-Reset，跨 M 序列計時仍待補跑。")
+    add_card(s11, 4.63, 5.96, 4.12, 1.00, title="RQ3 認證健全性（零違規）", bullets=[
+        "44,078 次認證查詢集合 100% 正確（未認證僅 48–49%）；M/B ≥ 400 可穩定達 >96%（neartie 上限 80.1%）。",
+    ], fill_color=TEAL_LIGHT, border_color=TEAL, title_color=NAVY, title_size=11.8, body_size=9.6, space_after=2.0, line_spacing=1.15, v_align=MSO_ANCHOR.MIDDLE)
+
+    add_card(s11, 8.91, 5.96, 3.87, 1.00, title="為何不建議預設使用 Bound-Aware？", bullets=[
+        "switching 649/649 誤選皆為新注入 ID（膨脹達第 k 名 1.31×）；真實 MAWI M/B≤100 也全輸 Naive。",
+    ], fill_color=AMBER_BG, border_color=AMBER, title_color=AMBER, title_size=11.8, body_size=9.6, space_after=2.0, line_spacing=1.15, v_align=MSO_ANCHOR.MIDDLE)
+    set_notes(s11, "這頁呈現 RQ2 與 RQ3。上方圖顯示 Bound-Aware 並非總是贏過 Naive：在 highcard 低 M 時透過扣掉雜訊 error 贏 +4.1 到 +4.9 pp；但在 switching 與 burst 反而因未追蹤 Block 的保守上界膨脹短命熱門 Flow 的中點（M=400 B=8 達 -6.45 pp，649 個誤選全部是新注入 ID）。下方認證圖顯示認證率受 M/B 控制，且 44,078 次認證查詢全部 100% 正確。")
 
     # =========================================================================
-    # P12: Final Conclusions & Limitations
+    # P12: Results IV (A6 Query Phase, A3 Shift Interval & A5 MAWI Real Trace)
     # =========================================================================
     s12 = prs.slides.add_slide(blank)
     set_slide_bg(s12, WHITE)
-    add_header(s12, "最終結論與研究限制", "依實證數據回答區塊數 B 與計數器預算 M 對三大指標的影響，並誠實交代研究與量測邊界", 12)
-    concs = [
-        ("1. 對「準確度」的影響（B 與 M 的互動）", BLUE, BLUE_LIGHT, [
-            "• M ≥ 1,600 時區塊法在四情境均達 99.8%–100% Tie Recall；極低預算（M=400, B=8）降至 91.8%–93.7%，且中點排序勝過 Naive（+1.1 至 +3.3 個百分點）。",
-            "• Cumulative 動態情境落至 68.5%–79.6%（增 M 無效）；Periodic 完整邊界 100% 但中間點僅覆蓋半窗（75.64%）；區塊法於所有合法查詢點覆蓋完整 W。",
-        ]),
-        ("2. 對「認證率」的影響（M/B 決定認證門檻）", TEAL, TEAL_LIGHT, [
-            "• 區間寬度隨 W/(M/B) 縮放，固定 M 增 B 將顯著降認證率（shift α=1, M=1,600：B=2/4/8 分別為 97.44% / 96.58% / 67.52%）。",
-            "• M/B ≤ 100 出現「>93% Recall 但 0% 認證」；提升至 M/B ≥ 400 即穩定達 ≥96.58%，全部 Bound-Aware 記錄均達 bound_violations = 0。",
-        ]),
-        ("3. 對「記憶體與處理成本」的影響與實務選型建議", AMBER, AMBER_BG, [
-            "• 記憶體（M=1,600）：三者常駐皆約 205 KB（差 <0.6%），遠優於隨 W 膨脹的精確視窗；主要差異在查詢階段區塊法須配置聯集暫存雜湊表。",
-            "• 成本排序與選型：查詢成本 Periodic < Naive < Bound-Aware（佔總時間 ≤10%，視為相對趨勢）；要認證＋中途完整視窗 → Bound-Aware（M/B≥400），只求近似 → Naive，僅邊界回報 → Periodic。",
-        ]),
-    ]
-    for i, (ct, cc, cbg, cblt) in enumerate(concs):
-        add_card(s12, 0.55, 1.36 + i * 1.89, 7.15, 1.76, title=ct, bullets=cblt,
-                 fill_color=cbg, border_color=cc, title_color=cc, accent_top=cc,
-                 title_size=14.0, body_size=10.6, space_after=5.0, line_spacing=1.18, v_align=MSO_ANCHOR.MIDDLE)
+    add_header(s12, "驗證結果（四）：查詢相位（A6）、切換間隔（A3）與 MAWI 真實 Trace（A5）", "證實主網格 φ=1/2 未高估優勢、B=8 支援每 W/8 細粒度查詢，並在真實網際網路流量復現非對齊優勢", 12)
 
-    add_card(s12, 7.90, 1.36, 4.88, 5.54, title="研究限制與邊界聲明（六項核心邊界）", bullets=[
-        ("1. 合成流量限制：", "皆為合成 Zipf 分布，尚未以真實網際網路 Trace 驗證；static 與動態情境活躍 ID 數不同。"),
-        ("2. 區塊邊界查詢：", "僅支援滿 W 筆且位於 W/B 區塊邊界之查詢，非任意時刻滑動視窗。"),
-        ("3. 取樣式延遲：", "偵測延遲為每 50K 查詢取樣，非逐封包告警，須搭配偵測覆蓋率判讀。"),
-        ("4. 記憶體量測範圍：", "僅計常駐結構 bytes（非 Peak RSS），不含查詢暫存、配置器開銷與 Oracle；同 M 不等於同 bytes。"),
-        ("5. 計時與 VM 邊界：", "單迴圈逐封包計時且 Naive/Bound 共享更新路徑；本次重跑於 Mac 上 ARM64 Linux VM（非裸機），僅涵蓋 M=1,600，Figure 6 與 6 預算含 Periodic（1,728 筆）序列計時仍待補跑。"),
-        ("6. 非完整重現：", "Figure 6 省略 Probabilistic-InPlace（α≤1 全字母表）；Part 3 非 FSW，不搬用 FSW 定理；保留 THIRD_PARTY_NOTICES.md 授權聲明。"),
+    add_label(s12, 0.55, 1.24, 6.20, 0.28, "修訂 A6｜Periodic 隨相位 φ 單調上升 vs. Block 相位不變（M=1,600）", size=11.8, bold=True, color=NAVY)
+    h12a = ["情境", "φ=0", "φ=1/8", "φ=4/8", "φ=7/8", "Naive B=8\n(8 相位)"]
+    r12a = [
+        ["switching", "99.7%", "63.4%", "81.7%", "98.2%", "99.9–100%"],
+        ["burst", "100.0%", "65.8%", "79.4%", "94.5%", "99.9–100%"],
+        ["repeated", "99.9%", "67.0%", "81.2%", "95.1%", "99.5–99.8%"],
+        ["neartie", "100.0%", "74.6%", "83.1%", "92.7%", "98.9–99.4%"],
+        ["static", "100.0%", "96.0%", "98.4%", "99.4%", "99.8–100%"],
+        ["highcard", "100.0%", "94.6%", "97.8%", "99.2%", "90.0–90.5%"],
+    ]
+    add_table(s12, 0.55, 1.54, 6.20, 2.75, h12a, r12a,
+              col_widths=[1.15, 0.85, 0.88, 0.88, 0.88, 1.56], font_size=9.5, header_h=0.44,
+              highlight_rows={0: TEAL_LIGHT, 5: RED_LIGHT},
+              col_aligns=[PP_ALIGN.LEFT, PP_ALIGN.CENTER, PP_ALIGN.CENTER, PP_ALIGN.CENTER, PP_ALIGN.CENTER, PP_ALIGN.CENTER])
+
+    add_label(s12, 6.95, 1.24, 5.83, 0.28, "修訂 A5｜MAWI 真實 Trace（5 段 × 2M IP 封包，約 18 秒）", size=11.8, bold=True, color=NAVY)
+    h12b = ["Flow Key / M", "Periodic\n對齊 / 非對齊", "Naive B=2\n非對齊", "Naive B=2 − Periodic\n（非對齊 5 段）"]
+    r12b = [
+        ["5-tuple / 400", "94.8 / 72.9%", "92.2%", "+19.3 pp (5/5 勝)"],
+        ["5-tuple / 1600", "99.2 / 72.9%", "98.2%", "+25.3 pp (5/5 勝)"],
+        ["5-tuple / 10000", "100.0 / 73.1%", "99.9%", "+26.9 pp (5/5 勝)"],
+        ["來源位址 / 400", "99.8 / 89.1%", "99.2%", "+10.1 pp (5/5 勝)"],
+        ["來源位址 / 1600", "100.0 / 89.2%", "99.9%", "+10.7 pp (5/5 勝)"],
+    ]
+    add_table(s12, 6.95, 1.54, 5.83, 2.75, h12b, r12b,
+              col_widths=[1.45, 1.38, 1.00, 2.00], font_size=9.5, header_h=0.44,
+              highlight_rows={1: TEAL_LIGHT, 2: TEAL_LIGHT},
+              col_aligns=[PP_ALIGN.LEFT, PP_ALIGN.CENTER, PP_ALIGN.CENTER, PP_ALIGN.CENTER])
+
+    add_card(s12, 0.55, 4.44, 6.20, 2.48, title="A6 相位與 A3 切換間隔關鍵發現", bullets=[
+        ("未誇大主結果：", "switching 7 個非對齊相位平均差 +18.5 pp ≈ 主網格 φ=1/2 的 +18.3 pp；愈接近 Reset (φ=1/8) Periodic 落後愈慘（+33–37 pp）。"),
+        ("細粒度查詢：", "M=1,600 時 Naive B=8 於多數情境全相位 ≥ 99.47%（僅 neartie 98.9%、highcard 90%），解鎖每 W/8 查詢。"),
+        ("A3 非單調震盪：", "repeated 差距受切換點相對 Reset 相位支配：0.25/0.5/1.0W 約 +50 pp，0.75W +32.7 pp，1.3W +18.7 pp，2.0W +24.8 pp（E6 前半不成立）。"),
+    ], fill_color=BLUE_LIGHT, border_color=BLUE, title_color=NAVY, accent_top=BLUE,
+             title_size=13.0, body_size=10.2, space_after=5.0, line_spacing=1.18, v_align=MSO_ANCHOR.MIDDLE)
+
+    add_card(s12, 6.95, 4.44, 5.83, 2.48, title="A5 真實 Trace 與未成立預期（誠實揭露）", bullets=[
+        ("真實流量非對齊 60/60 格 5/5 勝：", "5-tuple Periodic 非對齊卡在 ~73%（增 M 至 10K 亦無效），Block 贏 +19–27 pp；3,730 次認證查詢全對、0 違規。"),
+        ("推翻 Bound-Aware 低 M/B 優勢：", "MAWI M/B ≤ 100 全部 6 設定 Bound-Aware 均低於 Naive（5-tuple M=400 B=8 低 11.8 pp）。"),
+        ("未成立之預先登記預期：", "E2 大部分、E5（W 越大越差／burst 越短越差）、E6（間隔越短差距越大）、E7（A4 跨 Block 較差）、E8 部分、E9(c) 皆如實報告不成立。"),
+    ], fill_color=AMBER_BG, border_color=AMBER, title_color=AMBER, accent_top=AMBER,
+             title_size=13.0, body_size=10.2, space_after=5.0, line_spacing=1.18, v_align=MSO_ANCHOR.MIDDLE)
+    set_notes(s12, "這頁彙整三項重大補充驗證。左上 A6 顯示 Periodic 隨距上次 Reset 相位 φ 單調上升，Block 則幾乎不受相位影響（≤1.0 pp），而且 φ=1/2 幾乎等於非對齊平均，證實主網格沒有高估優勢。右上與右下 A5 MAWI 真實 Trace 證明非對齊優勢不是合成資料的假象：5-tuple 贏 +19 到 +27 pp，但同時也推翻了 Bound-Aware 在低 M/B 的優勢，全部 6 個低 M/B 設定都輸給 Naive。最後誠實列出 E2–E9 中未成立的預先登記預期。")
+
+    # =========================================================================
+    # P13: Results V (RQ4: Batch Benchmark & Timer Bias)
+    # =========================================================================
+    s13 = prs.slides.add_slide(blank)
+    set_slide_bg(s13, WHITE)
+    add_header(s13, "驗證結果（五）：RQ4 實體機 Batch Benchmark 與計時器偏差", "消除逐筆 Clock::now() 1.7–2.1× 膨脹與排序反轉；並量化高預算下查詢成本佔比", 13)
+    add_card(s13, 0.55, 1.32, 4.65, 3.05,
+             title="逐筆計時 vs. Batch 計時反轉方法排序（M=1,600）",
+             fill_color=WHITE, border_color=RED_SOFT, title_color=RED_SOFT, accent_top=RED_SOFT, title_size=12.4, title_align=PP_ALIGN.CENTER)
+    add_picture_fit(s13, NC_DIR / "benchmark/plots/timing_method_comparison_M1600.png", 0.65, 1.72, 4.45, 2.55)
+
+    add_card(s13, 5.36, 1.32, 7.42, 3.05,
+             title="實體機 Query 延遲分布（µs，單核 P-core CPU 10 獨立重播）",
+             fill_color=WHITE, border_color=NAVY_MID, title_color=NAVY, accent_top=NAVY, title_size=12.4, title_align=PP_ALIGN.CENTER)
+    add_picture_fit(s13, NC_DIR / "benchmark/plots/query_latency.png", 5.48, 1.78, 7.18, 2.45)
+
+    h13 = ["M", "Update (batch, ns/pkt)\nCumul. / Periodic / Block", "Query 中位數 (µs)\nPeriodic / Naive B=8 / Bound B=8", "Bound / Naive\n查詢倍率", "B=8 單區間換算\nQuery / Update 佔比"]
+    r13 = [
+        ["400", "13.2 / 15.5 / 15.6–16.4", "14.5 / 24.3 / 49.3", "1.46×–2.10×", "Naive 3.0% / Bound 6.0%"],
+        ["1600", "13.9 / 16.1 / 15.6–16.1", "63.2 / 100.8 / 203.8", "1.54×–2.09×", "Naive 12.6% / Bound 25.4%"],
+        ["6400", "13.8 / 15.9 / 15.9–16.1", "99.6 / 357.5 / 679.9 (P99 1.12ms)", "1.51×–1.91×", "Naive 44.5% / Bound 84.7%"],
+    ]
+    add_table(s13, 0.55, 4.48, 7.42, 2.44, h13, r13,
+              col_widths=[0.65, 1.85, 2.15, 1.12, 1.65], font_size=9.5, header_h=0.50,
+              highlight_rows={2: AMBER_BG},
+              col_aligns=[PP_ALIGN.CENTER] * 5)
+
+    add_card(s13, 8.12, 4.48, 4.66, 2.44, title="RQ4 關鍵修正與記憶體結論", bullets=[
+        ("Update 同級與反轉：", "Block 與 Periodic 同等級（配對差 −2.5% 到 +5.7%，不解讀幾 %），慢 Cumulative 13–26%；逐筆計時每筆多 11.8–14.1 ns 並使 Cumulative 誤排最後。"),
+        ("Query 不可忽略：", "M=6400, B=8 時 Bound 查詢達單區間 Update 84.7%（推翻舊草稿「總在 10% 以下」說法）。"),
+        ("Memory：", "常駐約 128 B/counter，同 M 差 <0.6%；Peak RSS 受 8 MB 串流主導無法分辨方法。"),
+    ], fill_color=TEAL_LIGHT, border_color=TEAL, title_color=NAVY, accent_top=TEAL,
+             title_size=12.6, body_size=9.9, space_after=4.5, line_spacing=1.16, v_align=MSO_ANCHOR.MIDDLE)
+    set_notes(s13, "這頁呈現實體機 Batch Benchmark 的重要發現。左上圖直接證明了為什麼不能沿用舊的逐筆計時：在 3,375 次重播 checksum 完全相同下，逐筆讀取時鐘每封包多出 11.8 到 14.1 ns（膨脹 1.7 到 2.1 倍），而且在原交錯迴圈下讓其實最快的 Cumulative 看似最慢。扣除計時偏差後，Block 與 Periodic 更新成本同等級，比 Cumulative 慢 13–26%。但查詢成本隨 M 與 B 迅速膨脹，M=6400 B=8 時 Bound-Aware 查詢換算可達 update 成本的 84.7%。")
+
+    # =========================================================================
+    # P14: Final Conclusions, Practical Selection & Limitations
+    # =========================================================================
+    s14 = prs.slides.add_slide(blank)
+    set_slide_bg(s14, WHITE)
+    add_header(s14, "最終結論、實務選型建議與研究限制", "統整 RQ1–RQ5 實證取捨與應用選型準則，並完整保留實驗邊界與威脅聲明", 14)
+
+    add_card(s14, 0.55, 1.32, 7.20, 2.66, title="核心結論（RQ1–RQ4）", bullets=[
+        ("RQ1 優勢來源：", "價值不在整體 Recall 較高，而在任意 Block 邊界都能覆蓋完整最近 W 筆。動態切換非對齊勝 Periodic +16–20 pp，MAWI 5-tuple 勝 +19–27 pp（60/60 格 5/5 勝）；highcard 低 M 反輸 −10–28 pp。"),
+        ("RQ2 粒度選擇：", "Q=W/2 時 B=2 最佳（51/54 與 54/54 格）；M/B 不足是主要失效因。B=8 價值在每 W/8 細粒度查詢。"),
+        ("RQ3 & RQ4 認證與成本：", "44,078＋3,730 次認證 100% 正確，但動態與真實流量不建議預設用 Bound-Aware（膨脹短命 Flow 且查詢慢 1.5–2.1×、高 M 達 update 85%）；Update 成本 Block 與 Periodic 同級。"),
+    ], fill_color=TEAL_LIGHT, border_color=TEAL, title_color=NAVY, accent_top=TEAL,
+             title_size=13.2, body_size=10.0, space_after=4.5, line_spacing=1.16, v_align=MSO_ANCHOR.MIDDLE)
+
+    h14 = ["使用條件（RQ5 實務選型）", "推薦方法", "關鍵依據與參數建議"]
+    r14 = [
+        ["只在 W 倍數（Reset 邊界）回報", "Periodic-Reset", "對齊 291/324 格不輸 Block、查詢最快、無合併暫存"],
+        ["任意 Block 邊界查詢＋熱門 Flow 常更替（僅要排名）", "Naive Block Merge", "非對齊勝 +16–27 pp、避開膨脹損失、查詢較快；M/B≥200（查 W/8 選 B=8）"],
+        ["需要「結果是否保證正確」之形式認證", "Bound-Aware", "認證查詢 100% 正確；建議 M/B ≥ 400（留意高 M 查詢成本）"],
+        ["高基數海量單次 Flow＋低記憶體", "Periodic（避開大 B）", "highcard M=400 時 Block 輸 Periodic −10 到 −28 pp"],
+        ["任何分布變動環境", "勿用 Cumulative", "shift 68%、switching 50%、repeated 25%，增 M 無效"],
+    ]
+    add_table(s14, 0.55, 4.10, 7.20, 2.82, h14, r14,
+              col_widths=[2.25, 1.55, 3.40], font_size=9.2, header_h=0.40,
+              highlight_rows={1: BLUE_LIGHT, 2: TEAL_LIGHT},
+              col_aligns=[PP_ALIGN.LEFT, PP_ALIGN.CENTER, PP_ALIGN.LEFT])
+
+    add_card(s14, 7.94, 1.32, 4.84, 5.60, title="研究限制與邊界聲明（六項核心邊界）", bullets=[
+        ("1. 流量與真實 Trace 範圍：", "主網格與 Sweep 為合成流量；MAWI 僅一條鏈路開頭約 18 秒 5 個連續片段（非獨立樣本），不得過度外推。"),
+        ("2. 封包數視窗與邊界查詢：", "W 以封包數計（MAWI 約 0.2 秒），不等於時間視窗；僅支援 Block-aligned 查詢，延遲以 Q=50K 取樣。"),
+        ("3. 統計與預先登記揭露：", "9 配對（3 α×3 Seed）非獨立故不做顯著性檢定；A4 5 查詢門檻於看過部分早期數字後訂定；A5 實作期曾看過 3 次小段／統計輸出；repeated 採固定相位。"),
+        ("4. 單機效能與記憶體限制：", "單一 i7-12700KF（powersave＋turbo）量測；Peak RSS 無法區分方法、合併暫存空間未單獨量測。"),
+        ("5. 計時欄位禁令：", "準確率 CSV 之時間欄位屬併行逐筆計時，僅供欄位相容，效能只看 batch_benchmark。"),
+        ("6. 未實作競品與文獻範圍：", "FSW、Memento、Floating Top-k、Expiration Filter 僅作對照；Figure 6 缺 Probabilistic-InPlace；除 FSP/FSW 外文獻僅核對書目與摘要。"),
     ], fill_color=SLATE_LIGHT, border_color=NAVY, title_color=NAVY, accent_top=NAVY,
-             title_size=14.2, body_size=10.9, space_after=7.5, line_spacing=1.22, v_align=MSO_ANCHOR.TOP)
-    set_notes(s12, "最後一頁總結我們依實驗與敏感度數據得到的三大核心結論：準確度上，中高預算區塊法近乎滿分且於合法查詢點維持完整近期視窗；認證率上，由每區塊預算 M/B 決定門檻，M/B 達到 400 以上可穩定達 96.5% 以上認證率且全體零違規；記憶體與處理成本上，三種方法在相同總預算下常駐記憶體幾乎相同，差異主要在查詢時的合併暫存空間與查詢計算量，整體排序為 Periodic 小於 Naive 小於 Bound-Aware，但因沿用逐更新計時與固定順序，報告中僅視為相對趨勢、不過度解讀效能差異。右半部完整列出六項核心研究限制，確保嚴謹誠實的學術口徑。謝謝大家！")
+             title_size=13.4, body_size=9.8, space_after=5.5, line_spacing=1.18, v_align=MSO_ANCHOR.TOP)
+    set_notes(s14, "最後一頁統整 RQ1–RQ5 結論、實務選型建議表與完整研究限制。一句話總結：Block-based Windowed Space-Saving 的核心價值在於任何區塊邊界都能看到完整的最近 W 筆封包；只需要排名時優先選 Naive（M/B≥200），需要結果可認證性時才選 Bound-Aware（M/B≥400），若僅需在視窗邊界回報或面對高基數低記憶體流量，Periodic-Reset 反而更精簡準確。謝謝大家！")
 
     prs.save(str(out_path))
     print(f"Saved presentation: {out_path} ({len(prs.slides)} slides)")
