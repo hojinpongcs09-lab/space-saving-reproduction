@@ -42,7 +42,11 @@ make windowed-walkthrough    # 可手算的小型視窗驗證
 | 主題 | 文件 |
 | --- | --- |
 | 整合專案說明與所有實驗指令 | [README](SpaceSaving_CountSketch_Integrated/README.md) |
+| 期末整合書面報告與簡報 | [書面報告](report/sdnfv_final_report.md)、[簡報 (PPTX)](report/sdnfv_final_slides.pptx)、[簡報產生腳本](report/generate_slides.py) |
+| 實體機 Container 正式實驗最終分析 | [RESULTS_ZH.md](SpaceSaving_CountSketch_Integrated/results/native-container/RESULTS_ZH.md)、[Run 索引](SpaceSaving_CountSketch_Integrated/results/native-container/README.md) |
 | Windowed 方法、上下界與認證定義 | [WINDOWED_METHOD.md](SpaceSaving_CountSketch_Integrated/docs/WINDOWED_METHOD.md) |
+| Challenging Workloads 與修訂 A1–A6 | [CHALLENGING_WORKLOADS.md](SpaceSaving_CountSketch_Integrated/docs/CHALLENGING_WORKLOADS.md)、[REAL_TRACE.md](SpaceSaving_CountSketch_Integrated/docs/REAL_TRACE.md) |
+| 正確性稽核與 Benchmark 方法學 | [CORRECTNESS_AUDIT.md](SpaceSaving_CountSketch_Integrated/docs/CORRECTNESS_AUDIT.md)、[BENCHMARK_METHODOLOGY.md](SpaceSaving_CountSketch_Integrated/docs/BENCHMARK_METHODOLOGY.md) |
 | Sensitivity 實驗定義與指標 | [SENSITIVITY_PROTOCOL.md](SpaceSaving_CountSketch_Integrated/docs/SENSITIVITY_PROTOCOL.md) |
 | Periodic-Reset 比較結果 | [results/periodic/RESULTS_SUMMARY.md](SpaceSaving_CountSketch_Integrated/results/periodic/RESULTS_SUMMARY.md) |
 | Sensitivity 結果 | [results/sensitivity/RESULTS_SUMMARY.md](SpaceSaving_CountSketch_Integrated/results/sensitivity/RESULTS_SUMMARY.md) |
@@ -63,9 +67,9 @@ make windowed-walkthrough    # 可手算的小型視窗驗證
 
 | 組員 | 負責範圍 | 交付物 |
 | --- | --- | --- |
-| [@Akhilesh1004](https://github.com/Akhilesh1004) | **Part 1–3 的演算法實作與實驗。** Space-Saving、CountSketch、Figure 6 部分重現；Space-Saving Counter Budget Sensitivity；Block-based Windowed Space-Saving（Block Rotation、Naive／Bound-Aware Merge、Top-k Membership／Order Certification）；Exact Sliding Window Ground Truth、Tie-aware 評估；四種流量情境；Periodic-Reset Baseline 與 Windowed Counter Sensitivity 實驗。 | `figure6/` 的實驗程式與結果；`SpaceSaving_CountSketch_Integrated/` 的 `include/`、`src/`、`tests/`、`scripts/`、`results/`（`results/validation/` 除外），以及 `WINDOWED_METHOD.md`、`SENSITIVITY_PROTOCOL.md`、`RELATED_WORK.md`、`PROJECT_STATUS.md` |
-| 何錦鵬（[@hojinpongcs09-lab](https://github.com/hojinpongcs09-lab)） | **Repo 建立、文獻對照與手算驗證。** 建立 repo 與初版專題規劃；將 Figure 6 實驗整合進 repo 並補上授權說明；修訂首頁 README；整理 Sliding Window 文獻（FSP／FSW）與本專題方法的對照，並新增可手算的區塊視窗驗證。 | `docs/SLIDING_WINDOW_PAPER_COMPARISON_ZH.md`、`docs/WINDOWED_VALIDATION_CONTRIBUTION_ZH.md`、`examples/windowed_validation/`、`tests/windowed_walkthrough.cpp`、`results/validation/` |
-| 李曄 |  |  |
+| [@Akhilesh1004](https://github.com/Akhilesh1004) | **Part 1–3 核心演算法實作與實體機 Container 正式實驗。** Space-Saving、CountSketch、Figure 6 部分重現；Space-Saving Counter Budget Sensitivity；Block-based Windowed Space-Saving（Block Rotation、Naive／Bound-Aware Merge、Top-k Membership／Order Certification）；Exact Sliding Window Ground Truth、Tie-aware 評估；Periodic-Reset Baseline；實體機受限 Docker 流程、Challenging Workloads、A3/A4/A6 補充實驗、MAWI 真實 Trace（A5）、Batch-timed Benchmark 與 16 項 Correctness Audit。 | `figure6/`；`SpaceSaving_CountSketch_Integrated/` 的 `include/`、`src/`、`tests/`、`scripts/`、`container/`、`results/`（`results/validation/` 與 `results/linux/` 除外），以及 `WINDOWED_METHOD.md`、`SENSITIVITY_PROTOCOL.md`、`CHALLENGING_WORKLOADS.md`、`REAL_TRACE.md`、`CORRECTNESS_AUDIT.md`、`BENCHMARK_METHODOLOGY.md`、`RELATED_WORK.md`、`PROJECT_STATUS.md` |
+| 何錦鵬（[@hojinpongcs09-lab](https://github.com/hojinpongcs09-lab)） | **Repo 建立、文獻對照、手算驗證與 Linux VM 序列重跑。** 建立 repo 與初版專題規劃；整合 Figure 6 實驗與授權說明；修訂首頁 README；整理 Sliding Window 文獻（FSP／FSW）與本專題方法對照；新增可手算區塊視窗驗證；完成 Colima ARM64 Linux VM `M=1,600` 三輪序列效能重跑與誤差棒基準。 | `docs/SLIDING_WINDOW_PAPER_COMPARISON_ZH.md`、`docs/WINDOWED_VALIDATION_CONTRIBUTION_ZH.md`、`examples/windowed_validation/`、`tests/windowed_walkthrough.cpp`、`results/validation/`、`benchmarks/linux/`、`results/linux/2026-12-01/` |
+| 李曄（[@li-yeh](https://github.com/li-yeh)） | **期末整合書面報告、口頭簡報與跨實驗結論統整。** 彙整 Part 1–3 文獻定位、手算驗證、實體機 Container 正式實驗（RQ1–RQ5、A3–A6、MAWI Trace、Batch Benchmark）與 Linux VM 歷史參考數據，完成交叉核對、研究限制界定與實務選型建議。 | `report/sdnfv_final_report.md`、`report/sdnfv_final_slides.pptx`、`report/generate_slides.py` |
 
 ## 參考資料
 
@@ -76,11 +80,11 @@ make windowed-walkthrough    # 可手算的小型視窗驗證
 
 ## 實體機 Container 正式實驗（最終結果）
 
-[最終結果分析（RQ1–RQ5）](SpaceSaving_CountSketch_Integrated/results/native-container/RESULTS_ZH.md)：在實體 Linux 主機（i7-12700KF）上以受限 Docker Container，於最終版本上一次跑完全部 stage（[run 索引](SpaceSaving_CountSketch_Integrated/results/native-container/README.md)），完成 Periodic-Reset 六種 M 的 Counter Sensitivity（1,728 列）、五種 Challenging Workloads（2,160 列）與預先登記的因素 Sweep，以及新的 Batch-timed Benchmark。重點：
+[最終結果分析（RQ1–RQ5）](SpaceSaving_CountSketch_Integrated/results/native-container/RESULTS_ZH.md)：在實體 Linux 主機（i7-12700KF）上以受限 Docker Container，於最終版本上一次跑完全部 stage（[run 索引](SpaceSaving_CountSketch_Integrated/results/native-container/README.md)），完成 Periodic-Reset 六種 M 的 Counter Sensitivity（1,728 列）、五種 Challenging Workloads（2,160 列）、預先登記的因素 Sweep、A3／A4／A6 補充實驗、MAWI 真實 Trace（A5）與新的 Batch-timed Benchmark。重點：
 
-- Block-based 相對 Periodic-Reset 的改善主要來自**非對齊查詢**：原四種情境約 +0.6 到 +1.2 pp（已飽和）；熱門 Flow 在一個 W 內更替的情境（switching、burst、repeated、neartie）約 +7 到 +10 pp。只在 Reset 邊界查詢時，Periodic-Reset 通常一樣好或更好；高基數、低記憶體時大 B 明顯較差。
-- Bound-Aware 只在每個 Block counter 很少時比 Naive 準（+1 到 +5 pp），在 switching／burst 反而較差；被認證的 44,078 次查詢 100% 正確；查詢成本約為 Naive 的 1.5–2 倍。
-- Update 成本：Block 與 Periodic-Reset 相同等級（平均差 −2.5 到 +5.7%，個別配對分散很大，幾個百分點的差距不作解讀），比 Cumulative 慢約 13–26%；原逐筆計時方法會反轉方法排序。
+- **非對齊查詢與真實 Trace**：Block-based 相對 Periodic-Reset 的改善主要來自**非對齊查詢**——原四種情境約 +0.6 到 +1.2 pp（已飽和）；熱門 Flow 在一個 W 內更替的情境（`switching`、`burst`、`repeated`、`neartie`）整體約 +7 到 +10 pp（非對齊約 +16 到 +20 pp）；MAWI 真實 Trace（A5，5 段 × 2M 封包）在 M/B ≥ 200 的非對齊查詢 60/60 格 5/5 全勝 Periodic（5-tuple +19 到 +27 pp，來源位址 +10 pp）；A6 證實 Periodic 隨距上次 Reset 相位 φ 單調上升（63%→98%），Block 則幾乎不受相位影響（≤1.0 pp）。只在 Reset 邊界查詢時，Periodic-Reset 通常一樣好或更好；`highcard` 高基數、低記憶體時大 B 明顯較差（−10 到 −28 pp）。
+- **Bound-Aware 與認證**：Bound-Aware 僅在**合成流量**且每個 Block counter 很少（M/B ≤ 100）時比 Naive 準（+1 到 +5 pp），在 `switching`／`burst` 與 **MAWI 真實 Trace（M/B ≤ 100 低於 Naive，5-tuple M=400 B=8 低 11.8 pp）**上反而較差，故**不建議預設使用**；其核心價值在於 100% 健全的認證（44,078 次認證查詢全對），查詢延遲約為 Naive 的 1.5–2 倍（高 M、B=8 時換算可達 update 成本的 85%）。
+- **Update 成本與計時偏差**：Batch 計時下，Block 與 Periodic-Reset 更新成本同等級（平均差 −2.5% 到 +5.7%，個別配對分散很大，幾個百分點的差距不作解讀），比 Cumulative 慢約 13–26%；原逐筆計時每封包多 11.8–14.1 ns（1.7–2.1×）且在交錯迴圈下會反轉方法排序。
 
 重跑方式見 [整合專案 README](SpaceSaving_CountSketch_Integrated/README.md#bare-metal-container-experiments-final-results) 與 [container/README.md](SpaceSaving_CountSketch_Integrated/container/README.md)。
 
