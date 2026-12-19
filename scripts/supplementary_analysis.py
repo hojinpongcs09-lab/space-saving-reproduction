@@ -21,6 +21,7 @@ import glob
 import os
 
 import numpy as np
+from measurements import read_measurements, RUN, require_unique
 import pandas as pd
 
 LABEL = {
@@ -38,7 +39,7 @@ def load_runs(run_dir):
     for exp, pattern in (("sensitivity", "sensitivity/window_M*.csv"),
                          ("challenging", "challenging/challenging_M*.csv")):
         for f in sorted(glob.glob(os.path.join(run_dir, pattern))):
-            d = pd.read_csv(f)
+            d = read_measurements(f)
             d["experiment"] = exp
             frames.append(d)
     d = pd.concat(frames, ignore_index=True)
@@ -61,12 +62,16 @@ def md(df, floatfmt=2):
 
 def paired_vs_periodic(d):
     rows = []
-    key = ["experiment", "scenario", "alpha", "repeat", "total_counters"]
+    d = d.fillna({"workload_params": "legacy"})
+    key = RUN
+    require_unique(d, key + ["label"])
     per = d[d.label == "Periodic-Reset"].set_index(key)
     for metric, col in (("all", "tie_recall"), ("aligned", "aligned_tie_recall"),
                         ("nonaligned", None)):
         for lab in BLOCK_LABELS:
             blk = d[d.label == lab].set_index(key)
+            if not blk.index.equals(per.index):
+                raise ValueError("unpaired periodic and block measurements")
             if col is None:
                 # non-aligned recall reconstructed from all/aligned and counts
                 def nonal(x):
@@ -89,7 +94,7 @@ def certification(run_dir):
     for exp, pattern in (("sensitivity", "sensitivity/queries_M*.csv.gz"),
                          ("challenging", "challenging/queries_M*.csv.gz")):
         for f in sorted(glob.glob(os.path.join(run_dir, pattern))):
-            q = pd.read_csv(f, usecols=["scenario", "total_counters", "method", "blocks",
+            q = read_measurements(f, usecols=["scenario", "total_counters", "method", "blocks",
                                         "tie_recall", "topk_set_valid", "membership_certified"])
             q = q[q.method == "Bound-Aware-Block-Merge"]
             for (sc, m, b, cert), g in q.groupby(["scenario", "total_counters", "blocks",
@@ -116,7 +121,7 @@ def best_blocks(d):
 
 
 def merge_diag(path):
-    d = pd.read_csv(path)
+    d = read_measurements(path)
     for c in ("bound_intruder_untracked_inflation_over_kth", "bound_intruder_error_sum_over_kth",
               "bound_intruder_mean_overestimate_over_kth"):
         d[c + "_w"] = d[c] * d.bound_intruders
@@ -139,7 +144,7 @@ def merge_diag(path):
 
 
 def cost_table(run_dir, d):
-    q = pd.read_csv(os.path.join(run_dir, "analysis/benchmark/query_latency_pooled.csv")) \
+    q = read_measurements(os.path.join(run_dir, "analysis/benchmark/query_latency_pooled.csv")) \
         if os.path.exists(os.path.join(run_dir, "analysis/benchmark/query_latency_pooled.csv")) else None
     if q is None:
         return None

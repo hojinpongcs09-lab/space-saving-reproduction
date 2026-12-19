@@ -33,13 +33,14 @@ import sys
 from fractions import Fraction
 
 import numpy as np
+from measurements import read_measurements
 import pandas as pd
 
 KEY = ["scenario", "alpha", "repeat", "seed", "window", "total_counters", "workload_params",
        "method", "blocks", "packet_index"]
 VALUES = ["aligned", "observed_span", "tie_precision", "tie_recall", "topk_set_valid",
           "membership_certified"]
-RUN = ["scenario", "alpha", "repeat", "seed", "total_counters"]
+RUN = ["scenario", "alpha", "repeat", "seed", "total_counters", "window", "workload_params"]
 SHORT = {"Cumulative-SpaceSaving": "Cumulative", "Periodic-Reset-SpaceSaving": "Periodic-Reset",
          "Naive-Block-Merge": "Naive", "Bound-Aware-Block-Merge": "Bound-Aware"}
 SCEN_ORDER = ["static", "shift", "gradual", "overlap", "switching", "burst", "neartie",
@@ -97,7 +98,7 @@ def main():
         if not m:
             continue
         b, mm = int(m.group(1)), int(m.group(2))
-        c = pd.read_csv(path)
+        c = read_measurements(path)
         c["invocation_B"] = b
         csvs.append(c)
         qpath = path[:-4] + ".queries.csv"
@@ -177,8 +178,8 @@ def main():
     # ---- numeric frame -----------------------------------------------------
     for c in ["alpha", "tie_recall"]:
         q[c] = q[c].astype(float)
-    for c in ["repeat", "seed", "window", "total_counters", "blocks", "packet_index"]:
-        q[c] = q[c].astype(np.uint64 if c == "seed" else np.int64)
+    for c in ["repeat", "window", "total_counters", "blocks", "packet_index"]:
+        q[c] = q[c].astype(np.int64)
     q["phi"] = (q.packet_index % W) / W
     q["method_label"] = q.apply(label, axis=1)
     # Baselines: from the largest-B invocation (all phases); block methods from their own.

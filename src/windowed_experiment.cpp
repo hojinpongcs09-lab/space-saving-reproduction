@@ -1,3 +1,4 @@
+#include "experiment_options.hpp"
 #include "topk_metrics.hpp"
 #include <limits>
 #include "exact_sliding_window.hpp"
@@ -42,7 +43,7 @@ struct Options {
     std::vector<double> alphas{1.0, 1.5, 2.0};
     std::vector<std::size_t> blocks{2, 4, 8};
     std::string scenarios = "all";
-    std::string output = "results/windowed/windowed_comparison.csv";
+    std::string output = "outputs/windowed/windowed_comparison.csv";
     std::string query_log;                 // optional per-query CSV
     std::string episode_log;               // optional injected-episode CSV
     bool validate = false;
@@ -63,13 +64,7 @@ double fraction(const std::string& value) {
     return v;
 }
 
-std::size_t positive(const std::string& value) {
-    std::size_t end = 0;
-    const auto parsed = std::stoull(value, &end);
-    if (end != value.size() || parsed == 0)
-        throw std::invalid_argument("expected positive integer: " + value);
-    return static_cast<std::size_t>(parsed);
-}
+using experiment::positive;
 
 void check_blocks(const Options& o);
 
@@ -151,7 +146,7 @@ at least one full window. query_interval must align with every block size.
         else if (key == "--topk") o.topk = positive(value);
         else if (key == "--query-interval") o.query_interval = positive(value);
         else if (key == "--repeats") o.repeats = positive(value);
-        else if (key == "--seed") o.seed = std::stoull(value);
+        else if (key == "--seed") o.seed = experiment::unsigned_integer(value);
         else if (key == "--output") o.output = value;
         else if (key == "--scenarios") o.scenarios = value;
         else if (key == "--query-log") o.query_log = value;
@@ -176,18 +171,8 @@ at least one full window. query_interval must align with every block size.
             }
             if (o.blocks.empty()) throw std::invalid_argument("--blocks needs at least one value");
         }
-        else if (key == "--alphas") {
-            o.alphas.clear();
-            std::stringstream ss(value);
-            std::string token;
-            while (std::getline(ss, token, ',')) {
-                std::size_t end = 0;
-                const double alpha = std::stod(token, &end);
-                if (end != token.size() || !std::isfinite(alpha) || alpha < 0)
-                    throw std::invalid_argument("invalid Zipf alpha: " + token);
-                o.alphas.push_back(alpha);
-            }
-        } else {
+        else if (key == "--alphas") o.alphas = experiment::alphas(value);
+        else {
             throw std::invalid_argument("unknown option: " + key);
         }
     }
@@ -209,7 +194,7 @@ at least one full window. query_interval must align with every block size.
         throw std::invalid_argument("alphabet must be even, >=2, and < UINT32_MAX");
     if (o.topk == 0 || o.topk > o.alphabet || o.counters < o.topk)
         throw std::invalid_argument("require 1 <= topk <= alphabet and counters >= topk");
-    if (o.window == 0 || o.query_interval == 0 || o.events < o.window)
+    if (o.events / o.query_interval * o.query_interval < o.window)
         throw std::invalid_argument("require events >= window > 0 and query interval > 0");
     if (o.alphas.empty()) throw std::invalid_argument("at least one alpha is required");
     check_blocks(o);
@@ -704,7 +689,7 @@ int main(int argc, char** argv) {
             trace = read_trace(o.trace_file, o.events, o.events_set);
             o.events = trace.data.size();
             o.alphabet = trace.max_id;
-            if (o.events < o.window) throw std::invalid_argument("trace is shorter than one window");
+            if (o.events / o.query_interval * o.query_interval < o.window) throw std::invalid_argument("trace has no query point");
             if (o.topk == 0 || o.counters < o.topk)
                 throw std::invalid_argument("require topk >= 1 and counters >= topk");
         }
@@ -719,8 +704,10 @@ int main(int argc, char** argv) {
                "aligned_precision,aligned_recall,aligned_tie_precision,aligned_tie_recall,"
                "aligned_topk_set_valid_rate,workload_params\n";
         csv << std::fixed << std::setprecision(8);
+        csv.exceptions(std::ios::badbit | std::ios::failbit);
         Logs logs;
         if (!o.query_log.empty()) {
+            logs.query.exceptions(std::ios::badbit | std::ios::failbit);
             logs.query.open(o.query_log);
             if (!logs.query) throw std::runtime_error("cannot open query log: " + o.query_log);
             logs.query << "scenario,alpha,repeat,seed,window,total_counters,workload_params,method,blocks,"
@@ -729,6 +716,7 @@ int main(int argc, char** argv) {
             logs.query << std::fixed << std::setprecision(6);
         }
         if (!o.episode_log.empty()) {
+            logs.episode.exceptions(std::ios::badbit | std::ios::failbit);
             logs.episode.open(o.episode_log);
             if (!logs.episode) throw std::runtime_error("cannot open episode log: " + o.episode_log);
             logs.episode << "scenario,alpha,repeat,seed,window,total_counters,workload_params,"
@@ -737,10 +725,7 @@ int main(int argc, char** argv) {
 
         if (!o.trace_file.empty()) {
             run_stream(o, "trace", 0.0, 0, trace, o.trace_label, csv, logs);
-            std::cout << "Saved " << o.output << "\n";
-            return 0;
-        }
-        for (std::size_t ai = 0; ai < o.alphas.size(); ++ai) {
+        } else for (std::size_t ai = 0; ai < o.alphas.size(); ++ai) {
             for (std::size_t repeat = 0; repeat < o.repeats; ++repeat) {
                 const std::uint64_t base = workloads::base_seed(o.seed, ai, repeat);
                 // Legacy order static, shift, gradual, overlap is preserved.
@@ -750,6 +735,9 @@ int main(int argc, char** argv) {
                 if (logs.query.is_open()) logs.query.flush();
             }
         }
+        csv.close();
+        if (logs.query.is_open()) logs.query.close();
+        if (logs.episode.is_open()) logs.episode.close();
         std::cout << "Saved " << o.output << "\n";
     } catch (const std::exception& e) {
         std::cerr << "ERROR: " << e.what() << "\n";

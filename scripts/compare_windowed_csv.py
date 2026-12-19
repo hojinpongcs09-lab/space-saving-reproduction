@@ -14,6 +14,9 @@ def main(old_path, new_path):
         old = list(csv.DictReader(f))
     with open(new_path, newline="") as f:
         new = list(csv.DictReader(f))
+    required = {"scenario", "method", "seed", "tie_recall"}
+    if not old or not new or not required <= old[0].keys() <= new[0].keys():
+        raise ValueError("empty CSV or incompatible columns")
     shared = [c for c in old[0].keys() if c in new[0] and c not in TIMING] if old and new else []
     only_new = [c for c in (new[0].keys() if new else []) if c not in (old[0] if old else {})]
     print(f"old={old_path} rows={len(old)}")

@@ -21,9 +21,10 @@ import re
 import sys
 
 import numpy as np
+from measurements import read_measurements
 import pandas as pd
 
-KEYS = ["scenario", "alpha", "repeat", "window", "total_counters", "workload_params"]
+KEYS = ["scenario", "alpha", "repeat", "window", "total_counters", "workload_params", "seed"]
 
 
 def pairs(run_dir):
@@ -34,7 +35,7 @@ def pairs(run_dir):
     for q in sorted(glob.glob(os.path.join(run_dir, "sweeps", "burst_shape", "*.queries.csv*"))):
         e = re.sub(r"\.gz$", "", q.replace(".queries.csv", ".episodes.csv"))
         out.append(("sweep:burst_shape", q, e))
-    return [p for p in out if os.path.exists(p[2])]
+    return out
 
 
 def categorize(t, W, B, starts, ends):
@@ -60,9 +61,9 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     rows = []
     for exp, qpath, epath in pairs(a.run_dir):
-        q = pd.read_csv(qpath)
+        q = read_measurements(qpath)
         q = q[(q.scenario == "burst") & (q.blocks > 0)]
-        e = pd.read_csv(epath)
+        e = read_measurements(epath)
         e = e[e.scenario == "burst"]
         if q.empty or e.empty:
             continue
@@ -70,7 +71,7 @@ def main():
         for key, qs in q.groupby(KEYS):
             g = ep.get(key)
             if g is None:
-                continue
+                raise ValueError(f"missing episodes for {key}")
             starts = g["start"].to_numpy(dtype=np.int64)
             ends = g["end"].to_numpy(dtype=np.int64)
             W = int(key[3])
@@ -80,7 +81,7 @@ def main():
             qs = qs.assign(category=[cats[(int(t), int(b))] for t, b in zip(qs.packet_index, qs.blocks)])
             qs = qs.dropna(subset=["category"])
             for (cat, method, B), sub in qs.groupby(["category", "method", "blocks"]):
-                rows.append(dict(experiment=exp, scenario=key[0], alpha=key[1], repeat=key[2], window=W,
+                rows.append(dict(experiment=exp, scenario=key[0], alpha=key[1], repeat=key[2], seed=key[6], window=W,
                                  total_counters=key[4], workload_params=key[5], blocks=int(B),
                                  method="Naive" if method.startswith("Naive") else "Bound-Aware",
                                  category=cat, n_queries=len(sub), tie_recall=sub.tie_recall.mean()))
@@ -95,7 +96,7 @@ def main():
     agg.to_csv(os.path.join(a.out, "block_boundary_summary.csv"), index=False)
     # Same-run difference (spans - one block), only where a run has both categories.
     w = per_run.pivot_table(index=["experiment", "workload_params", "total_counters", "blocks", "method",
-                                   "alpha", "repeat"], columns="category", values="tie_recall").reset_index()
+                                   "alpha", "repeat", "seed"], columns="category", values="tie_recall").reset_index()
     if {"some_burst_spans_blocks", "all_bursts_in_one_block"} <= set(w.columns):
         w = w.dropna(subset=["some_burst_spans_blocks", "all_bursts_in_one_block"])
         w["diff_pp"] = (w.some_burst_spans_blocks - w.all_bursts_in_one_block) * 100

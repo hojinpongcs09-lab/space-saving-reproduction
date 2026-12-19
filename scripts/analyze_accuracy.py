@@ -28,6 +28,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
+from measurements import read_measurements, CONFIG, RUN, require_unique
 import pandas as pd  # noqa: E402
 
 
@@ -44,9 +45,8 @@ def safe_err(err):
 
 T95 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306,
        9: 2.262, 10: 2.228, 11: 2.201, 12: 2.179, 14: 2.145, 17: 2.110, 26: 2.056}
-RUN_KEY = ["experiment", "scenario", "workload_params", "window", "alpha", "total_counters", "repeat"]
-CONFIG_KEY = ["experiment", "scenario", "workload_params", "window", "alpha", "total_counters",
-              "method_label"]
+RUN_KEY = RUN
+CONFIG_KEY = CONFIG + ["method_label"]
 METRICS = ["tie_recall", "aligned_tie_recall", "nonaligned_tie_recall", "tie_precision",
            "topk_set_valid_rate", "recall", "certification_rate", "order_certification_rate",
            "detection_coverage", "avg_detection_delay_packets", "avg_candidates", "memory_bytes",
@@ -76,6 +76,8 @@ def label(row):
         return "Cumulative"
     if m == "Periodic-Reset-SpaceSaving":
         return "Periodic-Reset"
+    if m not in ("Naive-Block-Merge", "Bound-Aware-Block-Merge"):
+        raise ValueError(f"unknown method: {m}")
     if m == "Naive-Block-Merge":
         return f"Naive B={int(row['blocks'])}"
     return f"Bound-Aware B={int(row['blocks'])}"
@@ -86,6 +88,16 @@ def read_params(run_dir):
     path = os.path.join(run_dir, "accuracy_parameters.txt")
     if os.path.exists(path):
         for line in open(path):
+            if line.startswith("sweep_counters="):
+                counters, windows = line.split(" windows_for_window_sweep=")
+                p["sweep_ms"] = counters.partition("=")[2].split()
+                p["windows"] = windows.split()
+                continue
+            if line.startswith("window_sweep "):
+                continue
+            if line.startswith("counters="):
+                p["counters"] = line.partition("=")[2].split()
+                continue
             for tok in line.split():
                 if "=" in tok:
                     k, v = tok.split("=", 1)
@@ -96,19 +108,22 @@ def read_params(run_dir):
 def load(run_dir):
     frames = []
     for path in sorted(glob.glob(os.path.join(run_dir, "sensitivity", "window_M*.csv"))):
-        frames.append(pd.read_csv(path).assign(experiment="sensitivity", source=path))
+        frames.append(read_measurements(path).assign(experiment="sensitivity", source=path))
     for path in sorted(glob.glob(os.path.join(run_dir, "challenging", "challenging_M*.csv"))):
-        frames.append(pd.read_csv(path).assign(experiment="challenging", source=path))
+        frames.append(read_measurements(path).assign(experiment="challenging", source=path))
     for path in sorted(glob.glob(os.path.join(run_dir, "sweeps", "*", "*.csv"))):
         if ".queries" in path or ".episodes" in path:
             continue
         name = os.path.basename(os.path.dirname(path))
-        frames.append(pd.read_csv(path).assign(experiment=f"sweep:{name}", source=path))
+        frames.append(read_measurements(path).assign(experiment=f"sweep:{name}", source=path))
     if not frames:
         sys.exit("no accuracy CSVs found")
     df = pd.concat(frames, ignore_index=True)
     df["workload_params"] = df["workload_params"].fillna("legacy")
     df["method_label"] = df.apply(label, axis=1)
+    require_unique(df, CONFIG + ["repeat", "method_label"])
+    if (df.query_count <= 0).any() or not df.tie_recall.between(0, 1).all():
+        raise ValueError("invalid query count or recall")
     qc, ac = df["query_count"], df["aligned_query_count"]
     with np.errstate(invalid="ignore", divide="ignore"):
         df["nonaligned_tie_recall"] = np.where(
@@ -126,16 +141,30 @@ def completeness(df, params, out):
 
     n_alpha = len(params.get("alphas", "1,1.5,2").split(","))
     seeds = int(params.get("repeats(seeds)", 3))
-    ms = params.get("counters", "").split(",") if "," in params.get("counters", "") else None
-    n_m = len(df[df.experiment == "sensitivity"].total_counters.unique())
-    for exp, n_sc in (("sensitivity", 4), ("challenging", 5)):
+    budgets = set(map(int, params["counters"]))
+    alphas = set(map(float, params["alphas"].split(",")))
+    for exp, scenarios in (("sensitivity", {"static", "shift", "gradual", "overlap"}),
+                           ("challenging", {"switching", "burst", "neartie", "highcard", "repeated"})):
         sub = df[df.experiment == exp]
-        n_m_exp = len(sub.total_counters.unique())
-        expected = n_m_exp * n_sc * n_alpha * seeds * 8
-        check(f"{exp} rows", len(sub) == expected,
-              f"actual={len(sub)} expected={expected} (M values={sorted(sub.total_counters.unique())}, "
-              f"{n_sc} scenarios x {n_alpha} alphas x {seeds} seeds x 8 methods)")
-    del ms, n_m
+        expected = len(budgets) * len(scenarios) * n_alpha * seeds * len(ORDER)
+        check(f"{exp} rows", len(sub) == expected, f"actual={len(sub)} expected={expected}")
+        check(f"{exp} grid", set(sub.total_counters) == budgets and set(sub.scenario) == scenarios
+              and all((sub[c] == int(params[c])).all() for c in
+                      ("events", "alphabet", "window", "query_interval", "topk"))
+              and not sub.duplicated(["scenario", "alpha", "total_counters", "repeat", "method_label"]).any())
+    check("alpha and repeat grid", set(df.alpha) == alphas and set(df.repeat) == set(range(seeds))
+          and (df.groupby(CONFIG_KEY).size() == seeds).all()
+          and (df.groupby([c for c in CONFIG_KEY if c != "alpha"]).alpha.nunique() == n_alpha).all())
+    sweep_sizes = {"switch_period": 5, "highcard_share": 3, "burst_shape": 12,
+                   "window": 2 * len(params["windows"])}
+    if (df.experiment == "sweep:shift_interval").any():
+        sweep_sizes["shift_interval"] = 6
+    for name, size in sweep_sizes.items():
+        sweep = df[df.experiment == f"sweep:{name}"]
+        counts = sweep.groupby("total_counters").size()
+        check(f"{name} grid", set(counts.index) == set(map(int, params["sweep_ms"]))
+              and (counts == size * n_alpha * seeds * len(ORDER)).all())
+    check("method labels", set(df.method_label) == set(ORDER))
     per_run = df.groupby(RUN_KEY).method_label.nunique()
     check("8 method configs per run", (per_run == 8).all(), f"runs={len(per_run)}")
     check("zero bound violations (all experiments)", (df.bound_violations == 0).all(),
@@ -181,11 +210,12 @@ def paired(df, a_filter, b_label_fn, name):
     b = df[RUN_KEY + ["method_label"] + metrics].rename(
         columns={"method_label": "b_label", **{m: f"{m}_b" for m in metrics}})
     j = a.merge(b, on=RUN_KEY + ["b_label"], how="left", validate="many_to_one")
+    if j.tie_recall_b.isna().any():
+        raise ValueError("unpaired method or different stream")
     for m in metrics:
         j[f"d_{m}_pp"] = (j[m] - j[f"{m}_b"]) * 100.0
     rows = []
-    keys = ["experiment", "scenario", "workload_params", "window", "alpha", "total_counters",
-            "method_label", "b_label"]
+    keys = CONFIG_KEY + ["b_label"]
     for key, sub in j.groupby(keys, dropna=False):
         r = dict(zip(keys, key))
         r["comparison"] = name
@@ -221,21 +251,23 @@ def episode_categories(run_dir):
     for qp in q_paths:
         ep = qp.replace("queries_M", "episodes_M").replace(".queries.csv", ".episodes.csv")
         ep = re.sub(r"\.gz$", "", ep)
-        if not os.path.exists(ep):
+        if not os.path.exists(ep) and "shift_interval" in qp:
             continue
-        q = pd.read_csv(qp)
-        e = pd.read_csv(ep)
+        q = read_measurements(qp)
         q = q[q.scenario.isin(["burst", "switching"])]
+        if q.empty:
+            continue
+        e = read_measurements(ep)
         e = e[e.scenario.isin(["burst", "switching"])]
         if q.empty or e.empty:
             continue
         exp = "challenging" if "/challenging/" in qp else "sweep:" + os.path.basename(os.path.dirname(qp))
-        keys = ["scenario", "alpha", "repeat", "window", "total_counters", "workload_params"]
+        keys = ["scenario", "alpha", "repeat", "window", "total_counters", "workload_params", "seed"]
         ep_groups = {k: g for k, g in e.groupby(keys)}
         for key, qs in q.groupby(keys):
             es = ep_groups.get(key)
             if es is None:
-                continue
+                raise ValueError(f"missing episodes for {key}")
             starts = es["start"].to_numpy()
             ends = es["end"].to_numpy()
             W = int(key[3])
@@ -261,7 +293,7 @@ def episode_categories(run_dir):
             qs = qs.assign(category=qs.packet_index.map(cats))
             qs = qs.assign(method_label=qs.apply(label, axis=1))
             for (cat, ml), sub in qs.groupby(["category", "method_label"]):
-                rows.append(dict(experiment=exp, scenario=key[0], alpha=key[1], repeat=key[2], window=W,
+                rows.append(dict(experiment=exp, scenario=key[0], alpha=key[1], repeat=key[2], seed=key[6], window=W,
                                  total_counters=key[4], workload_params=key[5], category=cat,
                                  method_label=ml, n_queries=len(sub),
                                  tie_recall=sub.tie_recall.mean()))
@@ -480,6 +512,8 @@ def main():
     df = load(a.run_dir)
     df.to_csv(os.path.join(a.out, "runs.csv"), index=False)
     ok = completeness(df, params, a.out)
+    if not ok:
+        sys.exit("incomplete accuracy grid")
     summary = summarize(df)
     summary.to_csv(os.path.join(a.out, "summary_by_config.csv"), index=False)
 

@@ -4,7 +4,7 @@
 #   nonaligned_hotflow_before_reset    : an episode overlaps [t-W, cov_start), the
 #                                        part of the window Periodic-Reset has reset away
 #   nonaligned_no_hotflow_before_reset : otherwise
-# Usage (from SpaceSaving_CountSketch_Integrated/, RUN = official run dir):
+# Usage (from project root, RUN = official run dir):
 #   zcat $RUN/challenging/queries_M*.csv.gz > /tmp/q.csv
 #   awk -F, -f scripts/episode_categories.awk $RUN/challenging/episodes_M*.csv /tmp/q.csv \
 #     | sort -t, -k1,1 -k2,2n -k3,3 -k4,4
@@ -14,11 +14,11 @@
 FNR==1 { next }
 FILENAME ~ /episodes_/ {
   if ($1!="burst" && $1!="switching") next
-  k=$1 SUBSEP ($2+0) SUBSEP $3 SUBSEP $6; n=++ne[k]; es[k,n]=$8; ee[k,n]=$9; next }
+  k=$1 SUBSEP ($2+0) SUBSEP $3 SUBSEP ("s" $4) SUBSEP $5 SUBSEP $6 SUBSEP $7; n=++ne[k]; es[k,n]=$8; ee[k,n]=$9; next }
 {
   if ($1!="burst" && $1!="switching") next
   W=$5; t=$10; rem=t%W; cov=t-(rem?rem:W); ws=t-W
-  k=$1 SUBSEP ($2+0) SUBSEP $3 SUBSEP $6
+  k=$1 SUBSEP ($2+0) SUBSEP $3 SUBSEP ("s" $4) SUBSEP $5 SUBSEP $6 SUBSEP $7
   if (rem==0) cat="aligned"
   else { miss=0; for(i=1;i<=ne[k];i++) if (ee[k,i]>ws && es[k,i]<cov) {miss=1;break}
          cat= miss ? "nonaligned_hotflow_before_reset" : "nonaligned_no_hotflow_before_reset" }

@@ -23,6 +23,7 @@ import re
 import sys
 
 import numpy as np
+from measurements import read_measurements
 import pandas as pd
 
 TIMING = {"update_ms", "query_ms", "runtime_ms"}
@@ -49,7 +50,7 @@ def main():
     for p in sorted(glob.glob(os.path.join(a.run_dir, "sweeps", "shift_interval", "epoch*_M*.csv"))):
         if ".queries" in p:
             continue
-        frames.append(pd.read_csv(p).assign(source=os.path.basename(p)))
+        frames.append(read_measurements(p).assign(source=os.path.basename(p)))
     if not frames:
         sys.exit("no shift_interval CSVs")
     df = pd.concat(frames, ignore_index=True)
@@ -71,11 +72,14 @@ def main():
             summ[c] = summ[c] * 100
     summ.to_csv(os.path.join(a.out, "shift_interval_summary.csv"), index=False)
 
-    run = ["epoch_w", "total_counters", "alpha", "repeat"]
+    run = ["epoch_w", "scenario", "workload_params", "window", "query_interval",
+           "total_counters", "alpha", "repeat", "seed"]
     per = df.set_index(run + ["method_label"])
     rows = []
     for metric in ["tie_recall", "nonaligned_tie_recall"]:
         wide = per[metric].unstack("method_label")
+        if wide.isna().any().any():
+            raise ValueError("incomplete epoch pairs")
         for ml in wide.columns:
             if ml == "Periodic-Reset":
                 continue
@@ -97,7 +101,7 @@ def main():
             lines.append(f"M={m}: reference {offp} missing: consistency check FAILED")
             ok = False
             continue
-        off = pd.read_csv(offp)
+        off = read_measurements(offp)
         off = off[off.scenario == "repeated"].reset_index(drop=True)
         new = df[(df.epoch_w == 1.3) & (df.total_counters == m)].drop(
             columns=["source", "epoch_w", "method_label", "nonaligned_tie_recall"]).reset_index(drop=True)

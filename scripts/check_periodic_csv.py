@@ -1,33 +1,41 @@
 #!/usr/bin/env python3
-"""Check key invariants in a paired periodic-reset/windowed CSV."""
+"""Verify that periodic and block methods process the same query positions."""
 import csv
 import sys
 from pathlib import Path
 
-path = Path(sys.argv[1]) if len(sys.argv)>1 else Path('results/periodic/windowed_with_periodic.csv')
-with path.open(newline='') as f:
-    rows=list(csv.DictReader(f))
-assert rows, 'Empty CSV'
-by_run={}
-for r in rows:
-    key=(r['scenario'],r['alpha'],r['repeat'],r['seed'],r['total_counters'])
-    by_run.setdefault(key,{})[r['method']+((':'+r['blocks']) if int(r['blocks']) else '')]=r
-for key, run in by_run.items():
-    expected={'Cumulative-SpaceSaving','Periodic-Reset-SpaceSaving'}
-    expected|={f'{method}:{b}' for method in ('Naive-Block-Merge','Bound-Aware-Block-Merge') for b in (2,4,8)}
-    assert set(run)==expected, (key, set(run)^expected)
-    periodic=run['Periodic-Reset-SpaceSaving']
-    w=int(periodic['window']); q=int(periodic['query_interval']); n=int(periodic['events'])
-    first=((w+q-1)//q)*q
-    times=range(first,n+1,q)
-    cov=[((t-1)%w+1)/w for t in times]
-    assert len(times)==int(periodic['query_count'])
-    assert abs(float(periodic['observed_window_fraction'])-sum(cov)/len(cov))<1e-7
-    assert int(periodic['aligned_query_count'])==sum(t%w==0 for t in times)
-    assert abs(float(periodic['full_window_query_rate'])-sum(t%w==0 for t in times)/len(times))<1e-7
-    for method, r in run.items():
-        assert int(r['query_count'])==len(times), (key, method)
-        assert int(r['aligned_query_count'])==int(periodic['aligned_query_count'])
-        if method!='Periodic-Reset-SpaceSaving':
-            assert abs(float(r['observed_window_fraction'])-1)<1e-9
-print(f'PASS: {len(rows)} rows, {len(by_run)} paired runs; periodic span and alignment correct')
+
+def check(path):
+    keys = ["scenario", "alpha", "repeat", "seed", "total_counters", "window",
+            "query_interval", "events", "topk", "alphabet"]
+    expected = {("Cumulative-SpaceSaving", 0), ("Periodic-Reset-SpaceSaving", 0)}
+    expected.update((method, b) for method in ("Naive-Block-Merge", "Bound-Aware-Block-Merge")
+                    for b in (2, 4, 8))
+    runs = {}
+    with path.open(newline="") as f:
+        for row in csv.DictReader(f):
+            key = tuple(row[c] for c in keys) + (row.get("workload_params"),)
+            label = row["method"], int(row["blocks"])
+            seen = runs.setdefault(key, set())
+            if label in seen:
+                raise ValueError(f"duplicate row {key}, {label}")
+            seen.add(label)
+            w, q, n = (int(row[c]) for c in ["window", "query_interval", "events"])
+            times = range(((w + q - 1) // q) * q, n + 1, q)
+            aligned = sum(t % w == 0 for t in times)
+            if not times or len(times) != int(row["query_count"]) or aligned != int(row["aligned_query_count"]):
+                raise ValueError(f"inconsistent query count for {key}")
+            coverage = full = 1
+            if label[0] == "Periodic-Reset-SpaceSaving":
+                coverage = sum(((t - 1) % w + 1) / w for t in times) / len(times)
+                full = aligned / len(times)
+            if not (abs(float(row["observed_window_fraction"]) - coverage) < 1e-7
+                    and abs(float(row["full_window_query_rate"]) - full) < 1e-7):
+                raise ValueError(f"incorrect coverage for {key}, {label}")
+    if not runs or any(labels != expected for labels in runs.values()):
+        raise ValueError(f"empty or incomplete method pairs in {path}")
+    print(f"PASS: {len(runs) * len(expected)} rows, {len(runs)} paired runs, periodic span and alignment correct")
+
+
+if __name__ == "__main__":
+    check(Path(sys.argv[1]) if len(sys.argv) > 1 else Path("outputs/windowed/periodic-comparison.csv"))

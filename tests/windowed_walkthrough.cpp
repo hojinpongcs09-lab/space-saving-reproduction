@@ -101,7 +101,7 @@ int main(int argc, char** argv) {
         report << "\nreplacement 在第 8 筆的真實頻率全部為 1，精確 Top-1 以較小 ID 打破平手；其他同頻項目也屬有效答案。"
                << "未見項目以 [0, U_unseen] 驗證。未認證不等於答案錯誤。\n";
         if (argc == 2 && std::string(argv[1]) == "--write-results") {
-            std::ofstream md("results/validation/WALKTHROUGH_ZH.md"), out("results/validation/window_bounds.csv");
+            std::ofstream md("outputs/validation/WALKTHROUGH_ZH.md"), out("outputs/validation/window_bounds.csv");
             require(bool(md) && bool(out), "cannot open result files");
             md << report.str(); out << csv.str(); md.flush(); out.flush();
             require(bool(md) && bool(out), "result write failed");

@@ -90,9 +90,9 @@ inline bool is_challenging(const std::string& s) {
 // factor sweeps override exactly one or two of them (documented in advance).
 struct ChallengingParams {
     // switching: every switching_period_w*W packets a fresh set of hot IDs
-    // (default k/2) takes switching_share of traffic. 0.75W is not a multiple
-    // of W or of W/8, so switches fall at varying phases relative to resets
-    // and block boundaries.
+    // (default k/2) takes switching_share of traffic. At 0.75W every switch
+    // aligns with B=4 and B=8 boundaries, but only alternate switches align
+    // with B=2. Every fourth switch coincides with a periodic reset.
     double switching_period_w = 0.75;
     double switching_share = 0.20;
     std::size_t switching_hot_ids = 0;        // 0 -> max(1, k/2)

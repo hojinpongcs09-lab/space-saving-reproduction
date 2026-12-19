@@ -1,3 +1,5 @@
+#include "workloads.hpp"
+#include "experiment_options.hpp"
 #include "topk_metrics.hpp"
 #include "count_sketch.hpp"
 #include "space_saving.hpp"
@@ -32,18 +34,12 @@ struct Options {
     std::string ss_budget="theory", stream_order="iid";
     std::uint64_t seed=2026;
     std::vector<double> alphas{0,.5,1,1.5,2,2.5,3};
-    std::string output="results/figure6_comparison.csv";
+    std::string output="outputs/figure6_comparison.csv";
     bool validate=false;
     bool ss_budget_comparison=false;
     bool ss_budget_sweep=false;
 };
-std::size_t positive(const std::string& s) {
-    std::size_t end=0;
-    auto v=std::stoull(s,&end);
-    if(end!=s.size()||v==0||v>std::numeric_limits<std::size_t>::max())
-        throw std::invalid_argument("expected positive integer: "+s);
-    return static_cast<std::size_t>(v);
-}
+using experiment::positive;
 Options parse(int argc,char** argv) {
     Options o;
     for(int i=1;i<argc;i++) {
@@ -92,19 +88,14 @@ and platform malloc live heap delta (not peak RSS).
         else if(key=="--cs-depth")o.cs_depth=positive(v);
         else if(key=="--repeats")o.repeats=positive(v);
         else if(key=="--cs-delta")o.cs_delta=std::stod(v);
-        else if(key=="--seed")o.seed=std::stoull(v);
+        else if(key=="--seed")o.seed=experiment::unsigned_integer(v);
         else if(key=="--output")o.output=v;
         else if(key=="--ss-budget")o.ss_budget=v;
         else if(key=="--stream-order")o.stream_order=v;
-        else if(key=="--alphas") {
-            o.alphas.clear();std::stringstream ss(v);std::string tok;
-            while(std::getline(ss,tok,',')) {
-                std::size_t end=0;double a=std::stod(tok,&end);
-                if(end!=tok.size()||!std::isfinite(a)||a<0)throw std::invalid_argument("bad alpha");
-                o.alphas.push_back(a);
-            }
-        } else throw std::invalid_argument("unknown option "+key);
+        else if (key == "--alphas") o.alphas = experiment::alphas(v);
+        else throw std::invalid_argument("unknown option "+key);
     }
+    if (o.ss_budget_sweep && o.ss_budget_comparison) throw std::invalid_argument("choose one budget experiment");
     if(o.ss_budget!="fixed"&&o.ss_budget!="theory")throw std::invalid_argument("ss-budget: theory|fixed");
     if(o.stream_order!="iid"&&o.stream_order!="sorted"&&o.stream_order!="shuffled")
         throw std::invalid_argument("stream-order: iid|sorted|shuffled");
@@ -119,38 +110,6 @@ and platform malloc live heap delta (not peak RSS).
     return o;
 }
 
-// The *normalized* Zipf PMF p(r)=r^{-alpha}/sum_{j=1}^A j^{-alpha},
-// sampled IID by Vose's alias table. Elements are labeled by frequency rank.
-class ZipfSampler {
-public:
-    ZipfSampler(std::size_t a,double alpha):prob_(a),alias_(a) {
-        std::vector<long double> w(a),scaled(a);
-        long double s=0;
-        for(std::size_t i=0;i<a;i++) {w[i]=std::pow((long double)(i+1),-alpha);s+=w[i];}
-        std::vector<std::size_t> small,large;
-        for(std::size_t i=0;i<a;i++){
-            scaled[i]=w[i]*a/s;
-            if(scaled[i]<1)small.push_back(i);else large.push_back(i);
-        }
-        while(!small.empty()&&!large.empty()){
-            auto lo=small.back();small.pop_back();
-            auto hi=large.back();large.pop_back();
-            prob_[lo]=(double)scaled[lo];alias_[lo]=(std::uint32_t)hi;
-            scaled[hi]+=scaled[lo]-1;
-            if(scaled[hi]<1)small.push_back(hi);else large.push_back(hi);
-        }
-        for(auto i:large){prob_[i]=1;alias_[i]=(std::uint32_t)i;}
-        for(auto i:small){prob_[i]=1;alias_[i]=(std::uint32_t)i;}
-    }
-    std::uint32_t sample(std::mt19937_64& rng)const {
-        auto i=std::uniform_int_distribution<std::size_t>(0,prob_.size()-1)(rng);
-        auto u=std::generate_canonical<double,53>(rng);
-        return (std::uint32_t)((u<prob_[i]?i:alias_[i])+1);
-    }
-private:
-    std::vector<double> prob_;
-    std::vector<std::uint32_t> alias_;
-};
 long double harmonic(std::size_t a,double alpha) {
     long double h=0;
     for(std::size_t i=1;i<=a;i++) h+=std::pow((long double)i,-alpha);
@@ -281,9 +240,9 @@ int main(int argc,char** argv) {
         for(std::size_t ai=0;ai<o.alphas.size();ai++){
             const double alpha=o.alphas[ai];
             const auto budget=ss_budget(o,alpha);
-            ZipfSampler sampler(o.alphabet,alpha);
+            workloads::ZipfSampler sampler(o.alphabet, alpha, 0);
             for(std::size_t rep=0;rep<o.repeats;rep++){
-                const std::uint64_t seed=o.seed+ai*1000003ULL+rep*1009ULL;
+                const std::uint64_t seed=workloads::base_seed(o.seed, ai, rep);
                 std::mt19937_64 rng(seed);
                 std::vector<std::uint32_t> data(o.events);
                 std::vector<std::uint64_t> truth(o.alphabet+1,0);
@@ -359,6 +318,8 @@ int main(int argc,char** argv) {
                          <<"B heap="<<cs.allocator_live_delta_bytes<<"B\n";
             }
         }
+        f.close();
+        if (!f) throw std::runtime_error("failed writing CSV");
         std::cout<<"Saved "<<o.output<<"\n";
     } catch(const std::exception& e) {
         std::cerr<<"ERROR: "<<e.what()<<"\n";return 1;

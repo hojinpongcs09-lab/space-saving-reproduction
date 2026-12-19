@@ -34,6 +34,7 @@ import os
 import sys
 
 import numpy as np
+from measurements import read_measurements
 import pandas as pd
 
 KEYS = ["5tuple", "src"]
@@ -81,7 +82,7 @@ def main():
     files = sorted(glob.glob(os.path.join(a.runs, "*.csv")))
     if not files:
         sys.exit(f"no CSV files in {a.runs}")
-    d = pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
+    d = pd.concat([read_measurements(f) for f in files], ignore_index=True)
     if (d.scenario != "trace").any():
         problems.append("non-trace rows in the input")
     kv = d.workload_params.str.extract(r"key=([^;]+);segment=(\d+)")
@@ -163,7 +164,7 @@ def main():
                  f"if every job completed")
 
     # ---- trace description ------------------------------------------------------
-    st = pd.read_csv(a.stats)
+    st = read_measurements(a.stats)
     st.to_csv(os.path.join(a.out, "trace_segments.csv"), index=False)
     full_st = st[st.segment.astype(str) != "partial"]
     have = set(zip(full_st.segment.astype(int), full_st.key))

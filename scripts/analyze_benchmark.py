@@ -19,6 +19,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
+from measurements import read_measurements, require_unique
 import pandas as pd  # noqa: E402
 
 
@@ -42,9 +43,47 @@ def q(x, p):
     return float(np.percentile(x, p)) if len(x) else float("nan")
 
 
+def validate_grid(updates, queries, params_path):
+    """Check the declared design, including streams absent from both CSVs."""
+    with open(params_path) as f:
+        p = dict(line.strip().split("=", 1) for line in f if "=" in line)
+    u = updates[updates["round"] > 0]
+    qd = queries[queries["round"] > 0]
+    modes = {"batch", "per-packet"} if p["timer"] == "both" else {p["timer"]}
+    grid = {
+        "scenario": set(p["scenarios"].split(",")),
+        "alpha": set(map(float, p["alphas"].split())),
+        "repeat": set(range(int(p["repeats"]))),
+        "total_counters": set(map(int, p["counters"].split())),
+        "method": set(p["methods"].split()),
+        "round": set(range(1, int(p["rounds"]) + 1)),
+        "timer_mode": modes,
+    }
+    require_unique(u, list(grid))
+    if len(u) != np.prod([len(v) for v in grid.values()]) or any(
+            set(u[k]) != values for k, values in grid.items()):
+        raise ValueError("incomplete benchmark update grid")
+    if (u.groupby(["scenario", "alpha", "repeat"]).seed.nunique() != 1).any():
+        raise ValueError("benchmark methods did not replay the same stream")
+    keys = [k for k in grid if k != "timer_mode"] + ["seed", "blocks"]
+    require_unique(qd, keys + ["query_index", "op"])
+    expected = u[u.timer_mode == "batch"][keys].copy()
+    expected["op"] = [["naive", "merge_rank", "bound"] if b else ["topk"] for b in expected.blocks]
+    expected = expected.explode("op")
+    counts = qd.groupby(keys + ["op"]).size().reset_index(name="count")
+    paired = expected.merge(counts, on=keys + ["op"], how="outer", indicator=True, validate="one_to_one")
+    n = int(p["query_points"])
+    interval = int(p["query_interval"])
+    first = (int(p["window"]) + interval - 1) // interval * interval
+    if not ((paired._merge == "both").all() and (paired["count"] == n).all()
+            and qd.query_index.between(0, n - 1).all()
+            and (qd.packet_index == first + interval * qd.query_index).all()):
+        raise ValueError("incomplete or unpaired benchmark queries")
+
+
 def update_tables(u, out):
     u = u[u["round"] >= 1]
-    cfg = ["scenario", "alpha", "repeat", "total_counters", "method", "blocks", "timer_mode"]
+    cfg = ["scenario", "alpha", "repeat", "seed", "total_counters", "method", "blocks", "timer_mode"]
     per_seed = u.groupby(cfg).agg(n_rounds=("ns_per_packet", "size"), ns_mean=("ns_per_packet", "mean"),
                                   ns_sd_round=("ns_per_packet", "std"), mpps_mean=("mpps", "mean"),
                                   update_ms_total_mean=("update_ns_total", lambda v: v.mean() / 1e6)).reset_index()
@@ -64,7 +103,7 @@ def update_tables(u, out):
     overall.to_csv(os.path.join(out, "update_overall_pooled.csv"), index=False)
 
     # Timer overhead: per-packet clock minus batch, same stream/method/round.
-    key = ["scenario", "alpha", "repeat", "total_counters", "method", "round"]
+    key = ["scenario", "alpha", "repeat", "seed", "total_counters", "method", "round"]
     piv = u.pivot_table(index=key, columns="timer_mode", values="ns_per_packet").reset_index()
     if {"batch", "per-packet"} <= set(piv.columns):
         piv["overhead_ns"] = piv["per-packet"] - piv["batch"]
@@ -101,7 +140,7 @@ def per_packet_check(u):
     batch checksum does (batch replays always query); it is reported for
     information only. Checksums are compared as exact strings (uint64).
     """
-    key = ["scenario", "alpha", "repeat", "total_counters", "method", "round"]
+    key = ["scenario", "alpha", "repeat", "seed", "total_counters", "method", "round"]
     pp = u[u.timer_mode == "per-packet"]
     if pp.empty:
         return {"status": "none"}
@@ -109,7 +148,7 @@ def per_packet_check(u):
     legacy = bool((pp.checksum == pp.packets.astype(str)).all() and
                   not (b.checksum == b.packets.astype(str)).any())
     m = b[key + ["checksum"]].merge(pp[key + ["checksum"]], on=key, how="outer",
-                                    suffixes=("_b", "_p"), indicator=True)
+                                    suffixes=("_b", "_p"), indicator=True, validate="one_to_one")
     both = m[m._merge == "both"]
     r = {"status": "legacy" if legacy else "checked", "pairs": len(both),
          "match": int((both.checksum_b == both.checksum_p).sum()),
@@ -126,7 +165,7 @@ def update_paired(per_seed, out):
     pairs of each M. Pairs: every method vs Cumulative, and each Block vs
     Periodic-Reset. Written to update_paired.csv."""
     b = per_seed[per_seed.timer_mode == "batch"]
-    pv = b.pivot_table(index=["scenario", "alpha", "repeat", "total_counters"], columns="method",
+    pv = b.pivot_table(index=["scenario", "alpha", "repeat", "seed", "total_counters"], columns="method",
                        values="ns_mean")
     rows = []
     comps = [(x, "Cumulative") for x in METHOD_ORDER[1:]] + [(x, "Periodic") for x in METHOD_ORDER[2:]]
@@ -181,7 +220,7 @@ def per_packet_line(r):
 def query_tables(qd, out):
     qd = qd[qd["round"] >= 1].copy()
     qd["op_label"] = qd.method + ":" + qd.op
-    run = ["scenario", "alpha", "repeat", "total_counters", "method", "blocks", "op", "round"]
+    run = ["scenario", "alpha", "repeat", "seed", "total_counters", "method", "blocks", "op", "round"]
     per_run = qd.groupby(run).agg(n_queries=("ns", "size"), total_ms=("ns", lambda v: v.sum() / 1e6),
                                   mean_us=("ns", lambda v: v.mean() / 1e3)).reset_index()
     per_seed = per_run.groupby(run[:-1]).agg(total_ms_mean=("total_ms", "mean"),
@@ -219,8 +258,8 @@ def query_tables(qd, out):
 
     # Derived certification + selection cost: bound - merge_rank on the same state.
     blk = qd[qd.blocks > 0]
-    inst = ["scenario", "alpha", "repeat", "total_counters", "method", "blocks", "round", "query_index"]
-    p = blk.pivot_table(index=inst, columns="op", values="ns").reset_index()
+    inst = ["scenario", "alpha", "repeat", "seed", "total_counters", "method", "blocks", "round", "query_index", "packet_index"]
+    p = blk.pivot(index=inst, columns="op", values="ns").reset_index()
     if {"bound", "merge_rank", "naive"} <= set(p.columns):
         p["cert_select_us"] = (p["bound"] - p["merge_rank"]) / 1e3
         p["bound_minus_naive_us"] = (p["bound"] - p["naive"]) / 1e3
@@ -232,6 +271,7 @@ def query_tables(qd, out):
             cert_select_median_us=("cert_select_us", "median"),
             bound_minus_naive_median_us=("bound_minus_naive_us", "median"),
             bound_over_naive_median=("bound_over_naive", "median")).reset_index()
+        dec["ratio_of_medians"] = dec.bound_median_us / dec.naive_median_us
         dec.to_csv(os.path.join(out, "query_decomposition.csv"), index=False)
     else:
         dec = pd.DataFrame()
@@ -243,7 +283,7 @@ def query_tables(qd, out):
 def memory_tables(run_dir, u, out):
     rows = []
     for path in glob.glob(os.path.join(run_dir, "benchmark", "memory", "*", "update_raw.csv")):
-        m = pd.read_csv(path)
+        m = read_measurements(path)
         m = m[m.timer_mode == "batch"]
         for _, r in m.iterrows():
             rows.append(dict(method=r.method, blocks=r.blocks, total_counters=r.total_counters,
@@ -264,21 +304,21 @@ def instrumented_tables(run_dir, per_seed_u, qtot_seed, out):
     paths = sorted(glob.glob(os.path.join(run_dir, "benchmark", "instrumented", "round_*.csv")))
     if not paths:
         return pd.DataFrame()
-    frames = [pd.read_csv(p).assign(round=i + 1) for i, p in enumerate(paths)]
+    frames = [read_measurements(p).assign(round=i + 1) for i, p in enumerate(paths)]
     ins = pd.concat(frames, ignore_index=True)
     ins = ins[ins.method != "Bound-Aware-Block-Merge"].copy()   # shared update path with Naive
     ins["bench_method"] = ins.apply(
         lambda r: {"Cumulative-SpaceSaving": "Cumulative", "Periodic-Reset-SpaceSaving": "Periodic"}.get(
             r.method, f"Block{int(r.blocks)}"), axis=1)
     ins["ns_per_packet"] = ins.update_ms * 1e6 / ins.events
-    g = ins.groupby(["scenario", "alpha", "repeat", "total_counters", "bench_method"]).agg(
+    g = ins.groupby(["scenario", "alpha", "repeat", "seed", "total_counters", "bench_method"]).agg(
         instrumented_ns=("ns_per_packet", "mean"), instrumented_sd_round=("ns_per_packet", "std"),
         n_rounds=("ns_per_packet", "size")).reset_index()
-    b = per_seed_u.pivot_table(index=["scenario", "alpha", "repeat", "total_counters", "method"],
+    b = per_seed_u.pivot_table(index=["scenario", "alpha", "repeat", "seed", "total_counters", "method"],
                                columns="timer_mode", values="ns_mean").reset_index()
     b = b.rename(columns={"method": "bench_method", "batch": "independent_batch_ns",
                           "per-packet": "independent_per_packet_ns"})
-    j = g.merge(b, on=["scenario", "alpha", "repeat", "total_counters", "bench_method"], how="inner")
+    j = g.merge(b, on=["scenario", "alpha", "repeat", "seed", "total_counters", "bench_method"], how="inner", validate="one_to_one")
     j.to_csv(os.path.join(out, "instrumented_vs_batch_per_seed.csv"), index=False)
     s = j.groupby(["scenario", "total_counters", "bench_method"]).agg(
         n_seed_alpha=("instrumented_ns", "size"), instrumented_ns=("instrumented_ns", "mean"),
@@ -400,18 +440,19 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     # checksum is a uint64: read as text so it is compared exactly.
-    u = pd.read_csv(os.path.join(a.run_dir, "benchmark", "main", "update_raw.csv"), dtype={"checksum": str})
+    u = read_measurements(os.path.join(a.run_dir, "benchmark", "main", "update_raw.csv"))
     qpath = os.path.join(a.run_dir, "benchmark", "main", "query_raw.csv")
     if not os.path.exists(qpath) and os.path.exists(qpath + ".gz"):
         qpath += ".gz"   # compressed for the repository (see COMPRESSED_FILES.txt)
-    qd = pd.read_csv(qpath)
+    qd = read_measurements(qpath)
+    validate_grid(u, qd, os.path.join(a.run_dir, "benchmark", "main", "run_parameters.txt"))
     per_seed, summ, overall, tov, order, checks_ok, cpus, pp_check = update_tables(u, a.out)
     tot, lat, lat_all, dec = query_tables(qd, a.out)
     pb, mem = memory_tables(a.run_dir, u, a.out)
     inst = instrumented_tables(a.run_dir, per_seed, tot, a.out)
     paired = update_paired(per_seed, a.out)
     qvu = query_vs_update(a.run_dir, overall, lat_all, a.out)
-    acc = pd.read_csv(a.accuracy_summary) if a.accuracy_summary and os.path.exists(a.accuracy_summary) else None
+    acc = read_measurements(a.accuracy_summary) if a.accuracy_summary and os.path.exists(a.accuracy_summary) else None
     plots(summ, lat, inst, acc, a.out)
     n_rounds = int(u[u["round"] >= 1]["round"].nunique())
     lines = ["# Generated benchmark tables", "",

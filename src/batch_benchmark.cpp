@@ -1,3 +1,4 @@
+#include "experiment_options.hpp"
 // Independent update/query benchmark for the recent Top-k methods.
 //
 // Differences from windowed_experiment.cpp's instrumented timing:
@@ -88,23 +89,23 @@ struct Options {
     std::uint64_t order_seed = 777;
     std::string timer = "both";       // batch | per-packet | both
     bool warmup = true;
-    std::string output_dir = "results/benchmark";
+    std::string output_dir = "outputs/benchmark";
 };
 
 std::vector<std::string> split(const std::string& v) {
     std::vector<std::string> out;
     std::stringstream ss(v);
     std::string t;
-    while (std::getline(ss, t, ',')) if (!t.empty()) out.push_back(t);
+    if (v.empty() || v.back() == ',') throw std::invalid_argument("incomplete list");
+    while (std::getline(ss, t, ',')) {
+        if (t.empty() || std::find(out.begin(), out.end(), t) != out.end())
+            throw std::invalid_argument("empty or duplicate list item");
+        out.push_back(t);
+    }
     return out;
 }
 
-std::size_t positive(const std::string& v) {
-    std::size_t end = 0;
-    const auto x = std::stoull(v, &end);
-    if (end != v.size() || x == 0) throw std::invalid_argument("expected positive integer: " + v);
-    return static_cast<std::size_t>(x);
-}
+using experiment::positive;
 
 Options parse(int argc, char** argv) {
     Options o;
@@ -136,13 +137,13 @@ Options parse(int argc, char** argv) {
         else if (key == "--topk") o.topk = positive(v);
         else if (key == "--query-interval") o.query_interval = positive(v);
         else if (key == "--counters") { o.counters.clear(); for (auto& t : split(v)) o.counters.push_back(positive(t)); }
-        else if (key == "--alphas") { o.alphas.clear(); for (auto& t : split(v)) o.alphas.push_back(std::stod(t)); }
+        else if (key == "--alphas") o.alphas = experiment::alphas(v);
         else if (key == "--scenarios") o.scenarios = v;
         else if (key == "--methods") o.methods = split(v);
         else if (key == "--repeats") o.repeats = positive(v);
         else if (key == "--rounds") o.rounds = positive(v);
-        else if (key == "--seed") o.seed = std::stoull(v);
-        else if (key == "--order-seed") o.order_seed = std::stoull(v);
+        else if (key == "--seed") o.seed = experiment::unsigned_integer(v);
+        else if (key == "--order-seed") o.order_seed = experiment::unsigned_integer(v);
         else if (key == "--timer") o.timer = v;
         else if (key == "--output-dir") o.output_dir = v;
         else throw std::invalid_argument("unknown option: " + key);
@@ -152,7 +153,7 @@ Options parse(int argc, char** argv) {
     for (const auto& m : o.methods)
         if (m != "Cumulative" && m != "Periodic" && m != "Block2" && m != "Block4" && m != "Block8")
             throw std::invalid_argument("unknown method: " + m);
-    if (o.events < o.window || o.alphabet < 2 || o.alphabet % 2) throw std::invalid_argument("bad sizes");
+    if (o.events / o.query_interval * o.query_interval < o.window || o.alphabet >= UINT32_MAX || o.topk > o.alphabet || o.alphabet < 2 || o.alphabet % 2) throw std::invalid_argument("bad sizes");
     for (auto m : o.counters) {
         if (m < o.topk) throw std::invalid_argument("counters must be >= topk");
         for (std::size_t b : {2, 4, 8})
@@ -402,6 +403,7 @@ int main(int argc, char** argv) {
         w.update << std::setprecision(10);
         {
             std::ofstream params(o.output_dir + "/run_parameters.txt");
+            params.exceptions(std::ios::badbit | std::ios::failbit);
             params << "events=" << o.events << "\nalphabet=" << o.alphabet << "\nwindow=" << o.window
                    << "\ntopk=" << o.topk << "\nquery_interval=" << o.query_interval
                    << "\nquery_points=" << qpoints.size() << "\nscenarios=" << o.scenarios
@@ -444,6 +446,9 @@ int main(int argc, char** argv) {
                 }
             }
         }
+        w.update.close();
+        w.query.close();
+        if (!w.update || !w.query) throw std::runtime_error("failed writing benchmark output");
         std::cout << "sink=" << g_sink << "\n";
     } catch (const std::exception& e) {
         std::cerr << "ERROR: " << e.what() << "\n";
