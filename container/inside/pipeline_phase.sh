@@ -51,10 +51,7 @@ for m in $MS; do
 done
 log "running $n phase jobs with $JOBS workers"
 : > "$OUT/logs/phase_failed_jobs.txt"; export FAILED_LIST="$OUT/logs/phase_failed_jobs.txt"
-set +e
-find "$jobs_dir" -name 'job_*.sh' -print0 | sort -z | \
-  xargs -0 -P "$JOBS" -n 1 bash -c 'bash "$1" || echo "$1" >> "$FAILED_LIST"' _
-set -e
+run_jobs || { log "job pipeline failed, see $FAILED_LIST"; exit 1; }
 [[ -s "$OUT/logs/phase_failed_jobs.txt" ]] && { log "FAILED jobs: $(wc -l < "$OUT/logs/phase_failed_jobs.txt")"; exit 1; }
 gzip -9 -n "$dir"/*.queries.csv
 

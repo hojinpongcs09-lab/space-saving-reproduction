@@ -1,90 +1,20 @@
-# Container environment
+# Linux Docker 實驗
 
-Two uses, one `Dockerfile` (targets `bench` and `dev`), both on the existing
-rootful Docker of the host. The scripts never use `sudo`, never mount the
-Docker socket, never use `--privileged`, `--network host` or `--pid host`,
-and never prune or modify other images, containers or volumes.
-
-CPU topology of this host (read with `lscpu -e`, recorded per run):
-P-cores = logical CPUs 0–15 (8 cores × 2 SMT threads; CPUs 8–11 are the two
-5.0 GHz favoured cores), E-cores = 16–19. Defaults: development / accuracy
-containers use CPUs 0–7 (4 P-cores); the benchmark uses one whole P-core
-(CPUs 10,11) and pins the measured process to CPU 10. Override with the
-options shown by `--help` if the host differs.
-
-## 1. Development container (Claude Code inside)
+在 repository 根目錄使用一般使用者帳號、完整 Git 歷史、Python 3、Bash、GNU coreutils、tar、git、util-linux 與本機 Docker Engine（cgroup v2、可使用 cpuset、memory 與 pids 控制器）。建置映像需要網路，實驗容器無網路、無 capabilities、禁止提升權限，唯讀根檔案系統及來源，暫存建置在 tmpfs。首輪建置後可加 `--reuse-image` 使用現有 `sdnfv-ss-bench:latest`，每次記錄實際 image ID。Debian 基底固定 digest，apt 套件版本記於 verify 階段。
 
 ```sh
-cd ~/Desktop/space-saving-reproduction
-SpaceSaving_CountSketch_Integrated/container/dev.sh            # shell
-SpaceSaving_CountSketch_Integrated/container/dev.sh claude     # Claude Code directly
+container/run_experiments.sh --check --quick
+container/run_experiments.sh --quick
+container/run_experiments.sh --stages verify,accuracy,benchmark,supplementary,phase,analysis
+container/run_experiments.sh --stages verify,benchmark,analysis
+# 有本機 MAWI 才加入 trace
+container/run_experiments.sh --stages verify,accuracy,benchmark,supplementary,phase,trace,analysis
 ```
 
-* mounts only this repository read-write at `/workspace/space-saving-reproduction`
-  (no home directory, SSH keys or Docker socket → it cannot push and cannot
-  control Docker); refuses to start unless the branch is
-  `research/bare-metal-container-experiments`;
-* non-root (your uid), `--cap-drop ALL`, `no-new-privileges`, read-only root
-  filesystem, `/tmp` tmpfs; CPUs 0–7, 12 GiB RAM without extra swap,
-  1024 PIDs;
-* normal outbound network (needed for the Claude API). Login state is kept in
-  the named volume `sdnfv-dev-home`; `ANTHROPIC_API_KEY`, if set in your shell,
-  is passed as an environment variable only.
-
-## 2. Official experiments (run on the host by you)
-
-```sh
-cd ~/Desktop/space-saving-reproduction
-SpaceSaving_CountSketch_Integrated/container/run_experiments.sh --quick   # minutes: checks the pipeline
-SpaceSaving_CountSketch_Integrated/container/run_experiments.sh           # full run (hours)
-```
-
-Each call creates a new
-`SpaceSaving_CountSketch_Integrated/results/native-container/<UTC date>/<run-id>/`
-and refuses to overwrite. It requires a clean working tree on the research
-branch (`--allow-dirty` permits changes to tracked files and records them as
-`host/git_diff.patch`; untracked files are always refused and listed). The
-host writes a source snapshot to the run's `.inputs/source.tar` (gitignored,
-sha256 in `host/source_snapshot.sha256`): `git archive HEAD` of this project
-without `results/`, or with `--allow-dirty` the tracked files of the working
-tree. The stages build from that snapshot unpacked in `/work/src`, so ignored
-and untracked files never reach a build. Stages, each a fresh `--rm --network
-none` container with the project mounted read-only at `/source`, results at
-`/results`, builds in a tmpfs:
-
-1. `verify` – records environment and checks cpuset, `memory.max`,
-   `memory.swap.max`, `pids.max`, non-root, `CapEff=0`, `NoNewPrivs=1`, no
-   network interfaces except `lo`, read-only source/root. Then two
-   throw-away probes prove enforcement (768 MiB allocation under a 256 MiB
-   limit must be OOM-killed; forking 200 processes under `--pids-limit 64`
-   must fail).
-2. `accuracy` – build, `make test` (all unit/regression/property tests),
-   regression of the pre-change binary (`cabdc85`) vs. this branch,
-   small validation of all nine workloads, Periodic-Reset counter
-   sensitivity (6 M), challenging main grid (6 M), factor sweeps.
-3. `benchmark` – serial and pinned: batch benchmark, memory probe,
-   3 rounds of the original instrumented timing.
-4. `analysis` – statistics, completeness checks, plots.
-
-Finally `MANIFEST.sha256` lists every result file. During the benchmark
-stage keep the development container idle.
-
-## Resources and rollback
-
-Created on the host: images `sdnfv-ss-bench:latest`, `sdnfv-ss-dev:latest`
-(+ the pinned Debian base layer), the volume `sdnfv-dev-home`, and result
-directories under `results/native-container/`. Remove with:
-
-```sh
-docker rmi sdnfv-ss-bench:latest sdnfv-ss-dev:latest
-docker volume rm sdnfv-dev-home
-```
-
-## Limits of this isolation
-
-Rootful Docker: a container escape would yield root on the host. The
-mitigations above (non-root user, no capabilities, no-new-privileges,
-default seccomp and AppArmor profiles, no socket) reduce but do not remove
-that risk. The development container has outbound network access. The
-cgroup limits bound CPU set, memory and PIDs; disk I/O and L3/memory
-bandwidth are shared with the host.
+- Quick 只做流程驗證，縮小 N、W、M、重複數和計時輪次。預設階段為 verify、accuracy、benchmark、analysis。完整七階段原機約 15 分鐘，其他機器耗時會變。verify 會在拋棄式容器內測試記憶體與 PID 上限，預期記憶體探針被終止。
+- accuracy 包含原四情境、五種挑戰負載、四組 sweep，並從歷史 commit `cabdc85` 的原路徑建置對照程式。淺層 clone 請先執行 `git fetch --unshallow`。supplementary 與 phase 使用同一 run 的 accuracy，單獨執行時需加 `--official outputs/native-container/<日期>/<含 accuracy 的 run>`。trace 讀取[指定 MAWI 檔案](../docs/REAL_TRACE.md)，轉換的 ID 不寫回主機。
+- benchmark 固定單一 CPU 依序重播，每個正式設定先暖機，再測五輪。請減少其他工作並記錄同一實體核心上的 SMT 負載。分析使用 batch 欄位，accuracy 的逐筆計時無法替代。
+- `--check` 只檢查 Git、輸入、CPU 與 RAM，實際 Docker 限制由 verify 階段確認。portable 預設根據 Linux affinity 選至多四個實體核心各一執行緒，benchmark 選第一個可用 CPU 及其可用 SMT siblings，程序固定於其中一個。兩階段不並行。Quick 預設 2 workers、2 GiB，full 至多 4 workers、accuracy 4 GiB、benchmark 2 GiB。請預留 OS 空間，可用單核與 `--jobs 1`，記憶體不足時減少平行度。
+- 例如 `--accuracy-cpus 2-3 --bench-cpus 2 --bench-pin 2 --jobs 2 --memory-gib 3`，CPU 編號先用 `lscpu -e=CPU,CORE,SOCKET` 和 `taskset -pc $$` 確認。`--profile original` 選 0–7、6 workers、10 GiB，benchmark 10,11（須同一核心的完整 SMT 組）、pin 10、4 GiB。即使使用此 profile，新結果仍屬本機量測。
+- 可在任意乾淨分支或 detached HEAD 執行本版腳本。預設拒絕未提交變更。`--allow-dirty` 只放行已追蹤的變更並存 patch，未追蹤檔案仍會被拒絕。每次以 UTC 時間及 HEAD 建立獨立的 `outputs/native-container/<日期>/<run-id>/`，同名即停止。
+- `run_info.txt`、`host/`、`env/`、`.inputs/`、各階段 parameters、原始 CSV、`analysis/`、`MANIFEST.sha256` 提供追溯資訊。進入 run 目錄執行 `sha256sum -c MANIFEST.sha256`。來源快照另記於 `host/source_snapshot.sha256`。本機紀錄可能包含環境與 patch，請勿直接公開。

@@ -2,7 +2,7 @@
 # Supplementary run (amendments A3/A4 in docs/CHALLENGING_WORKLOADS.md).
 # Reference accuracy run (see reference_run in common.sh): the accuracy stage
 # of this same run, which run_experiments.sh always runs before this stage, or
-# a run given with --official (read-only from /source/results/...). Writes
+# a run given with --official (read-only from /reference). Writes
 # only to this run's /results.
 #  * A3: shift-interval sweep; its epoch 1.3 rows must reproduce the reference
 #    run's challenging `repeated` rows.
@@ -48,10 +48,7 @@ for e in $EPOCHS; do for m in $MS; do
 done; done
 log "running $n shift-interval jobs with $JOBS workers"
 : > "$OUT/logs/supplementary_failed_jobs.txt"; export FAILED_LIST="$OUT/logs/supplementary_failed_jobs.txt"
-set +e
-find "$jobs_dir" -name 'job_*.sh' -print0 | sort -z | \
-  xargs -0 -P "$JOBS" -n 1 bash -c 'bash "$1" || echo "$1" >> "$FAILED_LIST"' _
-set -e
+run_jobs || { log "job pipeline failed, see $FAILED_LIST"; exit 1; }
 [[ -s "$OUT/logs/supplementary_failed_jobs.txt" ]] && { log "FAILED jobs: $(wc -l < "$OUT/logs/supplementary_failed_jobs.txt")"; exit 1; }
 gzip -9 "$dir"/*.queries.csv
 

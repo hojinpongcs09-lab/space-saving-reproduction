@@ -7,7 +7,7 @@
 #     /results or data/); per-segment statistics go to /results
 #  4. windowed_experiment --trace-file for 2 keys x segments x M, --validate
 #  5. scripts/analyze_trace.py
-# The trace is read in place from the read-only /source mount.
+# The trace is read in place from the read-only /mawi mount.
 # Usage: pipeline_trace.sh [full|quick]
 PIPELINE=pipeline_trace
 source "$(dirname "$0")/common.sh"
@@ -74,10 +74,7 @@ for key in $KEYS; do for i in $(seq 1 "$nseg"); do for m in $MS; do
 done; done; done
 log "running $n trace jobs with $JOBS workers"
 : > "$OUT/logs/trace_failed_jobs.txt"; export FAILED_LIST="$OUT/logs/trace_failed_jobs.txt"
-set +e
-find "$jobs_dir" -name 'job_*.sh' -print0 | sort -z | \
-  xargs -0 -P "$JOBS" -n 1 bash -c 'bash "$1" || echo "$1" >> "$FAILED_LIST"' _
-set -e
+run_jobs || { log "job pipeline failed, see $FAILED_LIST"; exit 1; }
 [[ -s "$OUT/logs/trace_failed_jobs.txt" ]] && { log "FAILED jobs: $(wc -l < "$OUT/logs/trace_failed_jobs.txt")"; exit 1; }
 gzip -9 -n "$runs"/*.queries.csv
 mkdir -p "$OUT/trace/query_logs"; mv "$runs"/*.queries.csv.gz "$OUT/trace/query_logs/"

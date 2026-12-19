@@ -1,36 +1,25 @@
-# Sourced by the pipeline scripts. SRC/OUT/WORK can be overridden so the same
-# scripts also run inside the development container for smoke checks.
+# Shared helpers for the isolated experiment stages.
 set -euo pipefail
 SRC="${SRC:-/source}"; OUT="${OUT:-/results}"; WORK="${WORK:-/work}"
 mkdir -p "$OUT/logs"
 log() { echo "[$(date -u +%FT%TZ)] $*" | tee -a "$OUT/logs/$PIPELINE.log"; }
-# data/ holds external datasets (e.g. the MAWI trace, ~10 GB, gitignored); it is
-# read in place from $SRC/data and never copied into $WORK or checksummed.
-# copy_source: unpack the host's source snapshot (run_experiments.sh writes
-# $OUT/.inputs/source.tar: `git archive HEAD`, or the tracked files of a dirty
-# tree) into $WORK/src, so builds use only files git knows about. Without a
-# snapshot it stops, unless COPY_WORKTREE=1 is set explicitly (smoke checks in
-# the development container), which copies the working tree as before.
+# All stages execute and checksum the same recorded, tracked source snapshot.
 copy_source() {
-  rm -rf "$WORK/src"; mkdir -p "$WORK/src"
-  if [[ -f "$OUT/.inputs/source.tar" ]]; then
-    tar -xf "$OUT/.inputs/source.tar" -C "$WORK/src"
-    log "source: .inputs/source.tar sha256=$(sha256sum < "$OUT/.inputs/source.tar" | cut -d' ' -f1)"
-  elif [[ "${COPY_WORKTREE:-0}" == 1 ]]; then
-    (cd "$SRC" && tar --exclude=./results --exclude=./build --exclude=./data -cf - .) | tar -xf - -C "$WORK/src"
-    log "source: working tree copy of $SRC (COPY_WORKTREE=1; not for official runs)"
-  else
-    log "FAILED: no source snapshot $OUT/.inputs/source.tar (set COPY_WORKTREE=1 for a smoke check)"
-    exit 1
-  fi
+  mkdir -p "$WORK/src"
+  tar -xf "$OUT/.inputs/source.tar" -C "$WORK/src"
+  log "source: .inputs/source.tar sha256=$(sha256sum < "$OUT/.inputs/source.tar" | cut -d' ' -f1)"
 }
 source_checksums() {
-  (cd "$SRC" && find . \( -path ./results -o -path ./build -o -path ./data \) -prune -o -type f -print0 \
-     | sort -z | xargs -0 sha256sum) > "$1"
+  (cd "$WORK/src" && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$1"
+}
+run_jobs() {
+  find "$jobs_dir" -name 'job_*.sh' -print0 | sort -z |
+    xargs -0 -r -P "$JOBS" -n 1 bash -c 'bash "$1" || { echo "$1" >> "$FAILED_LIST"; exit 1; }' _
 }
 run_checked() { # name logfile cmd... ; keeps the log, records exit code, fails loudly
   local name="$1" logf="$2"; shift 2
-  set +e; "$@" > "$logf" 2>&1; local rc=$?; set -e
+  local rc=0
+  "$@" > "$logf" 2>&1 || rc=$?
   echo "exit_code=$rc" >> "$logf"
   if [[ $rc != 0 ]]; then log "FAILED: $name (exit $rc), see $logf"; return $rc; fi
   log "ok: $name"

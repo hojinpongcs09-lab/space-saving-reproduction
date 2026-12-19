@@ -13,6 +13,8 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 root = Path(sys.argv[1])
+if Path("results").resolve() in root.resolve().parents or root.resolve() == Path("results").resolve():
+    raise ValueError("copy the three historical CSVs into outputs/linux-vm first")
 identity = ['scenario','alpha','repeat','seed','method','blocks']
 timing = ['update_ms','query_ms','runtime_ms']
 rounds = []

@@ -96,10 +96,7 @@ done
 log "running $njobs accuracy jobs with $JOBS workers"
 : > "$OUT/logs/failed_jobs.txt"
 export FAILED_LIST="$OUT/logs/failed_jobs.txt"
-set +e
-find "$jobs_dir" -name 'job_*.sh' -print0 | sort -z | \
-  xargs -0 -P "$JOBS" -n 1 bash -c 'bash "$1" || echo "$1" >> "$FAILED_LIST"' _
-set -e
+run_jobs || { log "job pipeline failed, see $FAILED_LIST"; exit 1; }
 if [[ -s "$OUT/logs/failed_jobs.txt" ]]; then
   log "FAILED jobs: $(wc -l < "$OUT/logs/failed_jobs.txt"); logs kept"; exit 1
 fi
