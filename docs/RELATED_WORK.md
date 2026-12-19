@@ -1,0 +1,12 @@
+# Related work: recent Top-k and sliding-window heavy hitters
+
+The [report bibliography](../report/sdnfv_final_report.md#參考資料) lists full titles, authors and primary publications. These works inform the design and its limitations. Their published performance was not used as an experimental baseline.
+
+| Reference | Task / mechanism | Difference from our experiment |
+|---|---|---|
+| Song, Liu, Ge & Ge, Information Sciences 475 (2019), 100–120, https://doi.org/10.1016/j.ins.2018.09.066 | Floating Top-k uses randomized levels and a compact tuple pool, allowing window sizes selected at query time. | We use a fixed-length packet-count window and block-aligned queries with deterministic frequency intervals; not an arbitrary-window solution. |
+| Homem & Carvalho, Evolving Systems (2011), https://doi.org/10.1007/s12530-010-9020-z | Filtered Space-Saving with Sliding Windows (FSW), see [the FSP and FSW comparison](SLIDING_WINDOW_PAPER_COMPARISON_ZH.md). | We keep original Space-Saving in fixed blocks and compare count-only vs interval aggregation; FSW is related but not reproduced. |
+| Ben Basat et al., CoNEXT (2018), [Memento](https://doi.org/10.1145/3281411.3281427) | Online threshold HH/HHH monitoring; motivated by timely network detection, including flood mitigation. | Our output is fixed-k ranking, not threshold/HHH or a network-wide deployment. We cannot transfer their detection improvements to our system. |
+| Han, Huang, Sun, Liu & Chen, Computer Networks 258 (2025), 111010, https://doi.org/10.1016/j.comnet.2024.111010 | Expiration Filter combines filtering of small flows and self-cleaning stale records, designed for constrained switch hardware. Evaluates recent Top-k and HH. | Our CPU prototype expires whole blocks instead of self-cleaning individual records; no line-rate switch claim or direct performance comparison. |
+| Ben Basat et al., INFOCOM (2016), https://doi.org/10.1109/INFOCOM.2016.7524364 | Statically allocated summary structures for stream/window HH with constant-time point queries. | Our focus is Top-k enumeration and certification; query complexity and metrics differ. |
+| Agarwal et al., ACM TODS 38(4) (2013), https://doi.org/10.1145/2500128 | Formal mergeability and size/error guarantees for HH summaries, MG and SpaceSaving equivalence. | We aggregate intervals across retained blocks at query time; do not claim a new mergeable-summary theorem or fixed-size re-compressed summary. |
