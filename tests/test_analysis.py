@@ -1,4 +1,6 @@
 """Regression tests for uint64 CSV identity, pairing and incomplete inputs."""
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 import subprocess
 import sys
@@ -8,9 +10,11 @@ import unittest
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from measurements import read_measurements, require_unique
-from analyze_accuracy import paired
-from analyze_benchmark import per_packet_check
+from measurements import read_measurements, require_unique, valid_seed_grid
+from analyze_accuracy import completeness, load, paired, read_params
+from analyze_benchmark import per_packet_check, validate_grid
+from official import verified_run
+from plot_report import zipf
 from supplementary_analysis import certification
 
 
@@ -61,6 +65,56 @@ class AnalysisTests(unittest.TestCase):
                              dict(row, timer_mode="per-packet", seed="15111065706836454122")])
         self.assertFalse(per_packet_check(data)["ok"])
 
+    def test_repeat_identity(self):
+        # The two high seeds are distinct even though float64 cannot separate them.
+        streams = pd.DataFrame({"alpha": [1, 1, 2, 2], "repeat": [0, 1, 0, 1],
+                                "seed": ["15111065706836454121", "15111065706836454122"] * 2})
+        self.assertTrue(valid_seed_grid(streams, ["alpha"], 2))
+        self.assertTrue(valid_seed_grid(streams[streams.repeat == 0], ["alpha"], 1))
+        self.assertFalse(valid_seed_grid(streams.iloc[:-1], ["alpha"], 2))
+        conflict = streams.iloc[[0]].assign(seed="0")
+        self.assertFalse(valid_seed_grid(pd.concat([streams, conflict]), ["alpha"], 2))
+
+    def test_zipf_rejects_reused_seeds(self):
+        for sweep, path in [(False, "results/figure6_comparison.csv"),
+                            (True, "results/sensitivity/ss_sweep.csv")]:
+            with self.subTest(path=path):
+                data = read_measurements(path)
+                # Keep all methods paired and the row count intact for one alpha.
+                data.loc[data.alpha == 1, "seed"] = "18446744073709551615"
+                data.to_csv(self.file, index=False)
+                with self.assertRaisesRegex(ValueError, "distinct seeds"):
+                    zipf(self.file, self.file.parent, sweep=sweep)
+
+    def test_accuracy_rejects_reused_seeds(self):
+        with redirect_stdout(StringIO()), verified_run() as run:
+            data = load(run)
+            params = read_params(run)
+            self.assertTrue(completeness(data, params, self.file.parent))
+            for experiment in ("sensitivity", "challenging", "sweep:highcard_share"):
+                with self.subTest(experiment=experiment):
+                    invalid = data.copy()
+                    invalid.loc[(data.experiment == experiment) & (data.alpha == 1), "seed"] = "42"
+                    self.assertFalse(completeness(invalid, params, self.file.parent))
+                    log = (self.file.parent / "completeness.txt").read_text()
+                    self.assertIn("FAIL distinct seeds", log)
+
+    def test_benchmark_replays_and_repeats(self):
+        self.file.write_text("timer=batch\nscenarios=static\nalphas=1\nrepeats=3\ncounters=80\n"
+                             "methods=Cumulative Periodic\nrounds=5\nquery_points=1\n"
+                             "window=100\nquery_interval=50\n")
+        updates = pd.DataFrame([
+            dict(scenario="static", alpha=1, repeat=r, seed=str(2**64 - 1 - r),
+                 total_counters=80, method=m, blocks=0, round=i, timer_mode="batch")
+            for m in ("Cumulative", "Periodic") for r in range(3) for i in range(1, 6)
+        ])
+        queries = updates.assign(query_index=0, packet_index=100, op="topk")
+        validate_grid(updates, queries, self.file)
+        for mask in [updates.repeat == 1, updates.method == "Periodic", updates["round"] == 2]:
+            wrong = updates.seed.mask(mask, updates.seed.iloc[0])
+            with self.assertRaisesRegex(ValueError, "distinct seeds"):
+                validate_grid(updates.assign(seed=wrong), queries.assign(seed=wrong), self.file)
+
     def test_empty_comparison(self):
         self.file.write_text("scenario,seed\n")
         result = subprocess.run([sys.executable, "scripts/compare_windowed_csv.py", self.file, self.file],
@@ -75,6 +129,8 @@ class AnalysisTests(unittest.TestCase):
                    membership_certified=1, topk_set_valid=1)
         runs = pd.DataFrame([dict(row, experiment=exp, query_count=1)
                              for exp in ["sensitivity", "challenging"]])
+        # Match read_measurements() even when pandas infers object for strings.
+        runs = runs.astype({"seed": "string", "workload_params": "string"})
         for exp in runs.experiment:
             (root / exp).mkdir()
             path = root / exp / "queries_M80.csv.gz"

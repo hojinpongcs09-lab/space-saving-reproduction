@@ -22,3 +22,13 @@ def read_measurements(path, **kwargs):
 def require_unique(df, columns):
     if df[columns].isna().any().any() or df.duplicated(columns).any():
         raise ValueError(f"missing or duplicate key: {columns}")
+
+
+def valid_seed_grid(df, settings, repeats):
+    """Each repeat selects one distinct stream shared by all methods and replays."""
+    streams = df[settings + ["repeat", "seed"]].drop_duplicates()
+    return (not streams.empty and not streams.isna().any().any()
+            and set(streams["repeat"]) == set(range(repeats))
+            and not streams.duplicated(settings + ["repeat"]).any()
+            and not streams.duplicated(settings + ["seed"]).any()
+            and (streams.groupby(settings).size() == repeats).all())

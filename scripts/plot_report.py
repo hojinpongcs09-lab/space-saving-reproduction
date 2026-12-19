@@ -12,8 +12,8 @@ import numpy as np
 import pandas as pd
 
 import analyze_accuracy as accuracy
-from analyze_benchmark import validate_grid
-from measurements import read_measurements, require_unique
+from analyze_benchmark import load_grid
+from measurements import read_measurements, require_unique, valid_seed_grid
 from official import collect, verified_run
 
 plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False,
@@ -72,8 +72,10 @@ def zipf(path, folder, sweep=False, smoke=False):
     if len(expected) != len(d) or len(expected.difference(pd.MultiIndex.from_frame(
             d[["alpha", "repeat", "algorithm"]]))):
         raise ValueError(f"unexpected Zipf grid in {path}")
-    if (d.groupby(["alpha", "repeat"]).seed.nunique() != 1).any():
-        raise ValueError("methods must use the same streams")
+    if not valid_seed_grid(d, ["alpha"], repeats):
+        raise ValueError(f"expected {repeats} distinct seeds per alpha shared across methods: {path}")
+    if (d[["events", "alphabet", "topk", "stream_order"]].nunique(dropna=False) != 1).any():
+        raise ValueError(f"inconsistent Zipf stream parameters: {path}")
     folder.mkdir(parents=True, exist_ok=True)
     metrics = ["tie_recall", "tie_precision", "topk_set_valid"] if sweep else ["precision", "recall", "runtime_ms"]
     if d[metrics + ["memory_bytes"]].isna().any().any():
@@ -163,9 +165,7 @@ def windows(run, folder):
 
 
 def benchmark(run, folder):
-    root = run / "benchmark/main"
-    u, q = (read_measurements(root / name) for name in ["update_raw.csv", "query_raw.csv"])
-    validate_grid(u, q, root / "run_parameters.txt")
+    u, q = load_grid(run / "benchmark/main")
     u = u[(u.timer_mode == "batch") & (u["round"] > 0)]
     q = q[(q["round"] > 0) & q.op.isin(["naive", "bound"])]
     seeds = u.groupby(["total_counters", "alpha", "scenario", "seed", "method"]).ns_per_packet.mean().reset_index()

@@ -64,13 +64,14 @@ figure6-smoke: build/figure6_comparison
 windowed-smoke: build/windowed_experiment
 	mkdir -p outputs/smoke
 	./$< --events 200000 --alphabet 100 --window 20000 --counters 80 --topk 10 --query-interval 10000 --repeats 1 --alphas 1,1.5 --scenarios everything --validate --output outputs/smoke/window.csv
-	$(PYTHON) scripts/check_periodic_csv.py outputs/smoke/window.csv
+	$(PYTHON) scripts/check_periodic_csv.py outputs/smoke/window.csv --repeats 1
 
 batch-benchmark-smoke: build/batch_benchmark
 	mkdir -p outputs/smoke/benchmark
 	./$< --events 200000 --alphabet 1000 --window 20000 --query-interval 10000 \
 	  --counters 80 --topk 10 --alphas 1 --repeats 1 --rounds 2 --scenarios static,burst \
 	  --output-dir outputs/smoke/benchmark
+	$(PYTHON) scripts/analyze_benchmark.py --check-grid outputs/smoke/benchmark
 
 ZIPF := --events 10000000 --alphabet 10000 --topk 100 --repeats 3 --stream-order iid --seed 2026
 reproduce: build/figure6_comparison

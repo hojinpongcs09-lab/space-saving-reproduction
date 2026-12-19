@@ -13,13 +13,14 @@ Round 0 is the discarded warm-up and is excluded everywhere.
 import argparse
 import glob
 import os
+from pathlib import Path
 import sys
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
-from measurements import read_measurements, require_unique
+from measurements import read_measurements, require_unique, valid_seed_grid
 import pandas as pd  # noqa: E402
 
 
@@ -63,8 +64,8 @@ def validate_grid(updates, queries, params_path):
     if len(u) != np.prod([len(v) for v in grid.values()]) or any(
             set(u[k]) != values for k, values in grid.items()):
         raise ValueError("incomplete benchmark update grid")
-    if (u.groupby(["scenario", "alpha", "repeat"]).seed.nunique() != 1).any():
-        raise ValueError("benchmark methods did not replay the same stream")
+    if not valid_seed_grid(u, ["scenario", "alpha"], len(grid["repeat"])):
+        raise ValueError("benchmark repeats require distinct seeds shared across methods and replays")
     keys = [k for k in grid if k != "timer_mode"] + ["seed", "blocks"]
     require_unique(qd, keys + ["query_index", "op"])
     expected = u[u.timer_mode == "batch"][keys].copy()
@@ -432,20 +433,31 @@ def plots(summ, lat, inst, acc, out):
             plt.close(fig)
 
 
+def load_grid(directory):
+    root = Path(directory)
+    updates = read_measurements(root / "update_raw.csv")
+    path = root / "query_raw.csv"
+    queries = read_measurements(path if path.is_file() else root / "query_raw.csv.gz")
+    validate_grid(updates, queries, root / "run_parameters.txt")
+    return updates, queries
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run-dir", required=True)
-    ap.add_argument("--out", required=True)
+    source = ap.add_mutually_exclusive_group(required=True)
+    source.add_argument("--run-dir")
+    source.add_argument("--check-grid", metavar="DIR", help="validate raw benchmark CSVs only")
+    ap.add_argument("--out")
     ap.add_argument("--accuracy-summary", default=None)
     a = ap.parse_args()
+    if a.check_grid:
+        load_grid(a.check_grid)
+        print("PASS: benchmark seed, replay and query grids")
+        return 0
+    if not a.out:
+        ap.error("--run-dir requires --out")
     os.makedirs(a.out, exist_ok=True)
-    # checksum is a uint64: read as text so it is compared exactly.
-    u = read_measurements(os.path.join(a.run_dir, "benchmark", "main", "update_raw.csv"))
-    qpath = os.path.join(a.run_dir, "benchmark", "main", "query_raw.csv")
-    if not os.path.exists(qpath) and os.path.exists(qpath + ".gz"):
-        qpath += ".gz"   # compressed for the repository (see COMPRESSED_FILES.txt)
-    qd = read_measurements(qpath)
-    validate_grid(u, qd, os.path.join(a.run_dir, "benchmark", "main", "run_parameters.txt"))
+    u, qd = load_grid(Path(a.run_dir) / "benchmark/main")
     per_seed, summ, overall, tov, order, checks_ok, cpus, pp_check = update_tables(u, a.out)
     tot, lat, lat_all, dec = query_tables(qd, a.out)
     pb, mem = memory_tables(a.run_dir, u, a.out)

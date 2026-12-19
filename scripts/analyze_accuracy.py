@@ -21,6 +21,7 @@ import glob
 import gzip
 import math
 import os
+from pathlib import Path
 import re
 import sys
 
@@ -28,7 +29,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
-from measurements import read_measurements, CONFIG, RUN, require_unique
+from measurements import read_measurements, CONFIG, RUN, require_unique, valid_seed_grid
 import pandas as pd  # noqa: E402
 
 
@@ -85,9 +86,9 @@ def label(row):
 
 def read_params(run_dir):
     p = {}
-    path = os.path.join(run_dir, "accuracy_parameters.txt")
-    if os.path.exists(path):
-        for line in open(path):
+    path = Path(run_dir) / "accuracy_parameters.txt"
+    if path.exists():
+        for line in path.read_text().splitlines():
             if line.startswith("sweep_counters="):
                 counters, windows = line.split(" windows_for_window_sweep=")
                 p["sweep_ms"] = counters.partition("=")[2].split()
@@ -155,6 +156,10 @@ def completeness(df, params, out):
     check("alpha and repeat grid", set(df.alpha) == alphas and set(df.repeat) == set(range(seeds))
           and (df.groupby(CONFIG_KEY).size() == seeds).all()
           and (df.groupby([c for c in CONFIG_KEY if c != "alpha"]).alpha.nunique() == n_alpha).all())
+    # The generator also reuses the input across counter budgets.
+    stream_settings = [c for c in CONFIG if c != "total_counters"]
+    check("distinct seeds per setting shared across methods and budgets",
+          valid_seed_grid(df, stream_settings, seeds), f"expected={seeds}")
     sweep_sizes = {"switch_period": 5, "highcard_share": 3, "burst_shape": 12,
                    "window": 2 * len(params["windows"])}
     if (df.experiment == "sweep:shift_interval").any():
@@ -183,7 +188,7 @@ def completeness(df, params, out):
           cert.certification_rate.notna().all() and
           df[~df.method_label.str.startswith("Bound")].certification_rate.isna().all())
     text = "\n".join(lines) + "\n"
-    open(os.path.join(out, "completeness.txt"), "w").write(text)
+    (Path(out) / "completeness.txt").write_text(text)
     print(text)
     return ok
 
@@ -498,7 +503,7 @@ def report(df, summary, pv, bn, out, ok):
             .certification_rate_mean.mean().mul(100).unstack().reset_index()
         md.append(f"\n## {exp}: Bound-Aware membership certification rate (%), mean over alphas and seeds\n")
         md.append(md_table(b, list(b.columns), {c: "{:.1f}" for c in b.columns if c.startswith("Bound")}))
-    open(os.path.join(out, "ACCURACY_TABLES.md"), "w").write("\n".join(md))
+    (Path(out) / "ACCURACY_TABLES.md").write_text("\n".join(md))
 
 
 def main():

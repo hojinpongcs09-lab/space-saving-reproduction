@@ -21,7 +21,7 @@ import glob
 import os
 
 import numpy as np
-from measurements import read_measurements, RUN, require_unique
+from measurements import CONFIG, RUN, read_measurements, require_unique, valid_seed_grid
 import pandas as pd
 
 LABEL = {
@@ -42,7 +42,7 @@ def load_runs(run_dir):
             d = read_measurements(f)
             d["experiment"] = exp
             frames.append(d)
-    d = pd.concat(frames, ignore_index=True)
+    d = pd.concat(frames, ignore_index=True).fillna({"workload_params": "legacy"})
     d["label"] = [LABEL[(m, int(b))] for m, b in zip(d.method, d.blocks)]
     return d
 
@@ -62,7 +62,6 @@ def md(df, floatfmt=2):
 
 def paired_vs_periodic(d):
     rows = []
-    d = d.fillna({"workload_params": "legacy"})
     key = RUN
     require_unique(d, key + ["label"])
     per = d[d.label == "Periodic-Reset"].set_index(key).sort_index()
@@ -168,6 +167,8 @@ def main():
     d = load_runs(a.run_dir)
     if len(d) != 9 * 3 * 3 * 6 * 8:
         raise ValueError(f"incomplete main grid: {len(d)} rows")
+    if not valid_seed_grid(d, CONFIG, 3):
+        raise ValueError("the full main grid requires three distinct seeds per setting")
 
     pv = paired_vs_periodic(d)
     pv.to_csv(os.path.join(a.out, "paired_block_minus_periodic_all_B.csv"), index=False)
@@ -189,7 +190,8 @@ def main():
         f.write("## 1. Certification soundness (Bound-Aware, every query of the main grids)\n\n")
         f.write(f"{int(certified.queries.sum())} queries certified. "
                 "All certified sets passed tie-aware validation.\n\n")
-        agg = cert.groupby(["experiment", "certified"]).apply(
+        metrics = ["queries", "tie_recall_pct", "set_valid_pct"]
+        agg = cert.groupby(["experiment", "certified"])[metrics].apply(
             lambda g: pd.Series(dict(queries=g.queries.sum(),
                                      tie_recall_pct=np.average(g.tie_recall_pct, weights=g.queries),
                                      set_valid_pct=np.average(g.set_valid_pct, weights=g.queries)))
