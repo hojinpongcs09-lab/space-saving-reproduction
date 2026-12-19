@@ -51,7 +51,7 @@
 ## 第 2 章：文獻回顧與方法定位
 
 ### 2.1 相關研究比較
-滑動視窗 Top-k 與近期 Heavy Hitter 監控在資料流與網路量測領域已有豐富前人研究。下表整理本專題對照的核心文獻與關鍵差異（註：除 Homem & Carvalho 2011 已精讀全文對照外，其餘相關文獻目前僅核對書目資料與摘要，見第 6 章限制 10）：
+滑動視窗 Top-k 與近期 Heavy Hitter 監控在資料流與網路量測領域已有豐富前人研究。下表整理本專題對照的核心文獻與關鍵差異。文獻核對範圍見第 6 章限制 10。
 
 | 相關文獻 | 任務與核心機制 | 與本專題實作之關鍵差異 |
 | --- | --- | --- |
@@ -93,7 +93,7 @@
 - **CountSketch**：實作 $d=7$ 列、寬度 $w=8192$ 之簽名雜湊陣列，採用 64-bit 乘法移位雜湊與 Hoare median-of-three 選取中位數，搭配固定容量 $k$ 之候選群組結構。
 - **與原論文 Figure 6 之差異交代**：本專題未實作 Probabilistic-InPlace；保留原論文 $N=10^7$、$k=100$、$\alpha \in \{0, 0.5, 1, 1.5, 2, 2.5, 3\}$，但字母表 $A=10,000$、Vose's Alias Table IID Zipf 生成器、隨機種子與 CountSketch `7×8192` 維度皆為專案自選參數。在 Space-Saving 的 $\alpha$-specific 政策下，**$\alpha < 1$ 因 UCSB TR 2005-23 Theorem 7 公式不適用而保守退回全字母表（$M = 10,000$），$\alpha = 1.0$ 亦因公式計算值（$\approx 108,964.6$）超過 $A = 10,000$ 而截斷為全字母表**，故 $\alpha \le 1.0$ 皆為全字母表精確計數，並非等記憶體比較；此外須注意 Theorem 7 係建立於**無雜訊 Zipf 頻率模型（noiseless Zipf）**之上，有限 IID 隨機樣本仍可能偏離理論分布。在 $\alpha = 1.5$ 時 Space-Saving 仍需 $5,969$ 個計數器（常駐空間 `764,168 B`，約 `764.2 KB`，大於 `7×8192` CountSketch 的 `471,304 B`，約 `471.3 KB`），至 $\alpha \ge 2.0$ 方於空間上勝過 CountSketch。
 
-圖 6 比較的是不同偏度下的 Top-k 品質、時間與空間。本專題依 Figure 6 的實驗紀錄設定上述規模，並未取得原始程式、資料或隨機狀態。另可取得的 UCSB 技術報告 [2] 在 Figure 7 使用 $N=10^8$、$k=50$，與會議版實驗須分開解讀。本專題以 `std::mt19937_64` 配合 alias 抽樣，第 $i$ 個 α、第 $r$ 次重複使用 `2026 + 1000003*i + 1009*r`（均從 0 起算）。兩方法讀相同輸入。CountSketch 取奇數列以求中位數，寬度取二的冪配合雜湊，`δ=0.01` 只記錄目標，未據此推導尺寸或驗證失敗機率。Part 1 的 [原始設定](../results/configuration.json) 記錄 g++ 14.2、Linux 6.18.57 x86-64、glibc 2.41。CPU 上直接處理預先產生的 ID，未縮放網路拓樸或鏈路速率。
+圖 6 比較的是不同偏度下的 Top-k 品質、時間與空間。本專題依 ICDT 會議版第 5 節設定上述規模，並未取得原始程式、資料或隨機狀態。另可取得的 UCSB 技術報告 [2] 在 Figure 7 使用 $N=10^8$、$k=50$，與會議版實驗須分開解讀。本專題以 `std::mt19937_64` 配合 alias 抽樣，第 $i$ 個 α、第 $r$ 次重複使用 `2026 + 1000003*i + 1009*r`（均從 0 起算）。兩方法讀相同輸入。CountSketch 取奇數列以求中位數，寬度取二的冪配合雜湊，`δ=0.01` 只記錄目標，未據此推導尺寸或驗證失敗機率。Part 1 的 [原始設定](../results/configuration.json) 記錄 g++ 14.2、Linux 6.18.57 x86-64、glibc 2.41。CPU 上直接處理預先產生的 ID，未縮放網路拓樸或鏈路速率。
 
 ### 3.2 Part 3：Block-based Windowed Space-Saving
 原始 Space-Saving 的計數器只增不減、且未記錄單筆封包之到達次序，若直接對單一摘要扣減過期封包，將破壞其「被踢出項目之誤差上界由最小計數 `min_count` 保護」的確定性保證。為在有限記憶體下遺忘過期歷史而不更動底層演算法結構，本專題採用以區塊為單位的整塊淘汰設計：
@@ -247,7 +247,22 @@ Control Plane 可在合法邊界取得一致的摘要快照，合併最多 $M$ �
 | `2.5` | 1,036 | 132,744 B（132.7 KB） | 471,304 B（471.3 KB） | 100.00 ± 0.00% | 100.00 ± 0.00% | SS 空間為 CS 之 28.2% |
 | `3.0` | 717 | 91,912 B（91.9 KB） | 471,304 B（471.3 KB） | 100.00 ± 0.00% | 100.00 ± 0.00% | SS 空間為 CS 之 19.5% |
 
-與原文高偏度下 Space-Saving 可節省空間且維持高準確率的趨勢相符。在本實作，CountSketch 由均勻分布的 10.33% Recall 升至 α≥1.5 的 100%，Space-Saving 的低偏度滿分則受惠於全字母表配置。兩者的平均 Runtime 整體隨偏度增加而下降，過程有波動。各 α 的 Space-Saving 實測均較短（90.3–257.9 ms，CountSketch 為 228.1–914.6 ms）。字母表、計數器政策、sketch 維度、處理器與記憶體計算口徑都會影響交會點與數值，不能由這組結果推論等空間下的優劣。
+**表 5-1a　ICDT 2005 Figure 6 與本專題的 Top-100 比較**
+
+[會議版第 5 節與 Figure 6](https://www.cse.ust.hk/~raywong/comp5331/References/EfficientComputationOfFrequentAndTop-kElementsInDataStreams.pdf#page=14) 與本專題均使用 $10^7$ 筆 Zipf 資料，$\alpha$ 從 0 到 3，每次增加 0.5。下表只比較兩者都實作的方法。倍率以 CountSketch 除以 Space-Saving，原論文欄採作者報告的範圍。
+
+| 指標 | ICDT 2005 Figure 6 | 本專題正式資料 |
+|---|---|---|
+| Space-Saving Precision / Recall | 七個偏度皆為 100% / 100% | 七個偏度皆為 100% / 100% |
+| CountSketch Precision、Recall 同時達 100% 的測試點 | $\alpha \ge 2.5$ | $\alpha \ge 1.5$ |
+| Runtime 倍率 | 30–82 倍 | 1.70–4.70 倍 |
+| 記憶體用量倍率 | 5–117 倍，各測試點均由 Space-Saving 省空間 | $\alpha \le 1.5$ 時為 0.37–0.62 倍，Space-Saving 較占空間。$\alpha \ge 2.0$ 時為 1.95–5.13 倍，轉為較省空間 |
+
+本專題依 [42 筆原始量測](../results/figure6_comparison.csv)，在每個 $\alpha$ 下分別取兩方法三次 Runtime 的算術平均再相除。最小值在 $\alpha=1.5$（298.85 ms / 175.52 ms），最大值在 $\alpha=0$（899.41 ms / 191.37 ms）。記憶體取常駐資料結構的位元組數。
+
+**一致的趨勢與差異**　兩組實驗中，Space-Saving 的 Precision、Recall 均維持滿分，執行時間較短，且高偏度下的空間優勢較大。本專題的 CountSketch 較早達到滿分，時間倍率較小，低偏度下的空間優劣也反轉。表 5-1 顯示本專題在 $\alpha \le 1$ 配置全字母表的 10,000 個計數器，這足以精確計數，常駐空間也超過固定尺寸的 CountSketch。
+
+**可能解釋**　原文使用 Pentium IV 2.66 GHz、1 GB RAM，CountSketch 設 $\delta=0.01$ 並提到常數因子 16。本專題自選 `7×8192` 且未驗證相同失敗率。字母表、抽樣與 sketch 參數可能影響滿分出現的偏度。硬體、實作與空間計算方式也可能影響倍率。未逐項控制這些差異，無法確定各因素的貢獻，也不能據此推論等記憶體下的優劣。
 
 ---
 
@@ -533,8 +548,8 @@ Control Plane 可在合法邊界取得一致的摘要快照，合併最多 $M$ �
 6. **預先登記後之實作與門檻揭露**：A4 的「平均每 run 少於 5 查詢不解讀」門檻係在看過部分早期 A4 結果後才訂定（改用更嚴格之任一 run 門檻結論不變）；A5 在程式實作期間看過 3 次 Trace 統計／早期小段輸出，但 pre-registration 規則事先提交且未改動。`repeated` 之切換固定自封包 0 開始（相位由間隔決定），未測隨機相位。
 7. **單機效能環境限制**：Batch Benchmark 僅於單一 i7-12700KF 實體機上以預設 `powersave` governor、Turbo 開啟狀態下量測（執行期間同機開發容器靜置未工作）；Peak RSS 探測解析度不足以區分各方法，查詢暫存空間亦未單獨量測。
 8. **準確率 CSV 計時欄位不可使用**：`sensitivity/`、`challenging/`、`sweeps/` 內保留之 `update_ms`、`query_ms`、`runtime_ms` 屬併行逐筆計時，僅供欄位相容，效能比較一律以 `batch_benchmark` 為準。
-9. **未實作競品與 Figure 6 部分重現**：未實作 FSW、Memento、Floating Top-k 或 Expiration Filter（僅作相關文獻討論），亦不宣稱本專題為 FSW 完整重現；Figure 6 未實作 Probabilistic-InPlace ，各平台計時不可直接比較。
-10. **文獻核對範圍**：除 Homem & Carvalho (2011) 全文精讀對照外，其餘相關文獻僅核對書目資料與摘要（`docs/RELATED_WORK.md`），未逐篇核對全文每項定理假設。
+9. **未實作競品與 Figure 6 部分重現**：未實作 FSW、Memento、Floating Top-k 或 Expiration Filter（僅作相關文獻討論），亦不宣稱本專題為 FSW 完整重現；Figure 6 未實作 Probabilistic-InPlace，各平台計時不可直接比較。
+10. **文獻核對範圍**：本專題核對了 Metwally 等人（ICDT 2005）第 5 節與 Figure 6、UCSB 技術報告的計數器推導，以及 Homem & Carvalho（2011）全文。其餘[相關研究](../docs/RELATED_WORK.md)以書目與摘要為主，未逐篇核對定理假設。
 
 ---
 

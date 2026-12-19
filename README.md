@@ -44,7 +44,10 @@ make analysis
 | `make regression` | 重跑以上三項，逐列比對正式資料，排除計時與 allocator 差異 | 共 909 列 |
 | `make windowed-walkthrough` | [兩個手算案例](examples/windowed_validation/README.md) | `outputs/validation/` |
 
-可分別用 `make periodic-comparison`、`make challenging`、`make highcard`。前兩項各自產生原始 CSV、`summary_by_alpha.csv`、`configuration.json` 和 PNG。一般桌機預留數分鐘。時間與記憶體配置受平台、編譯器及系統負載影響。正式設定用 GNU libstdc++，其他標準函式庫的亂數分布實作可能不同。
+- `make reproduce` 與 `make sensitivity` 各自產生原始 CSV、`summary_by_alpha.csv`、`configuration.json` 和 PNG，分別存入 `outputs/figure6/` 與 `outputs/sensitivity/`。
+- `make windowed` 包含 `make periodic-comparison`、`make challenging`、`make highcard`，也可分別執行。每個目標在 `outputs/windowed/` 產生實驗 CSV（`<目標名>.csv`）與逐查詢 CSV（`<目標名>.queries.csv`）。
+
+一般桌機預留數分鐘。時間與記憶體配置受平台、編譯器及系統負載影響。正式設定用 GNU libstdc++，其他標準函式庫的亂數分布實作可能不同。
 
 ### 完整 Part 3 與實體機 Benchmark
 
