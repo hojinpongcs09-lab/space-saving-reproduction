@@ -105,7 +105,7 @@ MAWI 此設定 Naive 高出 Periodic **25.32 個百分點**。Highcard、M=400 �
 ## 專案導覽與分工
 
 - `include/`、`src/` 為 C++ 實作，`tests/`、`examples/` 提供測試與手算資料，`scripts/`、`container/` 負責分析及實驗。`results/` 保存正式證據，`benchmarks/linux/` 僅用於[歷史 VM 資料](benchmarks/linux/README.md)。
-- [完整書面報告與參考文獻](report/sdnfv_final_report.md) · [相關研究](docs/RELATED_WORK.md) · [FSP / FSW 對照](docs/SLIDING_WINDOW_PAPER_COMPARISON_ZH.md)。19 頁簡報原檔在本機 `report/Space-Saving.pptx`，含學號，未公開。
+- [完整書面報告與參考文獻](report/sdnfv_final_report.md) · [相關研究](docs/RELATED_WORK.md) · [FSP / FSW 對照](docs/SLIDING_WINDOW_PAPER_COMPARISON_ZH.md)。課程簡報另行繳交，公開版本庫不收錄含學號的檔案。
 - **鄭秉豐（Akhilesh1004）**　Space-Saving、CountSketch、Figure 6、預算敏感度、視窗擴充與對照、精確基準、平手評估與認證、挑戰負載、MAWI、實體機 Batch Benchmark、正確性稽核與文獻調查，協助簡報內容、報告順序與版面。
 - **何錦鵬（hojinpongcs09-lab）**　建立與規劃 repository、整合 Figure 6 與授權說明、滑動視窗文獻和 FSP / FSW 對照、手算驗證、Linux VM 序列重跑。
 - **李曄（li-yeh）**　彙整實驗結果、撰寫期末報告、製作原版簡報、整理跨實驗結論與限制。
