@@ -108,14 +108,14 @@ def read_params(run_dir):
 def load(run_dir):
     frames = []
     for path in sorted(glob.glob(os.path.join(run_dir, "sensitivity", "window_M*.csv"))):
-        frames.append(read_measurements(path).assign(experiment="sensitivity", source=path))
+        frames.append(read_measurements(path).assign(experiment="sensitivity", source=os.path.relpath(path, run_dir)))
     for path in sorted(glob.glob(os.path.join(run_dir, "challenging", "challenging_M*.csv"))):
-        frames.append(read_measurements(path).assign(experiment="challenging", source=path))
+        frames.append(read_measurements(path).assign(experiment="challenging", source=os.path.relpath(path, run_dir)))
     for path in sorted(glob.glob(os.path.join(run_dir, "sweeps", "*", "*.csv"))):
         if ".queries" in path or ".episodes" in path:
             continue
         name = os.path.basename(os.path.dirname(path))
-        frames.append(read_measurements(path).assign(experiment=f"sweep:{name}", source=path))
+        frames.append(read_measurements(path).assign(experiment=f"sweep:{name}", source=os.path.relpath(path, run_dir)))
     if not frames:
         sys.exit("no accuracy CSVs found")
     df = pd.concat(frames, ignore_index=True)

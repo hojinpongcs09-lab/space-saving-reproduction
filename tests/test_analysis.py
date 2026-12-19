@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from measurements import read_measurements, require_unique
 from analyze_accuracy import paired
 from analyze_benchmark import per_packet_check
+from supplementary_analysis import certification
 
 
 class AnalysisTests(unittest.TestCase):
@@ -65,6 +66,27 @@ class AnalysisTests(unittest.TestCase):
         result = subprocess.run([sys.executable, "scripts/compare_windowed_csv.py", self.file, self.file],
                                 capture_output=True)
         self.assertNotEqual(result.returncode, 0)
+
+    def test_certification_logs(self):
+        root = self.file.parent
+        row = dict(scenario="static", total_counters=80, blocks=2, window=200,
+                   method="Bound-Aware-Block-Merge", alpha=1, seed="18446744073709551615",
+                   repeat=0, workload_params="legacy", packet_index=200, tie_recall=1,
+                   membership_certified=1, topk_set_valid=1)
+        runs = pd.DataFrame([dict(row, experiment=exp, query_count=1)
+                             for exp in ["sensitivity", "challenging"]])
+        for exp in runs.experiment:
+            (root / exp).mkdir()
+            path = root / exp / "queries_M80.csv.gz"
+            pd.DataFrame([row]).to_csv(path, index=False)
+        self.assertEqual(certification(root, runs).queries.sum(), 2)
+        for invalid in [[row, row], [dict(row, seed="0")]]:
+            pd.DataFrame(invalid).to_csv(path, index=False)
+            with self.assertRaises(ValueError):
+                certification(root, runs)
+        path.unlink()
+        with self.assertRaisesRegex(ValueError, "missing query logs"):
+            certification(root, runs)
 
 
 if __name__ == "__main__":
