@@ -13,11 +13,7 @@ __pycache__/
 *.pcapng.gz
 /results/native-container/**/.inputs/
 /report/Space-Saving.pptx
-# Local tools, secrets and editor files
-/.handoff/
-/.agents/
-/.codex/
-/.claude/
+# Secrets and editor files
 /.aws/
 /.env
 /.env.local
