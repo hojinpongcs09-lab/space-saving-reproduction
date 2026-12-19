@@ -88,12 +88,14 @@ These are project choices, not parameters specified by the ICDT 2005 Figure 6 pa
 | Repeats | 3 seeds |
 | Base seed | 2026 |
 
-Two workloads are generated:
+The four original workloads are:
 
 - `static`: one IID Zipf distribution over all IDs `1..A`.
 - `shift`: before `shift_at = N/2 + W/2`, sample from the first half of the IDs; after that point, sample from the disjoint second half. The first new-phase event is packet `shift_at + 1`.
+- `gradual` increases the probability of sampling the new half over W events.
+- `overlap` retains the first floor(k/2) old rank IDs after the shift.
 
-The generator, alphabet, seeds, phase construction, and query cadence are reproducibility choices of this project, not claimed to be the original paper's data generator.
+See [challenging workloads](CHALLENGING_WORKLOADS.md) for the five additional scenarios and [A5](REAL_TRACE.md) for real traffic.
 
 ## 6. Metrics and interpretation
 
@@ -103,22 +105,17 @@ The generator, alphabet, seeds, phase construction, and query cadence are reprod
 - Order certification rate: fraction of query points where the returned candidates' internal order is certified.
 - Average bound width: mean `U-L` across returned candidates and query points.
 - Detection coverage: in the shift workload, fraction of new-phase IDs observed entering exact Top-k at a query point that are subsequently returned by the method.
-- Detection delay: query-sampled packet distance from the first query point where a new-phase ID appears in exact Top-k to the first subsequent query point where the method returns it. It is not a per-packet alert latency.
+- Detection delay: query-sampled packet distance from the first query point where a new-phase ID appears in exact Top-k to the first query at or after entry where the ID is both in the true Top-k and returned. It is not a per-packet alert latency.
 - Update/query time: approximate algorithm only; excludes data generation and exact ground-truth maintenance.
 - Memory bytes: persistent owned data-structure bytes. It excludes temporary query workspace, allocator metadata, input data, and exact ground truth.
 - Bound violations: validation-mode count of any exact per-ID window frequency outside its merged interval, or any untracked ID exceeding `U_unseen`. A correct run should report zero.
 
 A certification rate of zero does not mean the returned Top-k is wrong; it means the available intervals were not sufficiently separated to prove membership. Conversely, certification must never be claimed when the exact validation disagrees.
 
-## 7. Build, test, and run
+## 7. Reproduction
 
-```bash
-make -j4 all
-make test
-make windowed-smoke
-make windowed-experiment
-make windowed-plot
-make periodic-comparison  # new independent CSV with periodic-reset baseline
-```
-
-The smoke target uses a small stream and enables bound validation. The full target uses the defaults above and writes `results/windowed/windowed_comparison.csv`.
+From the repository root, `make test` checks the implementation and
+`make windowed-smoke` runs all nine scenarios on small inputs.
+`make windowed` writes three reference comparisons to `outputs/windowed/`.
+See [the protocol](SENSITIVITY_PROTOCOL.md) for tie-aware metrics and
+[the experiment guide](../container/README.md) for full grids and sweeps.

@@ -1,14 +1,8 @@
 # 實體機 Container 實驗：最終結果分析
 
-**研究主題：Improving Recent Top-k Flow Monitoring with Block-based Windowed Space-Saving**
+**Block-based Windowed Space-Saving for Recent Top-k Flow Monitoring**
 
-本文件的所有數字都來自**同一次**正式執行：在 commit `dbe7258` 上，以
-
-```
-SpaceSaving_CountSketch_Integrated/container/run_experiments.sh --stages verify,accuracy,benchmark,supplementary,phase,trace,analysis
-```
-
-一次跑完全部 stage（2026-12-07，約 15 分鐘）。各項內容的位置如下（`RUN` = [`2026-12-07/20261207T151750Z-dbe7258/`](2026-12-07/20261207T151750Z-dbe7258/)；目錄索引與驗證方法見 [`README.md`](README.md)）：
+正式 run 在 `dbe7258` 乾淨快照上一次跑完全部 stage（2026-12-07，約 15 分鐘）。各項內容的位置如下（`RUN` = [`2026-12-07/20261207T151750Z-dbe7258/`](2026-12-07/20261207T151750Z-dbe7258/)；目錄索引與驗證方法見 [`README.md`](README.md)）：
 
 | 內容 | 位置 |
 |---|---|
@@ -36,7 +30,7 @@ SpaceSaving_CountSketch_Integrated/container/run_experiments.sh --stages verify,
 | CPU 頻率設定 | governor = `powersave`，turbo 開啟（依要求未修改 Host 設定，只記錄） |
 | Docker | Rootful Docker；Image `sdnfv-ss-bench:latest`（`sha256:37ba7506…`），Base `debian:bookworm-slim@sha256:99c0b25c…` |
 | Compiler | g++ 12.2.0（Debian 12.2.0-14+deb12u1），`-O3 -std=c++17` |
-| Git | `dbe7258`（branch `research/bare-metal-container-experiments`，工作目錄乾淨；Container 內使用 `git archive HEAD` 的快照建置）；回歸基準 `cabdc85`（main，PR #7 之後） |
+| Git | `dbe7258` 的 `git archive HEAD` 快照，回歸基準 `cabdc85` |
 | 準確率 Container | cpuset 0–7，10 GiB，pids 512，`--network none`，非 root，`--cap-drop ALL`，唯讀 rootfs 與原始碼 |
 | Benchmark Container | cpuset 10,11（同一 P-core 的兩個 SMT thread），行程固定在 CPU 10，4 GiB，`--network none` |
 | 完整性 | `MANIFEST.sha256` 記錄執行結束時每個結果檔的 SHA-256。原始檔在執行後才打包成 `raw.tar.gz`；解開後執行 `sha256sum -c MANIFEST.sha256` 即可逐一驗證（見 [`README.md`](README.md)）。`source_sha256.txt` 記錄每個原始碼檔的 checksum |
@@ -96,7 +90,7 @@ Tie-aware Recall（%），M = 1600，平均 3 α × 3 Seed：
 
 重點：
 
-1. **差異的來源主要是查詢時點。** Periodic-Reset 在對齊點的 Recall 為 99.7–100%（M ≥ 1600），與 Block-based 相同或略高；只在非對齊點下降（原四種情境 97.6–98.4%；switching、burst、repeated、neartie 79–83%；highcard 97.8%）。只看對齊查詢時，324 個（情境×M×方法）格中 291 格沒有任何一組配對是 Block 較好，且常常較差（例：highcard M=1600 B=8 −9.64 pp，burst M=400 B=8 −3.64 pp），因為兩者都看完整 W，但 Block 把 M 分給 B 個摘要。**例外**是 switching 在 M ≤ 800：即使在對齊點，Naive B=2/4 仍比 Periodic 高 +1.0 到 +2.4 pp（6/3/0），可能原因（推測，未做專門診斷）是 Periodic 的單一摘要在一個 W 內經歷多次熱門 Flow 更替，較晚出現的熱門 Flow 進入摘要時繼承了較大的 error。完整表格見 `analysis/supplementary/SUPPLEMENTARY_TABLES.md` §2。
+1. **差異的來源主要是查詢時點。** Periodic-Reset 在對齊點的 Recall 為 99.7–100%（M ≥ 1600），與 Block-based 相同或略高；只在非對齊點下降（原四種情境 97.6–98.4%；switching、burst、repeated、neartie 79–83%；highcard 97.8%）。只看對齊查詢時，324 個（情境×M×方法）格中 291 格沒有任何一組配對是 Block 較好，且常常較差（例：highcard M=1600 B=8 −9.64 pp，burst M=400 B=8 −3.64 pp），因為兩者都看完整 W，但 Block 把 M 分給 B 個摘要。其中一例是 switching 在 M ≤ 800：即使在對齊點，Naive B=2/4 仍比 Periodic 高 +1.0 到 +2.4 pp（6/3/0），可能原因（推測，未做專門診斷）是 Periodic 的單一摘要在一個 W 內經歷多次熱門 Flow 更替，較晚出現的熱門 Flow 進入摘要時繼承了較大的 error。完整表格見 `analysis/supplementary/SUPPLEMENTARY_TABLES.md` §2。
 2. **原四種情境存在 Accuracy Saturation。** M ≥ 1600 時所有 Block 設定都在 99.8–100%，Periodic-Reset 98.8–99.2%，改善 +0.6 到 +1.2 pp；雖然 9/9 配對同方向，但數值很小，不應誇大。這與舊結果（Periodic 約 99.12%、Cumulative 約 79.13%）一致——本次四情境平均 Periodic = 99.12%、Cumulative = 79.13%。
 3. **Challenging 情境才出現實際差距。** switching、burst、repeated、neartie 在 M ≥ 1600 時，Block-based 比 Periodic-Reset 高約 +6.8 到 +10.0 pp，9/9 配對都較好。Top-k 集合完全正確的比例差距更大：burst M=1600 時 Periodic 58.1%，Naive B=2/4/8 為 98.6–98.9%；switching M=1600 時 Periodic 60.7%，Naive 100%。
 4. **Cumulative 在任何分布改變下都不適用**：shift 68%、switching 50%、burst 61%、repeated 25%；只在 static 與 highcard 上和其他方法接近。
@@ -140,7 +134,7 @@ Tie-aware Recall（%），M = 1600，平均 3 α × 3 Seed：
 
 - **每個 Block 的 Counters（M/B）不足是主要失效原因。** M=400 時 B=8 每個 Block 只有 50 個 counter（k=20），原四種情境的 Recall 掉到 90.6–92.4%（Naive），與 Periodic 的配對差達 −6.8 到 −8.6 pp（3/0/6）；M=800（每塊 100）時約 97%；M/B ≥ 200 時多數情境接近飽和，但 highcard 仍需要更多（M=1600 B=8：90.3%）。
 - **為什麼較大的 B 在這裡沒有好處：** B 的實際用途是讓查詢粒度變細（可以每 W/B 查詢一次）並讓過期更細緻。本網格的 Q = 50,000 = W/2，B=2 已經能回答每一個查詢點，所以 B=4/8 只付出 counter 分割的代價，卻沒有用到它們的查詢粒度優勢。**這是網格設計造成的限制，不代表 B=8 永遠沒用**：若需要每 W/8 回答一次，B=2 根本無法在那些時點回答。
-- 唯一在 Recall 上看到較細 Block 有幫助的條件：switching 週期 0.25W。M=400 時 Naive B=4（96.2%）高於 B=2（91.6%）；M=1600 時 B=4／B=8（100.0／99.8%）也比 B=2（98.1%）高約 1.7–1.9 pp。可能的原因是熱門 Flow 的壽命短於 B=2 的 Block（0.5W）。這是所有 sweep 中 B=4 或 B=8 比 B=2 高超過 0.1 pp 的僅有三格。另見第 8 節：需要更頻繁查詢時，較大的 B 才有用。
+- 較細 Block 有助於 Recall 的例子：switching 週期 0.25W。M=400 時 Naive B=4（96.2%）高於 B=2（91.6%）；M=1600 時 B=4／B=8（100.0／99.8%）也比 B=2（98.1%）高約 1.7–1.9 pp。可能的原因是熱門 Flow 的壽命短於 B=2 的 Block（0.5W）。這是所有 sweep 中 B=4 或 B=8 比 B=2 高超過 0.1 pp 的僅有三格。另見第 8 節：需要更頻繁查詢時，較大的 B 才有用。
 
 ### RQ3：Bound-Aware Merge 的優勢與成本
 
@@ -168,22 +162,22 @@ Bound-Aware − Naive（同 B，pp，平均 [最小, 最大]）：
 
 **Certification：**
 
-- 健全性：在全部 44,078 次被認證的查詢中，Tie-aware Top-k 集合 **100% 正確**（`analysis/supplementary/SUPPLEMENTARY_TABLES.md` §1）。被認證查詢的 Recall = 100%；未被認證的查詢 Recall 約 92.7–95.0%，集合完全正確率只有約 48–49%。也就是說，認證旗標確實能把「保證正確」與「可能有錯」的查詢分開。
-- 認證率（%）隨 M/B 變化很大：原四種情境 M ≥ 1600、B ≤ 4 時 97.7–99.1%；M=400 B=8 只有 13–17%；highcard M=400 為 0%；neartie 最高 80.1%（第 k 名附近有 40 個頻率幾乎相同的 Flow，在統計上本來就無法嚴格分離）；switching M=1600 為 77–83%。
+- 健全性：主網格 56,862 次 Bound-Aware 查詢中有 44,078 次通過成員認證（77.52%）。在這些查詢中，Tie-aware Top-k 集合 **100% 正確**（`analysis/supplementary/SUPPLEMENTARY_TABLES.md` §1）。被認證查詢的 Recall = 100%；未被認證的查詢 Recall 約 92.7–95.0%，集合完全正確率只有約 48–49%。未認證表示界限不足以證明集合正確。
+- 認證率（%）隨 M/B 變化很大：原四種情境 M ≥ 1600、B ≤ 4 時 97.7–99.1%；M=400 B=8 只有 13–17%；highcard M=400 為 0%；neartie 最高 80.1%（第 k 名附近有 40 個頻率幾乎相同的 Flow，較難嚴格分離）；switching M=1600 為 77–83%。
 
 **查詢成本（實體機 Batch Benchmark，中位數 µs）：**
 
-| M | Naive B=2 / 4 / 8 | Bound B=2 / 4 / 8 | Bound / Naive |
+| M | Naive B=2 / 4 / 8 | Bound B=2 / 4 / 8 | 逐查詢配對倍率中位數 Bound / Naive |
 |---|---|---|---|
 | 400 | 30.5 / 27.2 / 24.3 | 43.8 / 46.8 / 49.3 | 1.46 / 1.79 / 2.10 |
-| 1600 | 130.2 / 113.6 / 100.8 | 196.6 / 204.4 / 203.8 | 1.54 / 1.80 / 2.09 |
-| 6400 | 257.4 / 304.9 / 357.5 | 379.1 / 501.9 / 679.9 | 1.51 / 1.67 / 1.91 |
+| 1600 | 130.2 / 113.6 / 100.8 | 196.6 / 204.4 / 203.8 | 1.54 / 1.79 / 2.09 |
+| 6400 | 257.4 / 304.9 / 357.5 | 379.1 / 501.9 / 679.9 | 1.50 / 1.67 / 1.90 |
 
-額外成本主要來自區間合併與排名（merge_rank），挑選與認證本身只佔 1.7–34 µs（`query_decomposition.csv`）。
+`query_decomposition.csv` 每格含 8,775 筆配對查詢。上表先對同一查詢相除，再取中位數。若先分別取中位數再相除，M=400 的三格為 1.44、1.72、2.03，M=1600 為 1.51、1.80、2.02，M=6400 為 1.47、1.65、1.90。以 M=1600、B=2 為例，196.611 / 130.171 = 1.51，逐查詢倍率中位數為 1.54。兩種定義不可混用。挑選與認證時間由配對相減估計，約 1.7–34.1 µs。
 
 ### RQ4：Runtime 與 Memory
 
-**主要證據為本次實體機 Batch Benchmark；PR #7 的 Linux VM 數據（ARM64 Colima VM、逐筆計時）只作為原始量測方法的參考，不與本次數值直接比較。**
+**主要證據為本次實體機 Batch Benchmark；歷史 Linux VM 數據（ARM64 Colima VM、逐筆計時）只作為原始量測方法的參考，不與本次數值直接比較。**
 
 **Update（batch 計時，ns/packet，平均 15 個條件 [最小, 最大]；`update_overall_pooled.csv`）：**
 
@@ -206,7 +200,7 @@ Bound-Aware − Naive（同 B，pp，平均 [最小, 最大]）：
 
 **Memory：**
 
-- 常駐資料結構：每個 counter 約 128 bytes，所有方法在同一 M 下幾乎相同；Block 的額外開銷只有每個 Block 120–138 bytes（B=8 在 M=1600 比 Cumulative 多 1,104 bytes，0.5%）。
+- 常駐資料結構每個 counter 約 128 bytes。Block8 比 Periodic 多 1,104 B，在 M=1600 時為 206,040 對 204,936 B（+0.54%），在 M=400 時為 52,440 對 51,336 B（+2.15%）。
 - Peak RSS 探測：預先產生的 2M 封包串流（8 MB）主導 RSS，各方法的增量只有 0–1.8 MB，低於可分辨的程度，**無法據此比較方法**；合併查詢時的暫存空間（候選集合最多為所有 Block 摘要的聯集，≤ M）未單獨量測。
 
 ### RQ5：Periodic-Reset 已經很準，為什麼還需要 Block-based？
@@ -226,7 +220,7 @@ Bound-Aware − Naive（同 B，pp，平均 [最小, 最大]）：
 
 ## 4. 統計有效性說明
 
-- 每格為 3 α × 3 Seed；本文只報告平均、SD、範圍與 9 組配對的勝/平/負，不宣稱統計顯著。
+- 主網格同一 α 有 3 個 seed。本文跨 α 等權彙整 3 α × 3 seeds，混合條件的 SD 描述離散度，勝／平／負採同串流配對。39 次查詢屬於同一 run。逐 α 的平均 ± 樣本標準差見 `make plots`。
 - Benchmark 將 Seed 變異（條件間，主要來自 α 與情境）與重複量測變異（同條件 5 輪，CV 中位數約 0.7%）分開報告；輪與 Seed 不被當作獨立樣本合併。
 - 所有方法在相同串流、相同查詢點、相同 Oracle 下比較；原始 CSV（每次查詢的 log 已 gzip）完整保留。
 - 原四種情境在 M ≥ 1600 存在 Accuracy Saturation，已在 RQ1 明確標示。
@@ -246,8 +240,8 @@ Bound-Aware − Naive（同 B，pp，平均 [最小, 最大]）：
 
 ## 6. 與既有結果的關係
 
-- `results/periodic/`、`results/sensitivity/`、`results/windowed/` 為歷史結果，未覆寫；本次在相同參數下重現了它們的主要數值（第 3 節 RQ1 第 2 點）。舊 sensitivity 沒有 Periodic-Reset 的六種 M，本次補齊為 1,728 列。
-- `results/linux/2026-12-01/`（PR #7）為 ARM64 Linux VM、逐筆計時、交錯執行的結果，保留作為原始方法的參考；本次在同一台實體機上重跑同一個 instrumented 方法（`benchmark/instrumented/`），可以和新的 batch 方法直接對照，但不與 VM 的數值直接比較。
+- 本次正式量測涵蓋含 Periodic-Reset 的六個預算，共 1,728 列，取代較早的七方法結果。
+- `results/linux/2026-12-01/`為 ARM64 Linux VM、逐筆計時、交錯執行的結果，保留作為原始方法的參考；本次在同一台實體機上重跑同一個 instrumented 方法（`benchmark/instrumented/`），可以和新的 batch 方法直接對照，但不與 VM 的數值直接比較。
 - **先前的分次執行：** 本 run 之前，相同的實驗曾分成數次執行（正式 run、A3／A4 補充 run、A6 相位 run、A5 Trace run、benchmark 重跑），保存在 commit `dbe7258` 的 `results/native-container/2026-12-06/` 與 `2026-12-07/`。本 run 在最終程式上一次重跑全部 stage：準確率、A3–A6 的原始 CSV 非計時欄位與先前結果相同；逐查詢 Log 只差在 Cumulative 的 `membership_certified`（改為不適用）；分析表在去掉 accuracy 表格中的 `sweep:shift_interval` 列之後逐 byte 相同；benchmark 數字以本 run 為準。第 7 節 A4 與第 9 節的揭露，指的是那些先前執行時看過的資料。
 
 ## 7. 補充分析（修訂 A3、A4）
@@ -358,7 +352,7 @@ trace stage（同一個 run）。Trace 的 SHA-256 與 `docs/REAL_TRACE.md` 附�
 
 ### Tie-aware Recall（%，5 段平均 ± SD）
 
-| Key | M | Periodic 對齊 | Periodic 非對齊 | Naive B=2 非對齊 | Naive B=8 非對齊 | Cumulative |
+| Key | M | Periodic 對齊 | Periodic 非對齊 | Naive B=2 非對齊 | Naive B=8 非對齊 | Cumulative 全查詢 |
 |---|---|---|---|---|---|---|
 | 5-tuple | 400 | 94.8 | 72.9 ±4.1 | 92.2 ±1.8 | 82.5 ±1.3 | 68.3 |
 | 5-tuple | 1600 | 99.2 | 72.9 ±4.0 | 98.2 ±0.5 | 95.8 ±1.2 | 68.4 |
@@ -372,6 +366,8 @@ trace stage（同一個 run）。Trace 的 SHA-256 與 `docs/REAL_TRACE.md` 附�
 |---|---|---|---|
 | 5-tuple | +19.3 到 +26.9（每格 5/5 勝） | +22.9 到 +26.6（5/5） | Naive +9.6（5/5），Bound-Aware −2.2（2/5） |
 | 來源位址 | +10.1 到 +10.7（5/5） | +10.3 到 +10.7（5/5） | Naive +5.8（5/5），Bound-Aware +1.8（4/5） |
+
+上表只列部分設定。合併 Naive 與 Bound-Aware，M/B ≥ 200 時共 60 格，每格五段皆勝，5-tuple 領先 19.3–26.9 pp，來源位址領先 9.9–10.8 pp。M=1600、B=2 時 5-tuple 非對齊查詢的 Naive 為 98.21%，Bound-Aware 為 98.79%，Periodic 為 72.89%。
 
 對齊查詢時，Block 比 Periodic 略低：M/B ≥ 200 時為 0 到 −4.4 pp；M/B = 50 時明顯較低，例如 5-tuple、Bound-Aware B=8 為 −23.2 pp。這是因為對齊時 Periodic 用全部 M 個 counter 看完整的 W，而 Block 每個區塊只有 M/B 個。
 

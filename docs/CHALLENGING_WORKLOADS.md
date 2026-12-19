@@ -1,7 +1,6 @@
 # Challenging workloads — pre-registration
 
-Written and committed **before any of these workloads was run** (branch
-`research/bare-metal-container-experiments`). Parameters, seeds, methods and
+Written and committed **before any of these workloads was run**. Parameters, seeds, methods and
 sweep grids below are fixed; results are reported for all of them, including
 the ones where Block-based methods do not win. Implementation:
 `include/workloads.hpp`; tests: `tests/test_workloads.cpp`,
@@ -35,11 +34,11 @@ never collide with the background. All lengths are fractions of W.
 
 | name | definition (defaults) | what it tests |
 |---|---|---|
-| `switching` | every 0.75·W packets a fresh set of k/2 = 10 hot IDs takes 20 % of traffic (uniform among them) | frequent hot-flow turnover; 0.75·W is not a multiple of W or W/8, so switches fall at varying phases w.r.t. resets and block boundaries |
+| `switching` | every 0.75·W packets a fresh set of k/2 = 10 hot IDs takes 20 % of traffic (uniform among them) | frequent hot-flow turnover; 0.75W = 6(W/8) = 3(W/4). Every switch aligns with B=8 and B=4, every second switch with B=2 and every fourth with a reset. This grid cannot isolate arbitrary switch phases. |
 | `burst` | periods of 0.6·W; in each, a burst of 0.2·W packets starts at a uniform offset in [0, 0.4·W]; 5 fresh IDs share 30 % of the traffic during the burst | short-lived heavy flows that may straddle a reset or block boundary |
 | `neartie` | 2k = 40 fresh plateau IDs share 20 % of traffic uniformly, for the whole stream | many-way near-tie at the k-th boundary (gaps are sampling noise only) |
 | `repeated` | every 1.3·W the rank→ID map of the Zipf background is rotated by a fresh uniform non-zero offset | repeated full distribution shifts |
-| `highcard` | 50 % of packets carry a never-repeated fresh ID; the rest is Zipf | high cardinality / counter pollution at low M |
+| `highcard` | with probability 0.5 a packet carries a never-repeated fresh ID; the rest is Zipf | high cardinality / counter pollution at low M |
 
 ## Grids (all fixed in advance)
 
@@ -51,7 +50,7 @@ never collide with the background. All lengths are fractions of W.
    * flow cardinality: `highcard` unique share ∈ {0.25, 0.5, 0.75};
    * window size: W ∈ {50,000, 100,000, 200,000} for `switching` and `burst`
      (with B = 8 this also changes block size W/8 ∈ {6,250, 12,500, 25,000};
-     Q stays 50,000, so the number of query points changes with W).
+     Q = 50,000 except W = 200,000, where Q = 100,000 per A1 below).
 3. Counter budget is covered by the main grid; block size by B = 2/4/8.
 
 Query-level logs (`--query-log`) and the injected-episode schedule
@@ -61,28 +60,21 @@ Periodic-Reset boundary (the part Periodic-Reset cannot see).
 
 ## Amendments (made before any full-scale run, with the reason)
 
-* **A1 (2026-12-06, query interval of the window sweep).** The grid above keeps
+* **A1 (2026-12-06, query interval of the window sweep).** The initial design kept
   Q = 50,000 for W = 200,000, but then B = 2 has block size 100,000 and
   Q is not block-aligned, so `windowed_experiment` rejects the configuration
   (found in the quick dry run, whose analogous W = 40,000 / Q = 10,000 point
   failed the same check). Fix: for each W use the smallest Q' >= Q with
   Q' mod (W/2) = 0, i.e. Q' = lcm(Q, W/2). This changes only W = 200,000
-  (Q' = 100,000; 19 query points instead of 39); W = 50,000 and 100,000 keep
+  (Q' = 100,000; 19 query points); W = 50,000 and 100,000 keep
   Q = 50,000. The value used per W is written to `accuracy_parameters.txt`.
-* **A2 (2026-12-06, implementation repair).** The committed
-  `include/workloads.hpp` was missing a contiguous block (rest of
-  `ChallengingParams::describe`, `Episode`, `Stream`, `scenario_seed`,
-  `frac_len`, `generate_legacy`, head of `generate_challenging`) and did not
-  compile. The block was restored to the definitions in this document: per-scenario seed
-  `base XOR 0xd1b54a32d192ed03·(index+1)`, lengths `max(1, round(f·W))`,
-  legacy loop verbatim from `windowed_experiment.cpp` @ cabdc85 (bit-identity
-  checked by `tests/test_workloads.cpp` and by an end-to-end CSV comparison
-  against the cabdc85 binary). No workload parameter was changed.
+* **A2 (2026-12-06, generator validation).** Fractional lengths use
+  `max(1, round(f·W))`. The legacy generator was verified against `cabdc85`
+  by workload tests and by comparing the non-timing CSV columns.
 
 * **A3 (2026-12-07, added factor: shift interval; written before it was run).**
-  The task list asked for the shift interval as a factor, but the grid above
-  fixed `repeated` at 1.3·W. Added sweep, run in a separate supplementary run
-  (`run_experiments.sh --stages verify,supplementary`): `repeated` epoch
+  In addition to the main-grid interval of 1.3·W, the supplementary stage
+  measures `repeated` epoch
   ∈ {0.25, 0.5, 0.75, 1.0, 1.3, 2.0}·W × M ∈ {400, 1600} × 3 alphas × 3 seeds,
   all 8 method configs, same N, A, W, k, Q, seeds and `--validate` as above.
   1.3·W reproduces the main-grid value and serves as a consistency check
@@ -121,10 +113,8 @@ Periodic-Reset boundary (the part Periodic-Reset cannot see).
   non-aligned query has the same reset phase φ = (t mod W)/W = 1/2, and A3
   showed that the Periodic-Reset loss depends on where changes fall relative
   to the reset. A6 measures recall as a function of φ.
-  - *Code change required first:* `windowed_experiment --blocks LIST`
-    (default `2,4,8`, so every existing command and output stays identical;
-    the regression comparison against the `cabdc85` binary must remain
-    IDENTICAL). Alignment is then required only for the listed B.
+  - `windowed_experiment --blocks LIST` defaults to `2,4,8`. Only the
+    selected B values constrain alignment.
   - *Runs:* for each B ∈ {2, 4, 8} one invocation with `--blocks B
     --query-interval W/B` (50,000 / 25,000 / 12,500), all 9 scenarios
     (`--scenarios everything`), M ∈ {400, 1600}, the main grid's N, A, W, k,

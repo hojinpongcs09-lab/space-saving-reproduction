@@ -1,4 +1,6 @@
-# Linux 虛擬機效能重跑結果
+# Historical results · Linux 虛擬機效能重跑結果
+
+此處以 ARM64 VM 逐筆交錯計時。正式效能結論請見[實體機 Batch Benchmark](../../native-container/RESULTS_ZH.md)。
 
 三輪各 288 筆，共 864 筆。每個情境／alpha／方法先對同種子三輪取平均，再對三個種子算平均與樣本標準差。誤差棒不是九個獨立樣本，也不是信賴區間。
 

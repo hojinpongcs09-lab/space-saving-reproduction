@@ -1,6 +1,6 @@
 # Real-trace experiment: implementation notes (amendment A5)
 
-The pre-registration is `docs/REAL_TRACE.md`; it is not edited. This file
+The [pre-registration](REAL_TRACE.md) records A5 and the input digest. This file
 records how the implementation fills in points A5 leaves open.
 
 What was seen of the trace while implementing (times +0800, 2026-12-07;
@@ -22,11 +22,11 @@ corrected after the final review, the earlier wording covered only item 1):
 None of these outputs led to a change of the conversion rules, the methods or
 the analysis.
 
-4. 2026-12-07 07:05 UTC (15:05 +0800), after the PR #9 review found that the
+4. 2026-12-07 07:05 UTC (15:05 +0800), after a review found that the
    converter kept walking IPv6 extension headers after a non-initial fragment
    header (fixed in the commit that adds this item): the converter before and
    after the fix was run on the official input (5 × 2,000,000 kept packets),
-   in the development container, output in scratch space only. Only the
+   in the container, output in scratch space only. Only the
    following were looked at: the sha256 of the ten ID streams (identical
    before and after), the statistics CSV (all existing columns identical, and
    identical to the official run's `trace/segments.csv`), and the new
@@ -100,7 +100,7 @@ zcat 202612061400.pcap.gz | build/pcap_to_ids --out-dir DIR --stats stats.csv \
 
 ## Tests
 
-`tests/test_pcap_flow.cpp` (`make test-pcap`, part of `make test`) builds small
+`tests/test_pcap_flow.cpp` (`make test`) builds small
 pcap files byte by byte: all four header variants; VLAN, QinQ and a third tag;
 ARP and an 802.3 frame; IPv4 options, first and later fragments (lowest and
 highest offset bit, DF/MF alone); IPv6 hop-by-hop, destination options, AH,
@@ -124,10 +124,10 @@ injected flows). All 8 method configurations, `--validate` and
 checks that a generated stream written to a file and read back gives
 byte-identical per-query results.
 
-## Pipeline: `run_experiments.sh --stages verify,trace`
+## Pipeline: `container/run_experiments.sh --stages verify,trace`
 
 `container/inside/pipeline_trace.sh`, in the accuracy container (network
-off, `/source` read-only):
+off, source and `/mawi` mounted read-only):
 
 1. SHA-256 of `data/mawi/samplepoint-F/2026-12-06/202612061400.pcap.gz`
    against the value in the addendum of `docs/REAL_TRACE.md`; any mismatch

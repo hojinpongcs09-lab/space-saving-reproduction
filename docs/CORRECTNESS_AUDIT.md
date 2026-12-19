@@ -1,4 +1,4 @@
-# Correctness audit (Task B)
+# Correctness audit
 
 Scope: the code used by the final run
 `results/native-container/2026-12-07/20261207T151750Z-dbe7258/` (commit
@@ -58,3 +58,10 @@ methods, not implementation errors.
 * The Figure 6 / CountSketch code path was only exercised by its unit test
   and a smoke run (`validation/figure6_smoke.log`), not re-audited.
 * Block-boundary crossing of bursts was analysed only observationally (amendment A4, `RESULTS_ZH.md` section 7); it is not a correctness check.
+
+## Rechecking the archived data
+
+`make verify-results` verifies the original archive and recomputes membership
+correctness from the query logs. Read exact seeds from the raw CSVs. The
+[analysis notes](../results/README.md) explain the historical floating-point
+conversion and the comparison with the corrected tables.

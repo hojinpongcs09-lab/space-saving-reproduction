@@ -2,11 +2,11 @@
 
 This complements, and does not replace, the historical timing in
 `windowed_experiment` (per-packet `steady_clock` reads, all methods
-interleaved in one event loop in a fixed order). That timing and the PR #7
+interleaved in one event loop in a fixed order). That timing and the historical
 Linux-VM rerun (`results/linux/2026-12-01`, Colima VM on macOS/ARM64) are
 kept unchanged and labelled **original instrumented timing**.
 
-## New tool: `build/batch_benchmark` (`src/batch_benchmark.cpp`)
+## `build/batch_benchmark` (`src/batch_benchmark.cpp`)
 
 | issue in the original timing | treatment in `batch_benchmark` |
 |---|---|
@@ -57,6 +57,14 @@ and later-query medians are reported separately. Percentiles pool queries,
 rounds and seeds: the sample count is reported and the samples are not
 independent (same streams, repeated rounds).
 
+`query_decomposition.csv` reports two summaries for each M and B. Pair by
+stream, replay and query position before computing `median(bound/naive)`.
+For M=1600, B=2 this is 1.54×. Taking each operation's median first gives
+`median(bound)/median(naive)` = 196.611 / 130.171 = 1.51×. The empirical CDF
+pools 5 scenarios × 3 alphas × 3 seeds × 5 measured replays × 39 queries.
+These observations are correlated. Operation rotation reduces position
+bias but cannot eliminate cache or scheduling effects.
+
 ### Variability and replication
 
 * round (repeat) variability: SD/CV across timing rounds of the same stream;
@@ -77,7 +85,7 @@ own hash tables and bucket pools.
 
 ### Environment and isolation
 
-Run by `container/run_experiments.sh` on the bare-metal host, in a
+The original run used `container/run_experiments.sh` on the bare-metal host in a
 `--network none` container from the pinned `debian:bookworm-slim` image,
 GCC 12, `-O3 -std=c++17`. The benchmark container gets one whole P-core
 (cpuset `10,11`, i.e. both SMT threads of core 5) and the process is pinned
@@ -87,12 +95,14 @@ read and recorded only); other host activity is not controlled. The cpuset
 and memory limits are verified from inside the container
 (`env/*/checks.txt`) and with enforcement probes (`env/probe_checks.txt`).
 
+The current launcher defaults to portable CPU selection. See [resource profiles](../container/README.md) for `--profile original` and local overrides.
+
 ### Timing columns of the accuracy CSVs
 
 `update_ms`, `query_ms` and `runtime_ms` in the accuracy experiment CSVs
 (`sensitivity/`, `challenging/`, `sweeps/` of a run) come from the original
 per-packet, interleaved timer in `windowed_experiment`, recorded while up to
-`--jobs` (default 6) accuracy jobs ran concurrently on the accuracy cpuset.
+`--jobs` (6 on the original host) accuracy jobs ran concurrently on the accuracy cpuset.
 They are kept only for column compatibility with earlier CSVs and must not be
 used for performance conclusions; use `benchmark/` (single process, pinned,
 serial) instead.
@@ -101,5 +111,5 @@ serial) instead.
 
 * Update+query sums are not end-to-end throughput (no packet I/O, parsing or
   hashing of real headers).
-* Numbers from the PR #7 VM and from this host are different environments
+* Numbers from the historical VM and from this host are different environments
   and are not combined into one comparison.

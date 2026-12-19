@@ -13,7 +13,7 @@ Window budgets are divisible by all B. The original M=1600 remains the reference
 
 ## Workloads
 
-All comparisons at a given scenario, α and repeat reuse the same stream and exact oracle; seed is independent of M and B. Static: Zipf over full alphabet. Abrupt shift: old/new disjoint halves of alphabet; shift after event 1,050,000. Gradual: linearly increase probability of sampling new half from 0 to 1 over W events after shift. Overlap: abrupt transition but retain first floor(k/2) rank IDs from old half (rank overlap is intentional; actual sampled Top-k membership may differ). Dynamic halves have 5,000 active IDs each, unlike static full alphabet; do not interpret cross-scenario differences as purely due to temporal shifts. Synthetic traffic only; no real trace evidence.
+All comparisons at a given scenario, α and repeat reuse the same stream and exact oracle; seed is independent of M and B. Static: Zipf over full alphabet. Abrupt shift: old/new disjoint halves of alphabet; shift after event 1,050,000. Gradual: linearly increase probability of sampling new half from 0 to 1 over W events after shift. Overlap: abrupt transition but retain first floor(k/2) rank IDs from old half (rank overlap is intentional; actual sampled Top-k membership may differ). Dynamic halves have 5,000 active IDs each, unlike static full alphabet; do not interpret cross-scenario differences as purely due to temporal shifts. These grids use synthetic traffic. [A5](REAL_TRACE.md) evaluates the separate MAWI trace.
 
 ## Metrics
 
@@ -27,18 +27,22 @@ Query-sampled delay: for each new-half ID ever entering exact Top-k on a query, 
 
 ## Measurement limitations
 
-Persistent owned bytes (excluding allocator metadata, temporary merge workspace, raw input, and exact oracle), as in previous project. Equal counters are not the same as equal bytes. Separate update and query wall times; per-event timer overhead is present in window benchmark. Window naive/bound share the same update path but time their queries separately. Use clean sequential `make sensitivity` on target Linux for report-quality timings; container measurements can be noisy, especially if concurrently executed. Three seeds characterize the tested synthetic cases only. Cumulative remains a historical reference, not a same-window algorithm. Exact sliding window is the oracle, not a resource-matched baseline. No new published methods are implemented. Figure 6 remains partial replication (Probabilistic-InPlace omitted).
+Memory counts persistent owned bytes and excludes allocator metadata,
+temporary merge workspace, raw input, and the exact oracle. Equal counters
+can still yield different byte counts. The two block methods share the
+update path. For Part 3 timing use the [serial batch benchmark](BENCHMARK_METHODOLOGY.md).
+Each fixed synthetic setting uses three seeds. Figures report their mean
+and sample SD. A sweep across α changes the traffic distribution.
 
-## Periodic-reset baseline added in follow-up
+## Reproduction
 
-The initial sensitivity CSV (`results/sensitivity/window_sweep.csv`) has seven
-methods per run and **does not contain Periodic Reset**. This archive is retained
-for provenance; do not interpret absence as zero accuracy. `make periodic-comparison`
-produces a separate fully paired experiment (the original default M=1600) with
-an eighth method `Periodic-Reset-SpaceSaving`, plus `observed_window_fraction`,
-`full_window_query_rate`, and aligned-only accuracy columns for all methods.
-For a full six-budget rerun, `make sensitivity-window` regenerates the budget
-CSVs, and `make sensitivity-plot` merges them into the new eight-method sweep.
+`make sensitivity` runs the Figure 6 counter sweep. `make periodic-comparison`
+runs the four original window workloads at M=1600. For all six window budgets
+run `container/run_experiments.sh --stages verify,accuracy,analysis`.
+The eight configurations include `Periodic-Reset-SpaceSaving`. All methods
+report `observed_window_fraction`, `full_window_query_rate` and aligned-only
+accuracy. [A1](CHALLENGING_WORKLOADS.md) describes the adjusted query interval
+for the window-size sweep.
 
 At t=nW, Periodic Reset queries **before** the first update of the next interval.
 At t=nW+W/2, it covers W/2 events and is compared to the same latest-W oracle

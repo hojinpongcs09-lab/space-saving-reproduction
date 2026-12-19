@@ -2,20 +2,14 @@
 
 此案例沿用現有 BlockWindowedSpaceSaving，不修改核心演算法。固定 W=8、B=2、M=4、Top-1，每區塊 4 筆資料、2 個計數器。
 
-從整合目錄執行：
+從 repository 根目錄執行下列指令。
 
 ```sh
 make test
 make windowed-walkthrough
 ```
 
-或從 repo 根目錄執行：
-
-```sh
-make -C SpaceSaving_CountSketch_Integrated test windowed-walkthrough
-```
-
-只需要 C++17 編譯器及 make，不需要 Python。測試中的檢查不依賴 assert，因此開啟 NDEBUG 也會執行。
+何錦鵬設計的兩組案例共有 6 個查詢點，逐一核對 9 個 ID，共 54 筆界限檢查。重新執行會在 `outputs/validation/` 寫入 Markdown 和 CSV。
 
 ## 輸入與預期
 
@@ -30,6 +24,6 @@ make -C SpaceSaving_CountSketch_Integrated test windowed-walkthrough
 - 對來源 1–9（包含視窗內已不存在的來源）檢查合併上下界；不在候選集合的來源以 [0,U_unseen] 驗證。
 - 核對手算 Top-1、舊來源淘汰、流量排名切換及集合認證。
 
-輸出：[查詢結果表](../../results/validation/WALKTHROUGH_ZH.md)、[逐來源頻率與界限 CSV](../../results/validation/window_bounds.csv)。程式在兩組案例全部通過後才寫結果。
+已保存的參考輸出見[查詢結果表](../../results/validation/WALKTHROUGH_ZH.md)、[逐來源頻率與界限 CSV](../../results/validation/window_bounds.csv)。程式在兩組案例全部通過後才寫結果。
 
 這是可解釋的功能驗證，不是新演算法、效能實驗或真實流量評估。核心演算法已有隨機差分測試；本案例補上可用於報告的逐步解釋及固定預期，不取代既有測試。
