@@ -1,1 +1,30 @@
+# Local builds, runs and private data
+/build/
+/outputs/
+/data/
+/.venv/
+__pycache__/
+*.py[cod]
+*.o
+*.out
+*.pcap
+*.pcap.gz
+*.pcapng
+*.pcapng.gz
+/results/native-container/**/.inputs/
+/report/Space-Saving.pptx
+# Local tools, secrets and editor files
+/.handoff/
+/.agents/
+/.codex/
+/.claude/
+/.aws/
+/.env
+/.env.local
+/.ssh/
+/credentials.json
+/.idea/
+/.vscode/
 .DS_Store
+~$*
+*.swp
